@@ -3,11 +3,13 @@ import type { PageProps } from '@/types';
 import { setRequestLocale } from 'next-intl/server';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
+import { EngagementPhoneLink } from '@/components/analytics/EngagementPhoneLink';
 import { DivorceCTA } from '@/components/divorce/DivorceCTA';
 import { DivorceHero } from '@/components/divorce/DivorceHero';
 import { DivorceOptions } from '@/components/divorce/DivorceOptions';
 import { DivorceProcess } from '@/components/divorce/DivorceProcess';
 import { FourPillars } from '@/components/divorce/FourPillars';
+import { InventoryPathway } from '@/components/divorce/InventoryPathway';
 import { PainPoints } from '@/components/divorce/PainPoints';
 import { WhySpecialist } from '@/components/divorce/WhySpecialist';
 import { StructuredData } from '@/components/seo/StructuredData';
@@ -19,6 +21,7 @@ import {
   generateWebSiteSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const homeValueSkeleton = (
   <div className="bg-pearl py-14 sm:py-16">
@@ -156,8 +159,9 @@ export default async function Index(props: PageProps) {
       <DivorceProcess />
       <PainPoints />
       <DivorceOptions />
+      <InventoryPathway />
 
-      <div id="home-value">
+      <div id="home-value" className="scroll-mt-24">
         <LazyWhenVisible fallback={homeValueSkeleton}>
           <RealScoutHomeValue />
         </LazyWhenVisible>
@@ -193,8 +197,18 @@ export default async function Index(props: PageProps) {
             <p className="mt-5 text-base leading-relaxed font-light text-pretty text-white/80 sm:text-lg">
               A confidential strategy call — discreet, practical, and focused on the home that funds your next chapter.
             </p>
-            <div className="mt-8 flex justify-center">
+            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <DivorceCTA variant="primaryLight" />
+              <EngagementPhoneLink
+                href={SITE_PHONE_TEL}
+                location="homepage_final_call"
+                aria-label={`Call Dr. Jan Duffy at ${SITE_PHONE_DISPLAY}`}
+                className="inline-flex items-center justify-center rounded-sm border border-brass/70 bg-transparent px-8 py-4 text-sm font-semibold tracking-wide text-white transition-colors hover:border-brass hover:bg-white/5 focus:ring-2 focus:ring-brass focus:ring-offset-2 focus:ring-offset-ink focus:outline-none"
+              >
+                Call
+                {' '}
+                {SITE_PHONE_DISPLAY}
+              </EngagementPhoneLink>
             </div>
           </div>
         </div>

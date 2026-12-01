@@ -54,12 +54,23 @@ export function HomesInventoryCta({
         </EngagementPhoneLink>
       </div>
       <div className="mt-4 flex flex-col gap-2 text-sm sm:flex-row sm:gap-6">
-        <a
-          href={listingsHref}
-          className="font-medium text-ink underline decoration-brass/60 underline-offset-4 hover:decoration-brass"
-        >
-          {listingsLabel}
-        </a>
+        {listingsHref.startsWith('#')
+          ? (
+              <a
+                href={listingsHref}
+                className="font-medium text-ink underline decoration-brass/60 underline-offset-4 hover:decoration-brass"
+              >
+                {listingsLabel}
+              </a>
+            )
+          : (
+              <Link
+                href={listingsHref}
+                className="font-medium text-ink underline decoration-brass/60 underline-offset-4 hover:decoration-brass"
+              >
+                {listingsLabel}
+              </Link>
+            )}
         {secondaryHref && secondaryLabel && (
           secondaryHref.startsWith('#')
             ? (

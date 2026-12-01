@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import type { PageProps } from '@/types';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
@@ -14,7 +14,7 @@ import {
 } from '@/lib/schema';
 
 const path = '/divorce-attorney-las-vegas';
-const PAGE_UPDATED = '2026-11-30';
+const PAGE_UPDATED = '2026-12-01';
 
 const faqs = [
   {
@@ -68,6 +68,8 @@ export default async function DivorceAttorneyLasVegasPage(props: PageProps) {
       <DivorcePageTemplate
         h1="Divorce Attorney Las Vegas — House Side Support"
         heroSubhead="Your attorney handles the law. Dr. Jan Duffy handles the real estate numbers and closing."
+        showHomeValue
+        heroPhoneLocation="keyword_attorney_hero"
         currentPath={path}
         datePublished={PAGE_UPDATED}
         dateModified={PAGE_UPDATED}
@@ -126,15 +128,15 @@ export default async function DivorceAttorneyLasVegasPage(props: PageProps) {
             </div>
           ))}
 
-          <div className="not-prose my-8 border-l-4 border-blue-600 bg-blue-50 p-6">
-            <h3 className="mb-2 text-xl font-semibold text-gray-900">Invite Dr. Jan onto your counsel’s team</h3>
-            <p className="mb-4 text-gray-700">
-              Clients and attorneys can book a short call to scope valuation or listing support.
-            </p>
-            <CalendlyLink className="inline-block rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700">
-              Schedule Your Consultation
-            </CalendlyLink>
-          </div>
+          <HomesInventoryCta
+            phoneLocation="keyword_attorney_cta"
+            heading="Invite Dr. Jan onto your counsel’s team"
+            body="Clients and attorneys can call or book a short consult to scope valuation or listing support—then review live inventory if a move is next."
+            listingsHref="/divorce-las-vegas-homes-for-sale"
+            listingsLabel="See Las Vegas homes for sale during divorce"
+            secondaryHref="#home-value"
+            secondaryLabel="Get a private home valuation"
+          />
         </div>
       </DivorcePageTemplate>
     </>
