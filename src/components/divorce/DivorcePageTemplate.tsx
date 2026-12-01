@@ -8,6 +8,7 @@ import { RealScoutFamilyHomes } from '@/components/widgets/RealScoutFamilyHomes'
 import { RealScoutHomeValue } from '@/components/widgets/RealScoutHomeValue';
 import { heroImageMap } from '@/lib/hero-images';
 import { DivorceCTA } from './DivorceCTA';
+import { HeroInventoryCtas } from './HeroInventoryCtas';
 
 type DivorcePageTemplateProps = {
   h1: string;
@@ -22,6 +23,9 @@ type DivorcePageTemplateProps = {
   /** Override RealScout condo section copy. */
   condoListingsTitle?: string;
   condoListingsDescription?: string;
+  /** Hero: Call + Calendly + valuation (inventory keyword pages). */
+  showHeroInventoryCtas?: boolean;
+  heroPhoneLocation?: string;
   currentPath?: string;
   showRelatedLinks?: boolean;
   heroImageSrc?: string;
@@ -43,6 +47,8 @@ export function DivorcePageTemplate({
   familyHomesDescription,
   condoListingsTitle,
   condoListingsDescription,
+  showHeroInventoryCtas = false,
+  heroPhoneLocation,
   currentPath,
   showRelatedLinks = true,
   heroImageSrc,
@@ -70,7 +76,17 @@ export function DivorcePageTemplate({
                 </p>
               )}
               <div className="flex justify-center lg:justify-start">
-                <DivorceCTA variant="primary" className="rounded-xl px-8 py-4 shadow-lg transition-shadow hover:shadow-xl" />
+                {showHeroInventoryCtas
+                  ? (
+                      <HeroInventoryCtas
+                        phoneLocation={heroPhoneLocation}
+                        showValuation={showHomeValue}
+                        showListings={showFamilyHomes || showCondoListings}
+                      />
+                    )
+                  : (
+                      <DivorceCTA variant="primary" className="rounded-xl px-8 py-4 shadow-lg transition-shadow hover:shadow-xl" />
+                    )}
               </div>
             </div>
 

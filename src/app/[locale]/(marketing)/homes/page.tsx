@@ -47,16 +47,39 @@ export default async function HomesPage(props: PageProps) {
           </p>
 
           <div className="rounded-2xl border border-blue-100 bg-blue-50/80 p-8">
-            <h2 className="mb-3 text-xl font-semibold text-gray-900">Next steps</h2>
+            <h2 className="mb-3 text-xl font-semibold text-gray-900">Divorce inventory guides</h2>
             <ul className="mb-6 list-inside list-disc space-y-2 text-gray-700">
               <li>
-                Return to the
-                {' '}
-                <Link href="/" className="font-semibold text-blue-600 hover:underline">
-                  home page
+                <Link href="/divorce-las-vegas-homes-for-sale" className="font-semibold text-blue-600 hover:underline">
+                  Las Vegas homes for sale during divorce
+                </Link>
+              </li>
+              <li>
+                <Link href="/divorce-summerlin-homes-for-sale" className="font-semibold text-blue-600 hover:underline">
+                  Summerlin homes for sale during divorce
+                </Link>
+              </li>
+              <li>
+                <Link href="/divorce-henderson-homes-for-sale" className="font-semibold text-blue-600 hover:underline">
+                  Henderson homes for sale during divorce
+                </Link>
+              </li>
+              <li>
+                <Link href="/divorce-las-vegas-homes-sold" className="font-semibold text-blue-600 hover:underline">
+                  Divorce Las Vegas homes sold
                 </Link>
                 {' '}
-                to use the live listing tools there.
+                ·
+                {' '}
+                <Link href="/divorce-las-vegas-homes-for-rent" className="font-semibold text-blue-600 hover:underline">
+                  renting during divorce
+                </Link>
+                {' '}
+                ·
+                {' '}
+                <Link href="/divorce-las-vegas-homes-for-sale-by-owner" className="font-semibold text-blue-600 hover:underline">
+                  FSBO during divorce
+                </Link>
               </li>
               <li>
                 Review

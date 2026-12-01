@@ -63,6 +63,8 @@ const topicLinks = [
   { href: '/family-law-attorney-collaboration', label: 'Family law collaboration' },
   { href: '/divorce-mediator-resources', label: 'Mediator resources' },
   { href: '/divorce-las-vegas-homes-for-sale', label: 'Divorce Las Vegas homes for sale' },
+  { href: '/divorce-summerlin-homes-for-sale', label: 'Divorce Summerlin homes for sale' },
+  { href: '/divorce-henderson-homes-for-sale', label: 'Divorce Henderson homes for sale' },
   { href: '/divorce-las-vegas-homes-for-rent', label: 'Divorce Las Vegas homes for rent' },
   { href: '/divorce-las-vegas-homes-for-sale-by-owner', label: 'Divorce Las Vegas homes for sale by owner' },
   { href: '/divorce-las-vegas-homes-sold', label: 'Divorce Las Vegas homes sold' },

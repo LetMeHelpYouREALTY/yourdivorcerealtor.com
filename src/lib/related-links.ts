@@ -95,6 +95,8 @@ const pageTitles: Record<string, string> = {
   '/divorce-las-vegas-homes-for-rent': 'Divorce Las Vegas Homes for Rent',
   '/divorce-las-vegas-homes-for-sale-by-owner': 'Divorce Las Vegas Homes for Sale by Owner',
   '/divorce-las-vegas-homes-sold': 'Divorce Las Vegas Homes Sold',
+  '/divorce-summerlin-homes-for-sale': 'Divorce Summerlin Homes for Sale',
+  '/divorce-henderson-homes-for-sale': 'Divorce Henderson Homes for Sale',
   '/divorce-attorney-las-vegas': 'Divorce Attorney Las Vegas — Realtor Collaboration',
   '/cheap-divorce-las-vegas': 'Cheap Divorce Las Vegas — Housing Costs',
   '/quick-divorce-las-vegas': 'Quick Divorce Las Vegas — Home Timeline',
@@ -108,7 +110,7 @@ export const relatedLinksMap: Record<string, string[]> = {
     '/divorce-real-estate-services',
     '/divorce-home-valuation',
     '/selling-home-during-divorce',
-    '/about',
+    '/divorce-las-vegas-homes-for-sale',
   ],
 
   // Core pages
@@ -151,10 +153,10 @@ export const relatedLinksMap: Record<string, string[]> = {
     '/divorce-real-estate-timeline',
   ],
   '/divorce-las-vegas-homes-for-sale': [
+    '/divorce-summerlin-homes-for-sale',
+    '/divorce-henderson-homes-for-sale',
     '/divorce-las-vegas-homes-sold',
     '/selling-home-during-divorce',
-    '/divorce-home-valuation',
-    '/homes',
   ],
   '/divorce-las-vegas-homes-for-rent': [
     '/buying-home-after-divorce',
@@ -173,6 +175,24 @@ export const relatedLinksMap: Record<string, string[]> = {
     '/divorce-home-equity-split',
     '/divorce-las-vegas-homes-for-sale',
     '/splitting-house-proceeds-divorce',
+  ],
+  '/divorce-summerlin-homes-for-sale': [
+    '/divorce-realtor-summerlin',
+    '/divorce-las-vegas-homes-for-sale',
+    '/divorce-henderson-homes-for-sale',
+    '/selling-home-during-divorce',
+  ],
+  '/divorce-henderson-homes-for-sale': [
+    '/divorce-realtor-henderson',
+    '/divorce-las-vegas-homes-for-sale',
+    '/divorce-summerlin-homes-for-sale',
+    '/divorce-las-vegas-homes-sold',
+  ],
+  '/homes': [
+    '/divorce-las-vegas-homes-for-sale',
+    '/divorce-summerlin-homes-for-sale',
+    '/divorce-henderson-homes-for-sale',
+    '/buying-home-after-divorce',
   ],
   '/divorce-attorney-las-vegas': [
     '/attorney-resources',
@@ -347,16 +367,16 @@ export const relatedLinksMap: Record<string, string[]> = {
 
   // City pages - link to process pages and other cities
   '/divorce-realtor-henderson': [
+    '/divorce-henderson-homes-for-sale',
     '/selling-home-during-divorce',
     '/divorce-home-valuation',
-    '/divorce-realtor-green-valley',
     '/divorce-realtor-summerlin',
   ],
   '/divorce-realtor-summerlin': [
+    '/divorce-summerlin-homes-for-sale',
     '/divorce-property-division',
     '/divorce-home-valuation',
     '/divorce-realtor-henderson',
-    '/divorce-realtor-north-las-vegas',
   ],
   '/divorce-realtor-north-las-vegas': [
     '/selling-home-during-divorce',

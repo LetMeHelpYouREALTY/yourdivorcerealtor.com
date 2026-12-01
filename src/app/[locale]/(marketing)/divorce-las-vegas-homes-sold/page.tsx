@@ -71,6 +71,8 @@ export default async function DivorceLasVegasHomesSoldPage(props: PageProps) {
         showHomeValue
         showFamilyHomes
         showCondoListings
+        showHeroInventoryCtas
+        heroPhoneLocation="keyword_homes_sold_hero"
         familyHomesTitle="Active listings that compete with sold comps"
         familyHomesDescription="Pair a sold-comp brief with today’s asking prices so equity talks stay grounded in both closed and live data."
         condoListingsTitle="Condo and townhome asking prices"
