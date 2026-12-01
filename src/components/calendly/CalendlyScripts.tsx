@@ -23,13 +23,14 @@ function ensureCalendlyCssForScreen() {
   document.head.appendChild(link);
 }
 
-/** Tear down a Calendly overlay that left the page scroll-locked with no visible UI. */
+/**
+ * Tear down a Calendly overlay that left an invisible popup + body scroll lock.
+ * Only clears overflow when a .calendly-overlay is present — never unlocks
+ * unrelated modals/widgets that also set body overflow:hidden.
+ */
 function clearStuckCalendlyOverlay() {
   const overlay = document.querySelector<HTMLElement>('.calendly-overlay');
   if (!overlay) {
-    if (document.body.style.overflow === 'hidden') {
-      document.body.style.removeProperty('overflow');
-    }
     return;
   }
 
@@ -62,7 +63,7 @@ export function CalendlyScripts() {
       }
     };
 
-    // Catch stuck overlays shortly after any Calendly open attempt
+    // Only acts when a Calendly overlay exists and is invisible
     const intervalId = window.setInterval(clearStuckCalendlyOverlay, 2000);
 
     document.addEventListener('keydown', onKeyDown);
