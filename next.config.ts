@@ -61,6 +61,38 @@ const baseConfig: NextConfig = {
         destination: '/',
         permanent: true,
       },
+      // Auth/dashboard are unused on this public site (Clerk keys optional → 404/5xx in GSC).
+      // Permanent redirect to public URLs so crawlers stop indexing error responses.
+      {
+        source: '/sign-in',
+        destination: '/contact',
+        permanent: true,
+      },
+      {
+        source: '/sign-in/:path*',
+        destination: '/contact',
+        permanent: true,
+      },
+      {
+        source: '/sign-up',
+        destination: '/contact',
+        permanent: true,
+      },
+      {
+        source: '/sign-up/:path*',
+        destination: '/contact',
+        permanent: true,
+      },
+      {
+        source: '/dashboard',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/dashboard/:path*',
+        destination: '/',
+        permanent: true,
+      },
     ];
   },
   // Security headers for divorce client privacy

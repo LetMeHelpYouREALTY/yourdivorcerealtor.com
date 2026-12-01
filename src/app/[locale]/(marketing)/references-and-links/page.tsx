@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import type { ReferenceLink } from '@/lib/references-and-links';
 import { setRequestLocale } from 'next-intl/server';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
-import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
   brochuresLinks,
@@ -12,7 +11,6 @@ import {
   stateOfNevadaLinks,
   videosLinks,
 } from '@/lib/references-and-links';
-import { generateRealEstateAgentSchema } from '@/lib/schema';
 
 type ReferencesAndLinksProps = {
   params: Promise<{ locale: string }>;
@@ -99,11 +97,9 @@ export default async function ReferencesAndLinksPage(props: ReferencesAndLinksPr
   setRequestLocale(locale);
 
   const currentPath = path;
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[realEstateAgentSchema]} />
       <DivorcePageTemplate
         currentPath={currentPath}
         h1="References & Links"

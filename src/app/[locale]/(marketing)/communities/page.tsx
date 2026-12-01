@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { communities } from '@/lib/communities';
 import { generateLocaleAlternates, siteUrl } from '@/lib/metadata';
-import { generateCarouselItemListSchema } from '@/lib/schema';
+import { generateCarouselItemListSchema,
+} from '@/lib/schema';
 
 type CommunitiesPageProps = {
   params: Promise<{ locale: string }>;

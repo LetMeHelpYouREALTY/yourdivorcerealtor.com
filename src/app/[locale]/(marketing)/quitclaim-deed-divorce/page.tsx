@@ -6,15 +6,13 @@ import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type IQuitclaimProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/quitclaim-deed-divorce';
 
@@ -46,11 +44,10 @@ export default async function QuitclaimDeed(props: IQuitclaimProps) {
     'Expert guidance for quitclaim deeds in divorce. Transfer ownership correctly with professional assistance.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="Quitclaim Deed in Divorce Transactions"
         heroSubhead="Transfer Ownership Correctly"

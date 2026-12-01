@@ -4,15 +4,13 @@ import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type INetProceedsProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/divorce-net-proceeds-calculator';
 
@@ -37,11 +35,10 @@ export default async function NetProceedsCalculator(props: INetProceedsProps) {
     'Calculate your net proceeds from selling your home during divorce. Understand what you\'ll actually receive after all costs.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[serviceSchema]} />
       <DivorcePageTemplate
         h1="Calculate Your Divorce Net Proceeds"
         heroSubhead="Know What You'll Actually Receive"

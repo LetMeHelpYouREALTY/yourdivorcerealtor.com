@@ -10,11 +10,9 @@ import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
   generateFAQPageSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
-} from '@/lib/schema';
 
-export const dynamic = 'force-dynamic';
+} from '@/lib/schema';
 
 const path = '/divorce-home-equity-split';
 
@@ -62,12 +60,11 @@ export default async function DivorceHomeEquitySplit(props: PageProps) {
     'Learn how home equity is split in divorce. Nevada community property laws, equity calculations, and fair division strategies.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
   const faqPageSchema = generateFAQPageSchema(equitySplitFaqs);
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema, realEstateAgentSchema, faqPageSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Divorce Home Equity Split: Understanding Your Equity Position"
         heroSubhead="Fair Division Starts with Accurate Equity Calculation"

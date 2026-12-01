@@ -4,15 +4,13 @@ import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type IDocumentsProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/divorce-real-estate-documents';
 
@@ -37,11 +35,10 @@ export default async function RealEstateDocuments(props: IDocumentsProps) {
     'Essential documents for divorce real estate transactions. Know what documents you need and why.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[serviceSchema]} />
       <DivorcePageTemplate
         h1="Divorce Real Estate Documents You Need"
         heroSubhead="Know What Documents You Need and Why"

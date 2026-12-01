@@ -4,15 +4,13 @@ import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type IChecklistProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/divorce-real-estate-checklist';
 
@@ -37,11 +35,10 @@ export default async function RealEstateChecklist(props: IChecklistProps) {
     'Comprehensive checklist for divorce real estate in Las Vegas. Know what to do and when during your divorce property transaction.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[serviceSchema]} />
       <DivorcePageTemplate
         h1="Divorce Real Estate Checklist for Las Vegas"
         heroSubhead="Know What to Do and When"

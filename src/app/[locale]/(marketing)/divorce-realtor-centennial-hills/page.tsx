@@ -5,15 +5,13 @@ import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
   generateLocalBusinessSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type ICentennialHillsProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/divorce-realtor-centennial-hills';
 
@@ -32,18 +30,15 @@ export default async function CentennialHills(props: ICentennialHillsProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
   const currentPath = '/divorce-realtor-centennial-hills';
-  const localBusinessSchema = generateLocalBusinessSchema();
-  localBusinessSchema.areaServed = [{ '@type': 'City', 'name': 'Centennial Hills' }];
+  const localBusinessSchema = generateLocalBusinessSchema('Centennial Hills');
   const serviceSchema = generateServiceSchema(
     'Centennial Hills Divorce Real Estate Services',
     'Centennial Hills Las Vegas divorce realtor helping with home valuations, selling house during divorce, and property division.',
     'Centennial Hills',
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
-
   return (
     <>
-      <StructuredData data={[localBusinessSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[localBusinessSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="Centennial Hills Las Vegas Divorce Realtor"
         heroSubhead="Divorce Real Estate Agent Centennial Hills NV"

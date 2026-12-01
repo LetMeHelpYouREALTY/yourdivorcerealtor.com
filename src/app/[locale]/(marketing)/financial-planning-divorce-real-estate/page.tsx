@@ -9,15 +9,13 @@ import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type IFinancialPlanningProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/financial-planning-divorce-real-estate';
 
@@ -49,11 +47,10 @@ export default async function FinancialPlanning(props: IFinancialPlanningProps) 
     'Expert financial planning guidance for divorce real estate. Understand financial implications and plan for your future.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="Financial Planning for Divorce Real Estate"
         heroSubhead="Plan for Your Financial Future"

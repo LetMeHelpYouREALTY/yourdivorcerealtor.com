@@ -9,11 +9,9 @@ import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
-} from '@/lib/schema';
 
-export const dynamic = 'force-dynamic';
+} from '@/lib/schema';
 
 const path = '/home-did-not-sell-during-divorce';
 
@@ -47,11 +45,10 @@ export default async function HomeDidNotSellDuringDivorce(props: PageProps) {
     'Expert relaunch strategy for divorce listings that failed to sell the first time.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="Home Didn’t Sell During Divorce? Relaunch With Confidence"
         heroSubhead="Specialized strategy for expired or withdrawn divorce listings"

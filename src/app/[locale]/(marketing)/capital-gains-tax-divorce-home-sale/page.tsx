@@ -9,11 +9,9 @@ import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
-} from '@/lib/schema';
 
-export const dynamic = 'force-dynamic';
+} from '@/lib/schema';
 
 const path = '/capital-gains-tax-divorce-home-sale';
 
@@ -45,11 +43,10 @@ export default async function CapitalGainsTaxDivorceHomeSale(props: PageProps) {
     'Complete guide to capital gains tax on divorce home sale. IRS rules, exemptions, and Nevada-specific considerations.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="Capital Gains Tax on Divorce Home Sale: Complete Tax Guide"
         heroSubhead="Understand Tax Implications and Minimize Your Tax Burden"

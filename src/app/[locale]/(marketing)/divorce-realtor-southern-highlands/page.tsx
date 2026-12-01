@@ -8,15 +8,13 @@ import { RealScoutHomeValue } from '@/components/widgets/RealScoutHomeValue';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
   generateLocalBusinessSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type ISouthernHighlandsProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/divorce-realtor-southern-highlands';
 
@@ -35,18 +33,15 @@ export default async function SouthernHighlands(props: ISouthernHighlandsProps) 
   const { locale } = await props.params;
   setRequestLocale(locale);
   const currentPath = '/divorce-realtor-southern-highlands';
-  const localBusinessSchema = generateLocalBusinessSchema();
-  localBusinessSchema.areaServed = [{ '@type': 'City', 'name': 'Southern Highlands' }];
+  const localBusinessSchema = generateLocalBusinessSchema('Southern Highlands');
   const serviceSchema = generateServiceSchema(
     'Southern Highlands Divorce Real Estate Services',
     'Southern Highlands Las Vegas divorce realtor specializing in luxury home sales during divorce, fair buyouts, and neutral representation.',
     'Southern Highlands',
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
-
   return (
     <>
-      <StructuredData data={[localBusinessSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[localBusinessSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="Southern Highlands Las Vegas Divorce Realtor"
         heroSubhead="Divorce Real Estate Agent Southern Highlands NV"

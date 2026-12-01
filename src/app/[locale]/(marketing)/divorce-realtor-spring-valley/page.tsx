@@ -5,15 +5,13 @@ import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
   generateLocalBusinessSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type ISpringValleyProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/divorce-realtor-spring-valley';
 
@@ -32,18 +30,15 @@ export default async function SpringValley(props: ISpringValleyProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
   const currentPath = '/divorce-realtor-spring-valley';
-  const localBusinessSchema = generateLocalBusinessSchema();
-  localBusinessSchema.areaServed = [{ '@type': 'City', 'name': 'Spring Valley' }];
+  const localBusinessSchema = generateLocalBusinessSchema('Spring Valley');
   const serviceSchema = generateServiceSchema(
     'Spring Valley Divorce Real Estate Services',
     'Spring Valley Las Vegas divorce realtor helping with property division, selling houses during divorce, and neutral representation.',
     'Spring Valley',
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
-
   return (
     <>
-      <StructuredData data={[localBusinessSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[localBusinessSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="Spring Valley Las Vegas Divorce Realtor"
         heroSubhead="Divorce Real Estate Agent Spring Valley NV"

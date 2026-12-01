@@ -3,7 +3,6 @@ import type { PageProps } from '@/types';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
-import { MarketingPageSchema } from '@/components/seo/MarketingPageSchema';
 import { VisibleNapBlock } from '@/components/seo/VisibleNapBlock';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
@@ -32,7 +31,6 @@ export default async function HomesPage(props: PageProps) {
 
   return (
     <>
-      <MarketingPageSchema />
       <div className="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl">
           <h1 className="mb-4 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">

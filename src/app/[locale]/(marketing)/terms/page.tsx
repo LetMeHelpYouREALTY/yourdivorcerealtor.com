@@ -2,9 +2,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
-import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
-import { generateRealEstateAgentSchema } from '@/lib/schema';
 import {
   BROKERAGE_NAME,
   NAP_ADDRESS_LOCALITY,
@@ -20,8 +18,6 @@ import {
 type PageProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/terms';
 
@@ -43,7 +39,6 @@ export default async function TermsPage(props: PageProps) {
 
   return (
     <>
-      <StructuredData data={[generateRealEstateAgentSchema()]} />
       <DivorcePageTemplate
         h1="Terms of Use"
         heroSubhead="Rules and disclaimers for using this website and working with our team."

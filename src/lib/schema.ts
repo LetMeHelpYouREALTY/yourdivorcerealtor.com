@@ -17,6 +17,8 @@ import {
   NAP_GEO_LONGITUDE,
   NAP_POSTAL_CODE,
   NAP_STREET_ADDRESS,
+  REAL_ESTATE_LICENSE_NV,
+  SITE_EMAIL,
   SITE_PHONE_E164,
 } from '@/lib/site-contact';
 
@@ -25,15 +27,39 @@ type CitySchema = {
   'name': string;
 };
 
+/** Stable JSON-LD node ids for entity linking across pages (SEO / GEO / AEO). */
+export const SCHEMA_IDS = {
+  website: `${siteUrl}/#website`,
+  organization: `${siteUrl}/#organization`,
+  localBusiness: `${siteUrl}/#localbusiness`,
+  realEstateAgent: `${siteUrl}/#realestateagent`,
+} as const;
+
+const AGENT_IMAGE = cloudflareImageUrl(
+  CLOUDFLARE_IMAGE_IDS['dr-jan-duffy-agent'],
+  getCloudflareHeroLcpVariant(),
+);
+
+const DEFAULT_AREA_SERVED: CitySchema[] = [
+  { '@type': 'City', 'name': 'Las Vegas' },
+  { '@type': 'City', 'name': 'Henderson' },
+  { '@type': 'City', 'name': 'Summerlin' },
+  { '@type': 'City', 'name': 'North Las Vegas' },
+  { '@type': 'City', 'name': 'Green Valley' },
+  { '@type': 'City', 'name': 'Spring Valley' },
+];
+
 export type RealEstateAgentSchema = {
   '@context': string;
   '@type': 'RealEstateAgent';
+  '@id'?: string;
   'name': string;
   'jobTitle': string;
   'description': string;
   'url': string;
   'telephone': string;
   'email'?: string;
+  'image'?: string | string[];
   'address': {
     '@type': 'PostalAddress';
     'streetAddress'?: string;
@@ -53,15 +79,21 @@ export type RealEstateAgentSchema = {
   };
   'priceRange'?: string;
   'areaServed': CitySchema[];
+  'knowsAbout'?: string[];
+  'identifier'?: string;
 };
 
 export type LocalBusinessSchema = {
   '@context': string;
-  '@type': 'LocalBusiness';
+  '@type': string | string[];
+  '@id'?: string;
   'name': string;
   'description': string;
   'url': string;
   'telephone': string;
+  'email'?: string;
+  'image'?: string | string[];
+  'priceRange'?: string;
   'address': {
     '@type': 'PostalAddress';
     'streetAddress'?: string;
@@ -81,8 +113,10 @@ export type LocalBusinessSchema = {
     'opens': string;
     'closes': string;
   }[];
-  'priceRange'?: string;
   'areaServed': CitySchema[];
+  'sameAs'?: string[];
+  'parentOrganization'?: { '@type': string; 'name': string };
+  'identifier'?: string;
 };
 
 /**
@@ -208,30 +242,45 @@ export type CarouselItemListSchema = {
 export type WebSiteSchema = {
   '@context': string;
   '@type': 'WebSite';
+  '@id'?: string;
   'name': string;
   'url': string;
-  'potentialAction'?: {
-    '@type': 'SearchAction';
-    'target': {
-      '@type': 'EntryPoint';
-      'urlTemplate': string;
-    };
-    'query-input': string;
-  };
+  'publisher'?: { '@id': string };
+  'inLanguage'?: string;
 };
 
 export type OrganizationSchema = {
   '@context': string;
   '@type': 'Organization';
+  '@id'?: string;
   'name': string;
   'url': string;
-  'logo'?: string;
+  'logo'?: string | { '@type': 'ImageObject'; 'url': string };
   'sameAs'?: string[];
+  'email'?: string;
   'contactPoint'?: {
     '@type': 'ContactPoint';
     'telephone': string;
     'contactType': string;
     'areaServed': string;
+    'email'?: string;
+  };
+};
+
+export type WebPageSchema = {
+  '@context': string;
+  '@type': 'WebPage';
+  '@id': string;
+  'url': string;
+  'name': string;
+  'description'?: string;
+  'isPartOf'?: { '@id': string };
+  'about'?: { '@id': string };
+  'primaryImageOfPage'?: { '@type': 'ImageObject'; 'url': string };
+  'inLanguage'?: string;
+  'speakable'?: {
+    '@type': 'SpeakableSpecification';
+    'cssSelector': string[];
   };
 };
 
@@ -289,11 +338,17 @@ export function generateRealEstateAgentSchema(): RealEstateAgentSchema {
   return {
     '@context': 'https://schema.org',
     '@type': 'RealEstateAgent',
+    '@id': SCHEMA_IDS.realEstateAgent,
     'name': 'Dr. Jan Duffy',
-    'jobTitle': 'Divorce Real Estate Specialist',
-    'description': 'Expert divorce real estate services in Las Vegas. Helping divorcing homeowners navigate property division with compassion and expertise.',
+    'jobTitle': 'Luxury Divorce Real Estate Specialist',
+    'description':
+      'Dr. Jan Duffy provides confidential luxury divorce real estate services in Las Vegas and Henderson—property division, high-value home sales, buyouts, and court-aware timelines.',
     'url': siteUrl,
     'telephone': SITE_PHONE_E164,
+    'email': SITE_EMAIL,
+    'image': AGENT_IMAGE,
+    'identifier': REAL_ESTATE_LICENSE_NV,
+    'priceRange': '$$$$',
     'address': {
       '@type': 'PostalAddress',
       'streetAddress': NAP_STREET_ADDRESS,
@@ -311,26 +366,47 @@ export function generateRealEstateAgentSchema(): RealEstateAgentSchema {
       '@type': 'RealEstateAgent',
       'name': BROKERAGE_NAME,
     },
-    'areaServed': [
-      { '@type': 'City', 'name': 'Las Vegas' },
-      { '@type': 'City', 'name': 'Henderson' },
-      { '@type': 'City', 'name': 'Summerlin' },
-      { '@type': 'City', 'name': 'North Las Vegas' },
+    'areaServed': DEFAULT_AREA_SERVED,
+    'knowsAbout': [
+      'Divorce real estate',
+      'Luxury home sales',
+      'Nevada community property',
+      'Divorce buyouts',
+      'Court-ordered home sales',
     ],
   };
 }
 
 /**
- * Generate LocalBusiness schema
+ * Generate LocalBusiness schema (GBP-aligned NAP). Also typed as RealEstateAgent for local SEO.
+ * Pass `areaServedCity` on community pages for a city-scoped node id.
  */
-export function generateLocalBusinessSchema(): LocalBusinessSchema {
+export function generateLocalBusinessSchema(areaServedCity?: string): LocalBusinessSchema {
+  const areaServed: CitySchema[] = areaServedCity
+    ? [{ '@type': 'City', 'name': areaServedCity }]
+    : DEFAULT_AREA_SERVED;
+  const id = areaServedCity
+    ? `${siteUrl}/#localbusiness-${areaServedCity.toLowerCase().replace(/\s+/g, '-')}`
+    : SCHEMA_IDS.localBusiness;
+  const name = areaServedCity
+    ? `Dr. Jan Duffy - ${areaServedCity} Divorce Real Estate`
+    : 'Dr. Jan Duffy - Luxury Divorce Real Estate';
+  const description = areaServedCity
+    ? `Divorce real estate specialist serving ${areaServedCity}, Nevada. Confidential guidance for home sales, buyouts, and property division during divorce.`
+    : 'Luxury divorce real estate specialist serving Las Vegas and Henderson. Confidential guidance for high-value home sales, buyouts, and property division.';
+
   return {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    'name': 'Dr. Jan Duffy - Divorce Real Estate Specialist',
-    'description': 'Expert divorce real estate services in Las Vegas. Specialized in helping divorcing homeowners navigate property division.',
+    '@type': ['LocalBusiness', 'RealEstateAgent'],
+    '@id': id,
+    name,
+    description,
     'url': siteUrl,
     'telephone': SITE_PHONE_E164,
+    'email': SITE_EMAIL,
+    'image': [AGENT_IMAGE, `${siteUrl}/images/logo/berkshire-hathaway-quality-seal.png`],
+    'priceRange': '$$$$',
+    'identifier': REAL_ESTATE_LICENSE_NV,
     'address': {
       '@type': 'PostalAddress',
       'streetAddress': NAP_STREET_ADDRESS,
@@ -352,14 +428,11 @@ export function generateLocalBusinessSchema(): LocalBusinessSchema {
         'closes': '16:00',
       },
     ],
-    'areaServed': [
-      { '@type': 'City', 'name': 'Las Vegas' },
-      { '@type': 'City', 'name': 'Henderson' },
-      { '@type': 'City', 'name': 'Summerlin' },
-      { '@type': 'City', 'name': 'North Las Vegas' },
-      { '@type': 'City', 'name': 'Green Valley' },
-      { '@type': 'City', 'name': 'Spring Valley' },
-    ],
+    areaServed,
+    'parentOrganization': {
+      '@type': 'Organization',
+      'name': BROKERAGE_NAME,
+    },
   };
 }
 
@@ -548,16 +621,11 @@ export function generateWebSiteSchema(): WebSiteSchema {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    'name': 'Dr. Jan Duffy - Divorce Real Estate Specialist',
+    '@id': SCHEMA_IDS.website,
+    'name': 'Your Divorce Realtor | Dr. Jan Duffy',
     'url': siteUrl,
-    'potentialAction': {
-      '@type': 'SearchAction',
-      'target': {
-        '@type': 'EntryPoint',
-        'urlTemplate': `${siteUrl}/search?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
+    'publisher': { '@id': SCHEMA_IDS.organization },
+    'inLanguage': 'en-US',
   };
 }
 
@@ -568,14 +636,51 @@ export function generateOrganizationSchema(): OrganizationSchema {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    'name': 'Dr. Jan Duffy - Divorce Real Estate Specialist',
+    '@id': SCHEMA_IDS.organization,
+    'name': 'Dr. Jan Duffy - Luxury Divorce Real Estate',
     'url': siteUrl,
-    'logo': `${siteUrl}/images/logo/berkshire-hathaway-quality-seal.png`,
+    'email': SITE_EMAIL,
+    'logo': {
+      '@type': 'ImageObject',
+      'url': `${siteUrl}/images/logo/berkshire-hathaway-quality-seal.png`,
+    },
     'contactPoint': {
       '@type': 'ContactPoint',
       'telephone': SITE_PHONE_E164,
-      'contactType': 'Customer Service',
+      'contactType': 'customer service',
       'areaServed': 'US',
+      'email': SITE_EMAIL,
+    },
+  };
+}
+
+/**
+ * WebPage + speakable selectors for AEO / answer engines.
+ */
+export function generateWebPageSchema(input: {
+  path: string;
+  name: string;
+  description?: string;
+  imageUrl?: string;
+}): WebPageSchema {
+  const path = input.path.startsWith('/') ? input.path : `/${input.path}`;
+  const url = path === '/' ? `${siteUrl}/` : `${siteUrl}${path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    'name': input.name,
+    ...(input.description ? { description: input.description } : {}),
+    'isPartOf': { '@id': SCHEMA_IDS.website },
+    'about': { '@id': SCHEMA_IDS.localBusiness },
+    ...(input.imageUrl
+      ? { primaryImageOfPage: { '@type': 'ImageObject', 'url': input.imageUrl } }
+      : {}),
+    'inLanguage': 'en-US',
+    'speakable': {
+      '@type': 'SpeakableSpecification',
+      'cssSelector': ['h1', 'h2', 'article', '.prose'],
     },
   };
 }

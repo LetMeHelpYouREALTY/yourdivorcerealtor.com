@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
-import { MarketingPageSchema } from '@/components/seo/MarketingPageSchema';
 import { VisibleNapBlock } from '@/components/seo/VisibleNapBlock';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
@@ -30,7 +29,6 @@ export default async function SellPage(props: SellPageProps) {
 
   return (
     <>
-      <MarketingPageSchema />
       <div className="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl">
           <h1 className="mb-6 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">

@@ -7,11 +7,9 @@ import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
-  generateRealEstateAgentSchema,
   generateServiceSchema,
-} from '@/lib/schema';
 
-export const dynamic = 'force-dynamic';
+} from '@/lib/schema';
 
 const path = '/divorce-home-sale-timeline';
 
@@ -36,11 +34,10 @@ export default async function DivorceHomeSaleTimeline(props: PageProps) {
     'Complete timeline guide: How long to sell house in divorce. Average timeframes, factors affecting timeline, and what to expect at each stage.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[serviceSchema]} />
       <DivorcePageTemplate
         h1="How Long to Sell House in Divorce: Complete Timeline Guide"
         heroSubhead="Know What to Expect and When"

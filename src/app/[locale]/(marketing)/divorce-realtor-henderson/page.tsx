@@ -8,15 +8,13 @@ import { RealScoutHomeValue } from '@/components/widgets/RealScoutHomeValue';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
   generateLocalBusinessSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type IHendersonProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/divorce-realtor-henderson';
 
@@ -36,18 +34,15 @@ export default async function Henderson(props: IHendersonProps) {
   setRequestLocale(locale);
 
   const currentPath = '/divorce-realtor-henderson';
-  const localBusinessSchema = generateLocalBusinessSchema();
-  localBusinessSchema.areaServed = [{ '@type': 'City', 'name': 'Henderson' }];
+  const localBusinessSchema = generateLocalBusinessSchema('Henderson');
   const serviceSchema = generateServiceSchema(
     'Henderson Divorce Real Estate Services',
     'Henderson divorce realtor helping divorcing homeowners sell house divorce Henderson NV. Expert divorce real estate agent in Henderson, Nevada.',
     'Henderson',
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
-
   return (
     <>
-      <StructuredData data={[localBusinessSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[localBusinessSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="Henderson Divorce Real Estate Agent"
         heroSubhead="Selling House Divorce Henderson NV - Expert Guidance"

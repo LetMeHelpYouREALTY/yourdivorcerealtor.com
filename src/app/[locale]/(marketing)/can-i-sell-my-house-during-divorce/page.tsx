@@ -9,11 +9,9 @@ import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
-} from '@/lib/schema';
 
-export const dynamic = 'force-dynamic';
+} from '@/lib/schema';
 
 const path = '/can-i-sell-my-house-during-divorce';
 
@@ -46,11 +44,10 @@ export default async function CanISellMyHouseDuringDivorce(props: PageProps) {
     'Yes, you can sell your house during divorce. Learn when you can sell, legal requirements, spouse approval, and how to proceed.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="Can I Sell My House During Divorce? Yes, Here's How"
         heroSubhead="Understanding Your Rights and Options"

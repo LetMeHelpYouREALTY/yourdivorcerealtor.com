@@ -5,15 +5,13 @@ import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
   generateLocalBusinessSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type IMountainsEdgeProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/divorce-realtor-mountains-edge';
 
@@ -32,18 +30,15 @@ export default async function MountainsEdge(props: IMountainsEdgeProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
   const currentPath = '/divorce-realtor-mountains-edge';
-  const localBusinessSchema = generateLocalBusinessSchema();
-  localBusinessSchema.areaServed = [{ '@type': 'City', 'name': 'Mountains Edge' }];
+  const localBusinessSchema = generateLocalBusinessSchema('Mountains Edge');
   const serviceSchema = generateServiceSchema(
     'Mountains Edge Divorce Real Estate Services',
     'Mountains Edge Las Vegas divorce realtor supporting homeowners with valuations, listings, and property division during divorce.',
     'Mountains Edge',
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
-
   return (
     <>
-      <StructuredData data={[localBusinessSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[localBusinessSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="Mountains Edge Las Vegas Divorce Realtor"
         heroSubhead="Divorce Real Estate Agent Mountains Edge NV"

@@ -5,15 +5,13 @@ import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type IAttorneyResourcesProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/attorney-resources';
 
@@ -38,11 +36,10 @@ export default async function AttorneyResources(props: IAttorneyResourcesProps) 
     'Real estate expert for family law attorneys. Divorce attorney real estate referral services. Property valuations, expert testimony, court-appointed real estate Nevada.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[serviceSchema]} />
       <DivorcePageTemplate
         currentPath={currentPath}
         h1="Attorney Resources for Divorce Real Estate"

@@ -6,8 +6,8 @@ import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 const path = '/divorce-real-estate-mistakes';
@@ -15,8 +15,6 @@ const path = '/divorce-real-estate-mistakes';
 type IMistakesProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await props.params;
@@ -46,11 +44,10 @@ export default async function MistakesToAvoid(props: IMistakesProps) {
     'Common divorce real estate mistakes and how to avoid them. Learn from others\' experiences and protect your interests.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="Divorce Real Estate Mistakes to Avoid"
         heroSubhead="Learn from Others' Experiences"
