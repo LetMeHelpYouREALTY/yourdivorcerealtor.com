@@ -11,7 +11,7 @@ const meta = {
   },
   decorators: [
     Story => (
-      <NextIntlClientProvider locale="en" messages={messages}>
+      <NextIntlClientProvider locale="en" messages={messages} timeZone="America/Los_Angeles">
         <Story />
       </NextIntlClientProvider>
     ),

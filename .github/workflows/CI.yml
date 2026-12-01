@@ -161,10 +161,12 @@ jobs:
           CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
 
       - name: Fix test results permission # Give permissions to test results needed by Chromatic
+        if: success()
         run: |
           sudo chmod -R 777 test-results
 
       - name: Run visual regression tests
+        if: success() && secrets.CHROMATIC_PROJECT_TOKEN != ''
         uses: chromaui/action@v13
         with:
           playwright: true
@@ -189,12 +191,27 @@ jobs:
     if: github.event_name == 'pull_request'
 
     steps:
-      - uses: actions/checkout@v6
+      - name: Skip when Crowdin secrets are missing
+        id: crowdin-auth
+        env:
+          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
+        run: |
+          if [ -z "$CROWDIN_PROJECT_ID" ] || [ -z "$CROWDIN_PERSONAL_TOKEN" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Crowdin secrets not configured — skipping sync."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.crowdin-auth.outputs.skip != 'true'
+        uses: actions/checkout@v6
         with:
           ref: ${{ github.event.pull_request.head.sha }} # Crowdin Actions needs to push commits to the PR branch, checkout HEAD commit instead of merge commit
           fetch-depth: 0
 
-      - name: Crowdin action
+      - if: steps.crowdin-auth.outputs.skip != 'true'
+        name: Crowdin action
         uses: crowdin/github-action@v2
         with:
           upload_sources: true
