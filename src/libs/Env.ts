@@ -2,6 +2,8 @@ import { createEnv } from '@t3-oss/env-nextjs';
 import * as z from 'zod';
 
 export const Env = createEnv({
+  // CI often injects empty strings for unset secrets; treat "" as undefined
+  emptyStringAsUndefined: true,
   server: {
     ARCJET_KEY: z.string().startsWith('ajkey_').optional(),
     CLERK_SECRET_KEY: z.string().min(1).optional(),
