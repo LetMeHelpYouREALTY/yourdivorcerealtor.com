@@ -9,15 +9,13 @@ import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
   generateFAQPageSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type ISellingProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/selling-home-during-divorce';
 
@@ -69,12 +67,11 @@ export default async function SellingDuringDivorce(props: ISellingProps) {
     'Expert guidance for selling house during divorce in Las Vegas. Specialized divorce listing process with neutral representation.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
   const faqPageSchema = generateFAQPageSchema(sellingFaqs);
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema, realEstateAgentSchema, faqPageSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         currentPath={currentPath}
         h1="Selling House During Divorce Las Vegas"

@@ -7,8 +7,8 @@ import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 const path = '/divorce-real-estate-timeline';
@@ -16,8 +16,6 @@ const path = '/divorce-real-estate-timeline';
 type ITimelineProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await props.params;
@@ -47,11 +45,10 @@ export default async function Timeline(props: ITimelineProps) {
     'Understand the divorce real estate timeline and process. Know when you\'ll move and how long the process takes.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="Divorce Real Estate Timeline and Process"
         heroSubhead="Know When You'll Move"

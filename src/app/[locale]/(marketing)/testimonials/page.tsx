@@ -3,13 +3,12 @@ import { setRequestLocale } from 'next-intl/server';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
-import { generateRealEstateAgentSchema, generateReviewSchema } from '@/lib/schema';
+import { generateReviewSchema,
+} from '@/lib/schema';
 
 type ITestimonialsProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/testimonials';
 
@@ -29,7 +28,6 @@ export default async function Testimonials(props: ITestimonialsProps) {
   setRequestLocale(locale);
 
   const currentPath = '/testimonials';
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   // Generate Review schemas for each testimonial
   const reviewSchemas = [
@@ -67,7 +65,7 @@ export default async function Testimonials(props: ITestimonialsProps) {
 
   return (
     <>
-      <StructuredData data={[realEstateAgentSchema, ...reviewSchemas]} />
+      <StructuredData data={[...reviewSchemas]} />
       <DivorcePageTemplate
         h1="Divorce Real Estate Success Stories Las Vegas"
         heroSubhead="Real Stories from Real Families"

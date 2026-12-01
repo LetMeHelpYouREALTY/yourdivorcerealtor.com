@@ -8,8 +8,8 @@ import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
   generateFAQPageSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 const path = '/divorce-property-division';
@@ -17,8 +17,6 @@ const path = '/divorce-property-division';
 type IPropertyDivisionProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await props.params;
@@ -48,7 +46,6 @@ export default async function PropertyDivision(props: IPropertyDivisionProps) {
     'Expert guidance for Nevada divorce property division. Fair valuations and equitable solutions for dividing real estate assets during divorce.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
   const propertyDivisionFaqs = [
     {
       question: 'How is the house divided in a Nevada divorce?',
@@ -67,7 +64,7 @@ export default async function PropertyDivision(props: IPropertyDivisionProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema, realEstateAgentSchema, faqPageSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Divorce Property Division in Las Vegas"
         heroSubhead="Fair and Equitable Solutions"

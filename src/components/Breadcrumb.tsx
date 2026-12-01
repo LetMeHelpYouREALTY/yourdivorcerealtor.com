@@ -2,19 +2,26 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { generateBreadcrumbListSchema } from '@/lib/schema';
+import { StructuredData } from '@/components/seo/StructuredData';
+import { generateBreadcrumbListSchema, generateWebPageSchema } from '@/lib/schema';
+import { routing } from '@/libs/I18nRouting';
+
+const baseUrl = 'https://www.yourdivorcerealtor.com';
 
 /**
- * Breadcrumb Navigation Component
- * Auto-generates breadcrumbs from current route
- * Includes JSON-LD structured data for SEO
+ * Breadcrumb navigation + BreadcrumbList / WebPage JSON-LD.
+ * Strips locale prefixes so /fr/... crumbs never pollute English canonical graph.
  */
 export function Breadcrumb() {
   const pathname = usePathname();
-  const baseUrl = 'https://www.yourdivorcerealtor.com';
+  const rawSegments = pathname?.split('/').filter(Boolean) || [];
+  const pathSegments = rawSegments.filter(
+    segment => !routing.locales.includes(segment as 'en' | 'fr'),
+  );
 
-  // Generate breadcrumb items from pathname
-  const pathSegments = pathname?.split('/').filter(Boolean) || [];
+  if (pathSegments.length === 0) {
+    return null;
+  }
 
   const breadcrumbItems = [
     { name: 'Home', url: `${baseUrl}/` },
@@ -28,30 +35,24 @@ export function Breadcrumb() {
     }),
   ];
 
-  // Generate structured data
+  const current = breadcrumbItems[breadcrumbItems.length - 1]!;
+  const currentPath = current.url.replace(baseUrl, '') || '/';
   const breadcrumbSchema = generateBreadcrumbListSchema(breadcrumbItems);
-
-  // Don't show breadcrumb on homepage
-  if (pathname === '/' || pathname === '') {
-    return null;
-  }
+  const webPageSchema = generateWebPageSchema({
+    path: currentPath,
+    name: current.name,
+  });
 
   return (
     <>
-      {/* JSON-LD Structured Data */}
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react-dom/no-dangerously-set-innerhtml -- JSON-LD from route-derived schema
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <StructuredData data={[breadcrumbSchema, webPageSchema]} />
 
-      {/* Breadcrumb Navigation */}
       <nav
-        className="border-b border-gray-200 bg-gray-50 py-3"
+        className="border-b border-line bg-pearl/80 py-3"
         aria-label="Breadcrumb"
       >
         <div className="container mx-auto px-4">
-          <ol className="flex items-center space-x-2 text-sm">
+          <ol className="flex flex-wrap items-center space-x-2 gap-y-1 text-sm">
             {breadcrumbItems.map((item, index) => {
               const isLast = index === breadcrumbItems.length - 1;
 
@@ -59,7 +60,7 @@ export function Breadcrumb() {
                 <li key={item.url} className="flex items-center">
                   {index > 0 && (
                     <svg
-                      className="mx-2 h-4 w-4 text-gray-400"
+                      className="mx-2 h-4 w-4 text-ink-muted"
                       fill="currentColor"
                       viewBox="0 0 20 20"
                       aria-hidden="true"
@@ -73,14 +74,14 @@ export function Breadcrumb() {
                   )}
                   {isLast
                     ? (
-                        <span className="font-medium text-gray-700" aria-current="page">
+                        <span className="font-medium text-ink" aria-current="page">
                           {item.name}
                         </span>
                       )
                     : (
                         <Link
-                          href={item.url.replace(baseUrl, '')}
-                          className="text-gray-500 transition-colors hover:text-gray-700"
+                          href={item.url.replace(baseUrl, '') || '/'}
+                          className="text-ink-muted transition-colors hover:text-ink"
                           prefetch={true}
                         >
                           {item.name}

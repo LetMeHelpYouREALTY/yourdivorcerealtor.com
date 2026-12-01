@@ -9,11 +9,9 @@ import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
-} from '@/lib/schema';
 
-export const dynamic = 'force-dynamic';
+} from '@/lib/schema';
 
 const path = '/one-spouse-wont-sell-house-divorce';
 
@@ -45,11 +43,10 @@ export default async function OneSpouseWontSellHouseDivorce(props: PageProps) {
     'What to do when one spouse won\'t sell house during divorce. Legal options, forced sale divorce Nevada, court-ordered sales, and mediation strategies.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="One Spouse Won't Sell House Divorce: Your Legal Options"
         heroSubhead="Navigate Forced Sales and Court-Ordered Solutions"

@@ -5,15 +5,13 @@ import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
   generateLocalBusinessSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type IAlianteProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/divorce-realtor-aliante';
 
@@ -32,18 +30,15 @@ export default async function Aliante(props: IAlianteProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
   const currentPath = '/divorce-realtor-aliante';
-  const localBusinessSchema = generateLocalBusinessSchema();
-  localBusinessSchema.areaServed = [{ '@type': 'City', 'name': 'Aliante' }];
+  const localBusinessSchema = generateLocalBusinessSchema('Aliante');
   const serviceSchema = generateServiceSchema(
     'Aliante Divorce Real Estate Services',
     'Aliante North Las Vegas divorce realtor guiding homeowners through property division, buyouts, and home sales during divorce.',
     'Aliante',
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
-
   return (
     <>
-      <StructuredData data={[localBusinessSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[localBusinessSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="Aliante North Las Vegas Divorce Realtor"
         heroSubhead="Divorce Real Estate Agent Aliante NV"

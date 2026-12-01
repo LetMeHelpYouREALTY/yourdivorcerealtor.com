@@ -10,13 +10,11 @@ import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 const pagePath = '/what-to-do-with-house-in-divorce';
-
-export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await props.params;
@@ -48,11 +46,10 @@ export default async function WhatToDoWithHouseInDivorce(props: PageProps) {
     'Complete guide to your options: sell, buyout, co-own, refinance. Understand each option and make informed decisions.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="What to Do with House in Divorce: Your Complete Options Guide"
         heroSubhead="Understand All Your Options and Make Informed Decisions"

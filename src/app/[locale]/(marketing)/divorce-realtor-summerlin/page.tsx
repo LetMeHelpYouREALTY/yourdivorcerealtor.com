@@ -8,15 +8,13 @@ import { RealScoutHomeValue } from '@/components/widgets/RealScoutHomeValue';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
   generateLocalBusinessSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type ISummerlinProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/divorce-realtor-summerlin';
 
@@ -35,18 +33,15 @@ export default async function Summerlin(props: ISummerlinProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
   const currentPath = '/divorce-realtor-summerlin';
-  const localBusinessSchema = generateLocalBusinessSchema();
-  localBusinessSchema.areaServed = [{ '@type': 'City', 'name': 'Summerlin' }];
+  const localBusinessSchema = generateLocalBusinessSchema('Summerlin');
   const serviceSchema = generateServiceSchema(
     'Summerlin Divorce Real Estate Services',
     'Divorce realtor Summerlin helping divorcing homeowners. Summerlin divorce home sale expert. Property division, home sales, and buyouts in Summerlin, Las Vegas.',
     'Summerlin',
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
-
   return (
     <>
-      <StructuredData data={[localBusinessSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[localBusinessSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="Divorce Realtor Summerlin"
         heroSubhead="Summerlin Divorce Home Sale Expert"

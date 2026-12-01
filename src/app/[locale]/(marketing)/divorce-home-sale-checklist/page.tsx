@@ -7,11 +7,9 @@ import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
-  generateRealEstateAgentSchema,
   generateServiceSchema,
-} from '@/lib/schema';
 
-export const dynamic = 'force-dynamic';
+} from '@/lib/schema';
 
 const path = '/divorce-home-sale-checklist';
 
@@ -36,11 +34,10 @@ export default async function DivorceHomeSaleChecklist(props: PageProps) {
     'Complete divorce home sale checklist. Step-by-step checklist for selling your home during divorce. Downloadable PDF option. Everything you need to know.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[serviceSchema]} />
       <DivorcePageTemplate
         h1="Divorce Home Sale Checklist: Complete Step-by-Step Guide"
         heroSubhead="Stay Organized Throughout the Process"

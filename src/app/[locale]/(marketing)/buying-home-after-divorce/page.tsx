@@ -9,15 +9,13 @@ import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type IBuyingProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/buying-home-after-divorce';
 
@@ -49,11 +47,10 @@ export default async function BuyingAfterDivorce(props: IBuyingProps) {
     'Expert guidance for buying a home after divorce in Las Vegas. Specialized support for post-divorce home buying.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="Buying a Home After Divorce in Las Vegas"
         heroSubhead="Your Fresh Start Awaits"

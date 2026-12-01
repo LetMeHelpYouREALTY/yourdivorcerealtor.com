@@ -5,15 +5,13 @@ import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type IStagingProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/divorce-home-staging';
 
@@ -38,11 +36,10 @@ export default async function HomeStaging(props: IStagingProps) {
     'Expert home staging tips for selling during divorce. Maximize appeal and value with professional staging guidance.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[serviceSchema]} />
       <DivorcePageTemplate
         h1="Divorce Home Staging Tips Las Vegas"
         heroSubhead="Maximize Appeal and Value"

@@ -14,10 +14,10 @@ import { StructuredData } from '@/components/seo/StructuredData';
 import { LazyWhenVisible } from '@/components/shared/LazyWhenVisible';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
-  generateLocalBusinessSchema,
   generateOrganizationSchema,
-  generateRealEstateAgentSchema,
+  generateWebPageSchema,
   generateWebSiteSchema,
+
 } from '@/lib/schema';
 
 const homeValueSkeleton = (
@@ -132,8 +132,13 @@ export default async function Index(props: PageProps) {
 
   const webSiteSchema = generateWebSiteSchema();
   const organizationSchema = generateOrganizationSchema();
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
-  const localBusinessSchema = generateLocalBusinessSchema();
+  const webPageSchema = generateWebPageSchema({
+    path: '/',
+    name: 'Luxury Divorce Real Estate Agent Las Vegas | Dr. Jan Duffy',
+    description:
+      'Confidential luxury real estate for divorce transitions in Las Vegas and Henderson — high-value home sales, buyouts, and equitable division.',
+    imageUrl: 'https://www.yourdivorcerealtor.com/images/hero/luxury-divorce-hero.jpg',
+  });
 
   return (
     <>
@@ -141,8 +146,7 @@ export default async function Index(props: PageProps) {
         data={[
           webSiteSchema,
           organizationSchema,
-          realEstateAgentSchema,
-          localBusinessSchema,
+          webPageSchema,
         ]}
       />
 

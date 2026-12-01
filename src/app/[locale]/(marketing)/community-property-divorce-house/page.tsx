@@ -10,11 +10,9 @@ import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
   generateFAQPageSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
-} from '@/lib/schema';
 
-export const dynamic = 'force-dynamic';
+} from '@/lib/schema';
 
 const path = '/community-property-divorce-house';
 
@@ -62,12 +60,11 @@ export default async function CommunityPropertyDivorceHouse(props: PageProps) {
     'Complete guide to community property and divorce house in Nevada. How community property laws affect property division, home sales, and equity split.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
   const faqPageSchema = generateFAQPageSchema(communityPropertyFaqs);
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema, realEstateAgentSchema, faqPageSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Community Property and Divorce House: Nevada Law Guide"
         heroSubhead="Understanding How Community Property Laws Affect Your Home"

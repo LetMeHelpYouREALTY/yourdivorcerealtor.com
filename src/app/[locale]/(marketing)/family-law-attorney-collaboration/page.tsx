@@ -4,15 +4,13 @@ import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type IAttorneyCollabProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/family-law-attorney-collaboration';
 
@@ -37,11 +35,10 @@ export default async function AttorneyCollaboration(props: IAttorneyCollabProps)
     'Family law real estate specialist collaborating with attorneys. Collaborative divorce real estate services. Expert coordination, property valuations, and transaction support for family law cases.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[serviceSchema]} />
       <DivorcePageTemplate
         h1="Working with Family Law Attorneys on Divorce Property"
         heroSubhead="Professional Collaboration for Your Clients"

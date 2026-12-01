@@ -9,11 +9,9 @@ import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
-} from '@/lib/schema';
 
-export const dynamic = 'force-dynamic';
+} from '@/lib/schema';
 
 const path = '/how-to-sell-house-during-divorce';
 
@@ -45,11 +43,10 @@ export default async function HowToSellHouseDuringDivorce(props: PageProps) {
     'Complete guide on how to sell house during divorce. Step-by-step process, timeline, checklist, and expert guidance.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="How to Sell House During Divorce: Complete Step-by-Step Guide"
         heroSubhead="Navigate the Process with Confidence and Clarity"

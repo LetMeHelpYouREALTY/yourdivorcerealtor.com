@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { EngagementPhoneLink } from '@/components/analytics/EngagementPhoneLink';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
-import { generateLocalBusinessSchema } from '@/lib/schema';
 import {
   BROKERAGE_NAME,
   NAP_ADDRESS_LOCALITY,
@@ -11,6 +10,7 @@ import {
   PROFESSIONAL_PHONE_DISPLAY,
   PROFESSIONAL_PHONE_TEL,
   REAL_ESTATE_LICENSE_NV,
+  SITE_EMAIL,
   SITE_PHONE_DISPLAY,
   SITE_PHONE_TEL,
 } from '@/lib/site-contact';
@@ -24,9 +24,6 @@ import {
  */
 export function Footer() {
   const currentYear = new Date().getFullYear();
-
-  // Generate structured data for SEO
-  const localBusinessSchema = generateLocalBusinessSchema();
 
   const communities = [
     { name: 'Henderson', href: '/divorce-realtor-henderson' },
@@ -78,13 +75,7 @@ export function Footer() {
 
   return (
     <footer className="bg-ink py-12 text-white" role="contentinfo">
-      {/* Structured Data for SEO */}
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react-dom/no-dangerously-set-innerhtml -- JSON-LD LocalBusiness
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-      />
-
+      {/* LocalBusiness JSON-LD is emitted via MarketingPageSchema / page StructuredData — visible NAP only here. */}
       <div className="container mx-auto px-4">
         {/* Primary CTA: Schedule a consultation */}
         <div className="mb-10 flex flex-col items-center gap-4 border border-white/10 px-6 py-8 text-center">
@@ -193,6 +184,14 @@ export function Footer() {
                   {' '}
                   {PROFESSIONAL_PHONE_DISPLAY}
                 </EngagementPhoneLink>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${SITE_EMAIL}`}
+                  className="rounded text-gray-300 transition-colors hover:text-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                >
+                  {SITE_EMAIL}
+                </a>
               </li>
               <li className="mt-4">
                 <Link

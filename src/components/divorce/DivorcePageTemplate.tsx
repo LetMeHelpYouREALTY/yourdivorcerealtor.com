@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { BylineDate } from '@/components/seo/BylineDate';
 import { RelatedContent } from '@/components/seo/RelatedContent';
+import { VisibleNapBlock } from '@/components/seo/VisibleNapBlock';
 import { RealScoutCondoListings } from '@/components/widgets/RealScoutCondoListings';
 import { RealScoutFamilyHomes } from '@/components/widgets/RealScoutFamilyHomes';
 import { RealScoutHomeValue } from '@/components/widgets/RealScoutHomeValue';
@@ -112,17 +113,21 @@ export function DivorcePageTemplate({
         <RelatedContent currentPath={currentPath} />
       )}
 
+      <div className="container mx-auto px-4 pb-4 sm:px-6 lg:px-8">
+        <VisibleNapBlock className="mx-auto max-w-4xl" />
+      </div>
+
       {/* Final CTA */}
       <section className="relative overflow-hidden py-16 sm:py-20">
         <div className="absolute inset-0 bg-gradient-to-b from-blue-50 to-white" />
         <div className="relative container mx-auto px-4 text-center sm:px-6">
-          <h2 className="mb-3 text-2xl font-bold text-gray-900 sm:text-3xl">
+          <h2 className="font-display mb-3 text-2xl font-medium text-ink sm:text-3xl">
             Ready to Take the Next Step?
           </h2>
-          <p className="mx-auto mb-8 max-w-2xl text-lg text-gray-600 sm:text-xl">
+          <p className="mx-auto mb-8 max-w-2xl text-lg text-ink-muted sm:text-xl">
             Schedule a confidential consultation with Dr. Jan Duffy today.
           </p>
-          <DivorceCTA variant="primary" className="rounded-xl px-8 py-4 shadow-lg transition-shadow hover:shadow-xl" />
+          <DivorceCTA variant="primary" className="rounded-sm px-8 py-4 shadow-sm transition-shadow hover:shadow-md" />
         </div>
       </section>
     </>

@@ -5,15 +5,13 @@ import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
   generateLocalBusinessSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type IEnterpriseProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/divorce-realtor-enterprise';
 
@@ -32,18 +30,15 @@ export default async function Enterprise(props: IEnterpriseProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
   const currentPath = '/divorce-realtor-enterprise';
-  const localBusinessSchema = generateLocalBusinessSchema();
-  localBusinessSchema.areaServed = [{ '@type': 'City', 'name': 'Enterprise' }];
+  const localBusinessSchema = generateLocalBusinessSchema('Enterprise');
   const serviceSchema = generateServiceSchema(
     'Enterprise Divorce Real Estate Services',
     'Enterprise Las Vegas divorce realtor helping divorcing homeowners sell houses, negotiate buyouts, and manage property division.',
     'Enterprise',
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
-
   return (
     <>
-      <StructuredData data={[localBusinessSchema, serviceSchema, realEstateAgentSchema]} />
+      <StructuredData data={[localBusinessSchema, serviceSchema]} />
       <DivorcePageTemplate
         h1="Enterprise Las Vegas Divorce Realtor"
         heroSubhead="Divorce Real Estate Agent Enterprise NV"

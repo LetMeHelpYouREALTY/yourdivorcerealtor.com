@@ -5,15 +5,13 @@ import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
   generateFAQPageSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 
 type IServicesProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/divorce-real-estate-services';
 
@@ -62,12 +60,11 @@ export default async function Services(props: IServicesProps) {
     'Comprehensive divorce real estate services in Las Vegas. Home valuation, property division, buyout assistance, specialized divorce listing process, and expert witness services.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas', 'Green Valley', 'Spring Valley'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
   const faqPageSchema = generateFAQPageSchema(servicesFaqs);
 
   return (
     <>
-      <StructuredData data={[serviceSchema, realEstateAgentSchema, faqPageSchema]} />
+      <StructuredData data={[serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Specialized Services for Divorcing Homeowners"
         heroSubhead="Divorce real estate requires specialized expertise that goes far beyond traditional real estate transactions. Dr. Jan Duffy provides comprehensive services designed specifically for divorcing homeowners in Las Vegas. Each service is customized to your unique situation, ensuring your property transaction supports your overall divorce resolution."

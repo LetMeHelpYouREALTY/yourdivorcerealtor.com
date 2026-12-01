@@ -11,6 +11,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
+        disallow: ['/sign-in', '/sign-up', '/dashboard', '/api/', '/fr/'],
       },
       {
         userAgent: 'GPTBot',

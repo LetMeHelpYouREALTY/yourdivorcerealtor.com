@@ -8,14 +8,12 @@ import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
   generateFAQPageSchema,
-  generateRealEstateAgentSchema,
+
 } from '@/lib/schema';
 
 type IFAQProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const path = '/faq';
 
@@ -95,11 +93,10 @@ export default async function FAQ(props: IFAQProps) {
   ];
 
   const faqPageSchema = generateFAQPageSchema(faqs);
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
 
   return (
     <>
-      <StructuredData data={[faqPageSchema, realEstateAgentSchema]} />
+      <StructuredData data={[faqPageSchema]} />
       <DivorcePageTemplate
         h1="Divorce Real Estate Questions Answered"
         heroSubhead="Your Questions, Expert Answers"

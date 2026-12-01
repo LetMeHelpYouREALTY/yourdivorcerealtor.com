@@ -9,8 +9,8 @@ import { StructuredData } from '@/components/seo/StructuredData';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
   generateFAQPageSchema,
-  generateRealEstateAgentSchema,
   generateServiceSchema,
+
 } from '@/lib/schema';
 import {
   BROKERAGE_NAME,
@@ -25,8 +25,6 @@ import {
 type IContactProps = {
   params: Promise<{ locale: string }>;
 };
-
-export const dynamic = 'force-dynamic';
 
 const whatToExpectFaqs = [
   {
@@ -69,12 +67,11 @@ export default async function Contact(props: IContactProps) {
     'Schedule a confidential consultation with Dr. Jan Duffy, your Las Vegas divorce real estate specialist. Expert guidance for property division and home sales during divorce.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
-  const realEstateAgentSchema = generateRealEstateAgentSchema();
   const faqPageSchema = generateFAQPageSchema(whatToExpectFaqs);
 
   return (
     <>
-      <StructuredData data={[serviceSchema, realEstateAgentSchema, faqPageSchema]} />
+      <StructuredData data={[serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Schedule Your Divorce Real Estate Consultation"
         heroSubhead="It's Never Too Early to Discuss Your Options"
