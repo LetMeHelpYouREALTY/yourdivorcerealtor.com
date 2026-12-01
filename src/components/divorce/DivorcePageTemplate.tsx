@@ -107,7 +107,7 @@ export function DivorcePageTemplate({
 
       {/* Widgets */}
       {showHomeValue && (
-        <div id="home-value">
+        <div id="home-value" className="scroll-mt-24">
           <RealScoutHomeValue />
         </div>
       )}
