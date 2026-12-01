@@ -174,7 +174,7 @@ export default async function Index(props: PageProps) {
       </LazyWhenVisible>
 
       <section className="relative overflow-hidden py-20 text-white sm:py-24 lg:py-28">
-        <div className="absolute inset-0" aria-hidden>
+        <div className="pointer-events-none absolute inset-0 z-0" aria-hidden>
           <Image
             src="/images/hero/luxury-community-dusk.jpg"
             alt=""
@@ -184,7 +184,7 @@ export default async function Index(props: PageProps) {
           />
           <div className="absolute inset-0 bg-ink/85" />
         </div>
-        <div className="relative container mx-auto px-4 text-center sm:px-6 lg:px-8">
+        <div className="relative z-10 container mx-auto px-4 text-center sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl">
             <h2 className="font-display text-3xl font-medium tracking-tight text-balance sm:text-4xl md:text-[2.75rem]">
               It&apos;s Never Too Early to Discuss Your Options

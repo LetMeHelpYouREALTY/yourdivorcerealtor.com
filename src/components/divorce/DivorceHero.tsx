@@ -20,15 +20,15 @@ export function DivorceHero() {
         fetchPriority="high"
         decoding="async"
         quality={80}
-        className="hero-ken-burns object-cover object-[center_40%]"
+        className="hero-ken-burns pointer-events-none object-cover object-[center_40%]"
         sizes="100vw"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-ink/78 via-ink/40 to-ink/15"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-ink/78 via-ink/40 to-ink/15"
         aria-hidden
       />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-ink/20"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-ink/55 via-transparent to-ink/20"
         aria-hidden
       />
 
