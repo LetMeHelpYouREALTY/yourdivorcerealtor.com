@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import type { PageProps } from '@/types';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
@@ -14,7 +14,7 @@ import {
 } from '@/lib/schema';
 
 const path = '/cheap-divorce-las-vegas';
-const PAGE_UPDATED = '2026-11-30';
+const PAGE_UPDATED = '2026-12-01';
 
 const faqs = [
   {
@@ -69,6 +69,7 @@ export default async function CheapDivorceLasVegasPage(props: PageProps) {
         h1="Cheap Divorce Las Vegas — Protect Equity, Cut Waste"
         heroSubhead="The house is often the largest line item. Price it right and you keep more than you save on shortcuts."
         showHomeValue
+        heroPhoneLocation="keyword_cheap_divorce_hero"
         currentPath={path}
         datePublished={PAGE_UPDATED}
         dateModified={PAGE_UPDATED}
@@ -129,15 +130,15 @@ export default async function CheapDivorceLasVegasPage(props: PageProps) {
             </div>
           ))}
 
-          <div className="not-prose my-8 border-l-4 border-blue-600 bg-blue-50 p-6">
-            <h3 className="mb-2 text-xl font-semibold text-gray-900">Get a cost-control net sheet</h3>
-            <p className="mb-4 text-gray-700">
-              Fifteen minutes can show where housing dollars leak—and how a tighter list price or timeline plugs them.
-            </p>
-            <CalendlyLink className="inline-block rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700">
-              Schedule Your Consultation
-            </CalendlyLink>
-          </div>
+          <HomesInventoryCta
+            phoneLocation="keyword_cheap_divorce_cta"
+            heading="Get a cost-control net sheet"
+            body="Fifteen minutes can show where housing dollars leak—and how a tighter list price or timeline plugs them."
+            listingsHref="/divorce-las-vegas-homes-sold"
+            listingsLabel="Review sold comps for pricing"
+            secondaryHref="#home-value"
+            secondaryLabel="Start with a private valuation"
+          />
         </div>
       </DivorcePageTemplate>
     </>

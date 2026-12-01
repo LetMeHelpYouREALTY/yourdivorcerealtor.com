@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
+import { EngagementPhoneLink } from '@/components/analytics/EngagementPhoneLink';
+import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { BylineDate } from '@/components/seo/BylineDate';
 import { RelatedContent } from '@/components/seo/RelatedContent';
 import { VisibleNapBlock } from '@/components/seo/VisibleNapBlock';
@@ -7,7 +9,8 @@ import { RealScoutCondoListings } from '@/components/widgets/RealScoutCondoListi
 import { RealScoutFamilyHomes } from '@/components/widgets/RealScoutFamilyHomes';
 import { RealScoutHomeValue } from '@/components/widgets/RealScoutHomeValue';
 import { heroImageMap } from '@/lib/hero-images';
-import { DivorceCTA } from './DivorceCTA';
+import { messaging } from '@/lib/messaging';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 import { HeroInventoryCtas } from './HeroInventoryCtas';
 
 type DivorcePageTemplateProps = {
@@ -23,7 +26,10 @@ type DivorcePageTemplateProps = {
   /** Override RealScout condo section copy. */
   condoListingsTitle?: string;
   condoListingsDescription?: string;
-  /** Hero: Call + Calendly + valuation (inventory keyword pages). */
+  /**
+   * Prefer dual Call + Schedule in the hero (default true for engagement).
+   * Set false only for rare pages that must stay schedule-only.
+   */
   showHeroInventoryCtas?: boolean;
   heroPhoneLocation?: string;
   currentPath?: string;
@@ -47,7 +53,7 @@ export function DivorcePageTemplate({
   familyHomesDescription,
   condoListingsTitle,
   condoListingsDescription,
-  showHeroInventoryCtas = false,
+  showHeroInventoryCtas = true,
   heroPhoneLocation,
   currentPath,
   showRelatedLinks = true,
@@ -62,16 +68,24 @@ export function DivorcePageTemplate({
 
   return (
     <>
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 py-14 text-white sm:py-16 lg:py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Luxury ink hero — brand-aligned, dual CTAs by default */}
+      <section className="relative overflow-hidden bg-ink py-14 text-white sm:py-16 lg:py-20">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_15%_20%,rgba(176,141,87,0.16),transparent_55%)]"
+          aria-hidden
+        />
+        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 lg:flex-row lg:gap-16">
             <div className="max-w-xl text-center lg:w-1/2 lg:max-w-none lg:text-left">
-              <h1 className="mb-4 text-3xl leading-tight font-bold text-balance sm:text-4xl md:text-5xl">
+              <p className="mb-4 text-xs font-medium tracking-[0.22em] text-brass uppercase sm:text-sm">
+                Dr. Jan Duffy
+              </p>
+              <div className="mx-auto mb-5 h-px w-14 bg-brass lg:mx-0" aria-hidden />
+              <h1 className="font-display mb-4 text-3xl leading-[1.12] font-medium tracking-tight text-balance sm:text-4xl md:text-5xl">
                 {h1}
               </h1>
               {heroSubhead && (
-                <p className="mb-8 text-lg text-pretty text-blue-50 sm:text-xl md:text-2xl">
+                <p className="mb-8 text-base leading-relaxed font-light text-pretty text-white/80 sm:text-lg md:text-xl">
                   {heroSubhead}
                 </p>
               )}
@@ -82,16 +96,19 @@ export function DivorcePageTemplate({
                         phoneLocation={heroPhoneLocation}
                         showValuation={showHomeValue}
                         showListings={showFamilyHomes || showCondoListings}
+                        tone="onInk"
                       />
                     )
                   : (
-                      <DivorceCTA variant="primary" className="rounded-xl px-8 py-4 shadow-lg transition-shadow hover:shadow-xl" />
+                      <CalendlyLink className="inline-flex items-center justify-center rounded-sm bg-brass px-8 py-4 text-sm font-semibold tracking-wide text-ink transition-colors hover:bg-amber-300">
+                        {messaging.ctas.primary}
+                      </CalendlyLink>
                     )}
               </div>
             </div>
 
             {resolvedHeroImage && (
-              <div className="relative h-64 w-full max-w-lg overflow-hidden rounded-2xl shadow-2xl ring-2 ring-white/30 sm:h-72 lg:h-80 lg:w-1/2 lg:max-w-xl">
+              <div className="relative h-64 w-full max-w-lg overflow-hidden rounded-sm shadow-2xl ring-1 ring-white/20 sm:h-72 lg:h-80 lg:w-1/2 lg:max-w-xl">
                 <Image
                   src={resolvedHeroImage}
                   alt={resolvedHeroAlt}
@@ -100,7 +117,7 @@ export function DivorcePageTemplate({
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-blue-900/30 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-ink/40 via-transparent to-transparent" />
               </div>
             )}
           </div>
@@ -109,7 +126,7 @@ export function DivorcePageTemplate({
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <div className="mx-auto max-w-4xl space-y-10 text-left leading-relaxed text-pretty text-gray-800">
+        <div className="mx-auto max-w-4xl space-y-10 text-left leading-relaxed text-pretty text-ink">
           {(datePublished ?? dateModified) && (
             <BylineDate
               datePublished={datePublished}
@@ -151,17 +168,34 @@ export function DivorcePageTemplate({
         <VisibleNapBlock className="mx-auto max-w-4xl" />
       </div>
 
-      {/* Final CTA */}
-      <section className="relative overflow-hidden py-16 sm:py-20">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-blue-50 to-white" />
+      {/* Final dual CTA */}
+      <section className="relative overflow-hidden border-t border-line bg-pearl py-16 sm:py-20">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(176,141,87,0.08),transparent)]"
+          aria-hidden
+        />
         <div className="relative z-10 container mx-auto px-4 text-center sm:px-6">
           <h2 className="font-display mb-3 text-2xl font-medium text-ink sm:text-3xl">
-            Ready to Take the Next Step?
+            Ready for a clear next step?
           </h2>
-          <p className="mx-auto mb-8 max-w-2xl text-lg text-ink-muted sm:text-xl">
-            Schedule a confidential consultation with Dr. Jan Duffy today.
+          <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+            Call or schedule a confidential consult with Dr. Jan Duffy — focused on the home that funds what comes next.
           </p>
-          <DivorceCTA variant="primary" className="rounded-sm px-8 py-4 shadow-sm transition-shadow hover:shadow-md" />
+          <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+            <CalendlyLink className="inline-flex items-center justify-center rounded-sm bg-ink px-8 py-4 text-sm font-semibold tracking-wide text-white transition-colors hover:bg-blue-700 focus:ring-2 focus:ring-ink focus:ring-offset-2 focus:outline-none">
+              {messaging.ctas.primary}
+            </CalendlyLink>
+            <EngagementPhoneLink
+              href={SITE_PHONE_TEL}
+              location={heroPhoneLocation ? `${heroPhoneLocation}_final` : 'divorce_template_final_call'}
+              aria-label={`Call Dr. Jan Duffy at ${SITE_PHONE_DISPLAY}`}
+              className="inline-flex items-center justify-center rounded-sm border border-ink bg-white px-8 py-4 text-sm font-semibold tracking-wide text-ink transition-colors hover:bg-pearl focus:ring-2 focus:ring-ink focus:ring-offset-2 focus:outline-none"
+            >
+              Call
+              {' '}
+              {SITE_PHONE_DISPLAY}
+            </EngagementPhoneLink>
+          </div>
         </div>
       </section>
     </>

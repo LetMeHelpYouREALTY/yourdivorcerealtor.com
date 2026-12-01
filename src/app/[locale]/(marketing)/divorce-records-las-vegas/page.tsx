@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import type { PageProps } from '@/types';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
@@ -14,7 +14,7 @@ import {
 } from '@/lib/schema';
 
 const path = '/divorce-records-las-vegas';
-const PAGE_UPDATED = '2026-11-30';
+const PAGE_UPDATED = '2026-12-01';
 
 const faqs = [
   {
@@ -68,6 +68,8 @@ export default async function DivorceRecordsLasVegasPage(props: PageProps) {
       <DivorcePageTemplate
         h1="Divorce Records Las Vegas — For the House Closing"
         heroSubhead="Courts hold the file. Title needs the pages that control signatures and proceeds."
+        showHomeValue
+        heroPhoneLocation="keyword_records_hero"
         currentPath={path}
         datePublished={PAGE_UPDATED}
         dateModified={PAGE_UPDATED}
@@ -131,15 +133,15 @@ export default async function DivorceRecordsLasVegasPage(props: PageProps) {
             </div>
           ))}
 
-          <div className="not-prose my-8 border-l-4 border-blue-600 bg-blue-50 p-6">
-            <h3 className="mb-2 text-xl font-semibold text-gray-900">Closing with a decree in hand</h3>
-            <p className="mb-4 text-gray-700">
-              If your attorney already has the order, book a consult to line up listing or closing next steps.
-            </p>
-            <CalendlyLink className="inline-block rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700">
-              Schedule Your Consultation
-            </CalendlyLink>
-          </div>
+          <HomesInventoryCta
+            phoneLocation="keyword_records_cta"
+            heading="Closing with a decree in hand"
+            body="If your attorney already has the order, call or book a consult to line up listing or closing next steps."
+            listingsHref="/divorce-las-vegas-homes-for-sale"
+            listingsLabel="See homes for sale during divorce"
+            secondaryHref="/divorce-real-estate-documents"
+            secondaryLabel="Review document checklist"
+          />
         </div>
       </DivorcePageTemplate>
     </>
