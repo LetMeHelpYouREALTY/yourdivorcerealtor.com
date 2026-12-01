@@ -71,6 +71,8 @@ export default async function DivorceLasVegasHomesFsboPage(props: PageProps) {
         showHomeValue
         showFamilyHomes
         showCondoListings
+        showHeroInventoryCtas
+        heroPhoneLocation="keyword_homes_fsbo_hero"
         familyHomesTitle="Active listings your FSBO would compete with"
         familyHomesDescription="See what MLS-listed single-family homes are asking—critical context before you try to price a divorce FSBO alone."
         condoListingsTitle="Condo and townhome competition"

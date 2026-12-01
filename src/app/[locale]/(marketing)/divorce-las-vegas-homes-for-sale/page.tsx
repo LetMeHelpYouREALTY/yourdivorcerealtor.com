@@ -71,6 +71,8 @@ export default async function DivorceLasVegasHomesForSalePage(props: PageProps) 
         showHomeValue
         showFamilyHomes
         showCondoListings
+        showHeroInventoryCtas
+        heroPhoneLocation="keyword_homes_for_sale_hero"
         familyHomesTitle="Live single-family homes for sale"
         familyHomesDescription="MLS-powered Las Vegas listings you can scan by price and square footage—then call to filter for your divorce timeline."
         condoListingsTitle="Condos and townhomes on the market"
@@ -142,6 +144,8 @@ export default async function DivorceLasVegasHomesForSalePage(props: PageProps) 
 
           <h2>Related resources</h2>
           <ul>
+            <li><Link href="/divorce-summerlin-homes-for-sale" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">Summerlin homes for sale during divorce</Link></li>
+            <li><Link href="/divorce-henderson-homes-for-sale" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">Henderson homes for sale during divorce</Link></li>
             <li><Link href="/divorce-las-vegas-homes-sold" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">Divorce Las Vegas homes sold</Link></li>
             <li><Link href="/divorce-las-vegas-homes-for-sale-by-owner" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">FSBO during divorce</Link></li>
             <li><Link href="/homes" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">Search Las Vegas homes</Link></li>

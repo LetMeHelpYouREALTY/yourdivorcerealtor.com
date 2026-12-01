@@ -253,6 +253,9 @@ export default async function SellingDuringDivorce(props: ISellingProps) {
 
           <h2>Related Resources</h2>
           <ul className="mt-4 list-disc space-y-2 pl-6">
+            <li><Link href="/divorce-las-vegas-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">Las Vegas homes for sale during divorce</Link></li>
+            <li><Link href="/divorce-summerlin-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">Summerlin homes for sale during divorce</Link></li>
+            <li><Link href="/divorce-henderson-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">Henderson homes for sale during divorce</Link></li>
             <li><Link href="/how-to-sell-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">Step-by-Step Guide: How to Sell House During Divorce</Link></li>
             <li><Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">Get Your Free Home Valuation</Link></li>
             <li><Link href="/divorce-listing-process" className="text-blue-600 underline hover:text-blue-700">Understanding the Divorce Listing Process</Link></li>

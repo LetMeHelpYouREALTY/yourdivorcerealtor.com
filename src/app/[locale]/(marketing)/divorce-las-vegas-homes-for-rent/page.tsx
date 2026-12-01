@@ -71,6 +71,8 @@ export default async function DivorceLasVegasHomesForRentPage(props: PageProps) 
         showHomeValue
         showFamilyHomes
         showCondoListings
+        showHeroInventoryCtas
+        heroPhoneLocation="keyword_homes_for_rent_hero"
         familyHomesTitle="Homes you may buy after the rental bridge"
         familyHomesDescription="While you rent, scan live for-sale inventory so your next purchase price and square footage stay realistic."
         condoListingsTitle="Condos often considered after a rental period"

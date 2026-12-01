@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { RealScoutCondoListings } from '@/components/widgets/RealScoutCondoListings';
@@ -122,6 +123,17 @@ export default async function Henderson(props: IHendersonProps) {
           <h3>Transaction Execution</h3>
           <p>
             Once you've decided on your path forward, Dr. Jan Duffy executes the transaction with professionalism and expertise. She coordinates with attorneys, lenders, and other professionals while maintaining clear communication with all parties throughout the process.
+          </p>
+
+          <h2>Browse Henderson homes for sale during divorce</h2>
+          <p>
+            See live MLS inventory on
+            {' '}
+            <Link href="/divorce-henderson-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">divorce Henderson homes for sale</Link>
+            , or compare
+            {' '}
+            <Link href="/divorce-las-vegas-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">Las Vegas homes for sale during divorce</Link>
+            .
           </p>
 
           <h2>Get Started with Henderson Divorce Real Estate</h2>

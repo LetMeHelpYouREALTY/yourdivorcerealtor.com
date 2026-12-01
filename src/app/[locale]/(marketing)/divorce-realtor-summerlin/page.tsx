@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { RealScoutCondoListings } from '@/components/widgets/RealScoutCondoListings';
@@ -86,6 +87,17 @@ export default async function Summerlin(props: ISummerlinProps) {
           <h3>Specialized Divorce Expertise</h3>
           <p>
             Beyond local market knowledge, Dr. Jan Duffy brings specialized expertise in divorce real estate. She understands the legal, financial, and emotional aspects of property division during divorce, ensuring your Summerlin property transaction supports your overall divorce resolution.
+          </p>
+
+          <h2>Browse Summerlin homes for sale during divorce</h2>
+          <p>
+            See live MLS inventory and dual Call/Schedule CTAs on
+            {' '}
+            <Link href="/divorce-summerlin-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">divorce Summerlin homes for sale</Link>
+            , or compare metro-wide
+            {' '}
+            <Link href="/divorce-las-vegas-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">Las Vegas homes for sale during divorce</Link>
+            .
           </p>
 
           <h2>Get Started with Summerlin Divorce Real Estate</h2>

@@ -55,6 +55,8 @@ export function Footer() {
     { name: 'Divorce Real Estate Guide', href: '/divorce-real-estate-guide' },
     { name: 'Nevada Divorce Home Sale Guide', href: '/selling-house-during-divorce-nevada-guide' },
     { name: 'Divorce Las Vegas Homes for Sale', href: '/divorce-las-vegas-homes-for-sale' },
+    { name: 'Summerlin Homes for Sale During Divorce', href: '/divorce-summerlin-homes-for-sale' },
+    { name: 'Henderson Homes for Sale During Divorce', href: '/divorce-henderson-homes-for-sale' },
     { name: 'Divorce Las Vegas Homes Sold', href: '/divorce-las-vegas-homes-sold' },
     { name: 'Homes for Sale by Owner in Divorce', href: '/divorce-las-vegas-homes-for-sale-by-owner' },
     { name: 'Renting During Divorce', href: '/divorce-las-vegas-homes-for-rent' },
