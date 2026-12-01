@@ -6,56 +6,46 @@ export function WhySpecialist() {
     {
       title: 'Neutrality',
       description: messaging.serviceDifferentiators.neutrality,
-      icon: '⚖️',
     },
     {
       title: 'Divorce Listing Process',
       description: messaging.serviceDifferentiators.divorceProcess,
-      icon: '📋',
     },
     {
       title: 'Communication System',
       description: messaging.serviceDifferentiators.communication,
-      icon: '💬',
     },
     {
       title: 'Timeline Transparency',
       description: messaging.serviceDifferentiators.timeline,
-      icon: '📅',
     },
     {
       title: 'Sale Sabotage Escalation',
       description: messaging.serviceDifferentiators.escalation,
-      icon: '🛡️',
     },
     {
       title: 'Court Appointed',
       description: messaging.serviceDifferentiators.courtAppointed,
-      icon: '⚖️',
     },
   ];
 
   return (
-    <section className="bg-gray-50 py-16 sm:py-20 lg:py-24">
+    <section className="border-y border-line bg-white/70 py-20 sm:py-24 lg:py-28">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           title={messaging.headlines.notUsual}
-          description="The real estate portion of your case deserves an expert, the same as every other aspect of your case."
+          description="The real estate portion of your case deserves the same specialist care as every other piece of it."
         />
 
-        <blockquote className="mx-auto mb-10 max-w-prose rounded-r-xl border-l-4 border-blue-600 bg-white/90 py-4 pr-5 pl-6 text-center text-base leading-relaxed text-gray-800 shadow-sm sm:mb-12 sm:py-5 sm:text-lg">
-          <span className="font-medium not-italic">{messaging.warningMessage}</span>
+        <blockquote className="mx-auto mb-12 max-w-2xl border-l-2 border-brass pl-6 text-left text-base leading-relaxed font-light text-ink sm:mb-14 sm:text-lg">
+          {messaging.warningMessage}
         </blockquote>
 
-        <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
           {differentiators.map(item => (
-            <div
-              key={item.title}
-              className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm ring-1 ring-gray-100 transition-all hover:border-blue-200 hover:shadow-md"
-            >
-              <div className="mb-4 text-3xl sm:text-4xl" aria-hidden>{item.icon}</div>
-              <h3 className="mb-3 text-lg font-bold text-gray-900 sm:text-xl">{item.title}</h3>
-              <p className="leading-relaxed text-pretty text-gray-600">{item.description}</p>
+            <div key={item.title}>
+              <h3 className="font-display mb-2 text-xl font-medium text-ink">{item.title}</h3>
+              <p className="text-sm leading-relaxed text-pretty text-ink-muted sm:text-base">{item.description}</p>
             </div>
           ))}
         </div>

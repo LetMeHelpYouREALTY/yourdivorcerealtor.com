@@ -77,7 +77,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-gray-900 py-12 text-white" role="contentinfo">
+    <footer className="bg-ink py-12 text-white" role="contentinfo">
       {/* Structured Data for SEO */}
       <script
         type="application/ld+json"
@@ -87,12 +87,12 @@ export function Footer() {
 
       <div className="container mx-auto px-4">
         {/* Primary CTA: Schedule a consultation */}
-        <div className="mb-10 flex flex-col items-center gap-4 rounded-xl bg-blue-600/20 px-6 py-8 text-center">
-          <p className="text-lg font-semibold text-white sm:text-xl">
+        <div className="mb-10 flex flex-col items-center gap-4 border border-white/10 px-6 py-8 text-center">
+          <p className="font-display text-xl font-medium text-white sm:text-2xl">
             Ready to discuss your options?
           </p>
-          <CalendlyLink className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-8 py-4 font-semibold text-white transition-colors hover:bg-blue-500 focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 focus:ring-offset-gray-900 focus:outline-none">
-            Schedule a Free 15-Minute Call
+          <CalendlyLink className="inline-flex items-center justify-center rounded-sm bg-brass px-8 py-4 font-semibold tracking-wide text-ink transition-colors hover:bg-amber-300 focus:ring-2 focus:ring-brass focus:ring-offset-2 focus:ring-offset-ink focus:outline-none">
+            Schedule a Confidential Call
           </CalendlyLink>
         </div>
 

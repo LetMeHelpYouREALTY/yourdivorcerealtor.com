@@ -2,80 +2,72 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { EngagementPhoneLink } from '@/components/analytics/EngagementPhoneLink';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
-import {
-  CLOUDFLARE_IMAGE_IDS,
-  cloudflareImageUrl,
-  getCloudflareHeroLcpVariant,
-} from '@/lib/cloudflare-images';
 import { messaging } from '@/lib/messaging';
 import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
+/**
+ * Full-bleed luxury hero: brand first, one headline, one supporting line,
+ * one CTA group, one dominant estate image. No cards or overlay chips.
+ */
 export function DivorceHero() {
-  const heroImageSrc = cloudflareImageUrl(
-    CLOUDFLARE_IMAGE_IDS['dr-jan-duffy-agent'],
-    getCloudflareHeroLcpVariant(),
-  );
-
   return (
-    <section className="bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 py-16 text-white sm:py-20 lg:py-24">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-12 lg:flex-row lg:gap-16">
-          <div className="max-w-xl text-center lg:w-1/2 lg:max-w-none lg:text-left">
-            <h1 className="mb-4 text-4xl leading-tight font-bold text-balance sm:text-5xl md:text-6xl">
-              Divorce Real Estate Agent Las Vegas
+    <section className="relative isolate min-h-[100svh] overflow-hidden text-white">
+      <Image
+        src="/images/hero/luxury-divorce-hero.jpg"
+        alt="Luxury Las Vegas desert estate at golden hour"
+        fill
+        priority
+        fetchPriority="high"
+        decoding="async"
+        quality={80}
+        className="hero-ken-burns object-cover object-[center_40%]"
+        sizes="100vw"
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-r from-ink/78 via-ink/40 to-ink/15"
+        aria-hidden
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-ink/20"
+        aria-hidden
+      />
+
+      <div className="relative z-10 flex min-h-[100svh] items-end pt-28 pb-16 sm:items-center sm:pt-32 sm:pb-24">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="hero-eyebrow mb-5 text-xs font-medium tracking-[0.22em] text-brass uppercase sm:text-sm">
+              Dr. Jan Duffy
+            </p>
+            <div className="hero-brass-rule mb-6 h-px w-16 bg-brass" aria-hidden />
+            <h1 className="font-display text-4xl leading-[1.08] font-medium tracking-tight text-balance sm:text-5xl md:text-6xl lg:text-7xl">
+              Luxury Real Estate for Divorce Transitions
             </h1>
-            <p className="mb-4 text-lg font-medium text-blue-50 sm:text-xl md:text-2xl">
-              {messaging.headlines.primary}
-              {' '}
-              —
-              {messaging.headlines.subtitle}
-            </p>
-            <p className="mb-3 text-xl font-semibold text-white sm:text-2xl md:text-3xl">
-              {messaging.headlines.unlock}
-            </p>
-            <p className="mb-8 text-lg text-blue-100 sm:text-xl md:text-2xl">
-              Divorce is complicated enough without real estate.
-              {' '}
-              {messaging.headlines.houseKey}
+            <p className="mt-5 max-w-xl text-base leading-relaxed font-light text-white/85 sm:text-lg md:text-xl">
+              Confidential guidance for high-value Las Vegas homes when the next chapter depends on the house.
             </p>
 
-            <div className="flex flex-wrap justify-center gap-3 sm:gap-4 lg:justify-start">
+            <div className="mt-9 flex flex-wrap gap-3 sm:gap-4">
               <CalendlyLink
-                className="inline-flex items-center justify-center rounded-xl bg-white px-6 py-3.5 text-base font-semibold text-blue-600 shadow-lg transition-all hover:bg-blue-50 hover:shadow-xl focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-600 focus:outline-none sm:px-8 sm:py-4"
+                className="inline-flex items-center justify-center rounded-sm bg-brass px-7 py-3.5 text-sm font-semibold tracking-wide text-ink transition-colors hover:bg-amber-300 focus:ring-2 focus:ring-brass focus:ring-offset-2 focus:ring-offset-ink focus:outline-none sm:px-8 sm:py-4 sm:text-base"
               >
                 {messaging.ctas.primary}
               </CalendlyLink>
               <Link
                 href="#home-value"
-                className="inline-flex items-center justify-center rounded-xl border-2 border-white/80 bg-transparent px-6 py-3.5 text-base font-semibold text-white transition-all hover:border-white hover:bg-white/10 focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-600 focus:outline-none sm:px-8 sm:py-4"
+                className="inline-flex items-center justify-center rounded-sm border border-white/50 bg-transparent px-7 py-3.5 text-sm font-medium tracking-wide text-white transition-colors hover:border-white hover:bg-white/10 focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-ink focus:outline-none sm:px-8 sm:py-4 sm:text-base"
               >
                 {messaging.ctas.valuation}
               </Link>
               <EngagementPhoneLink
                 href={SITE_PHONE_TEL}
                 location="divorce_hero_call"
-                className="inline-flex items-center justify-center rounded-xl bg-amber-400 px-6 py-3.5 text-base font-semibold text-gray-900 transition-all hover:bg-amber-300 focus:ring-2 focus:ring-amber-300 focus:ring-offset-2 focus:ring-offset-blue-600 focus:outline-none sm:px-8 sm:py-4"
+                className="inline-flex items-center justify-center rounded-sm border border-brass/60 bg-ink/40 px-7 py-3.5 text-sm font-medium tracking-wide text-white backdrop-blur-sm transition-colors hover:border-brass hover:bg-ink/60 focus:ring-2 focus:ring-brass focus:ring-offset-2 focus:ring-offset-ink focus:outline-none sm:px-8 sm:py-4 sm:text-base"
               >
                 Call
                 {' '}
                 {SITE_PHONE_DISPLAY}
               </EngagementPhoneLink>
             </div>
-          </div>
-
-          <div className="relative aspect-4/5 min-h-72 w-full max-w-lg overflow-hidden rounded-2xl shadow-2xl ring-2 ring-white/20 sm:min-h-80 lg:aspect-auto lg:h-96 lg:w-1/2 lg:max-w-xl">
-            <Image
-              src={heroImageSrc}
-              alt="Dr. Jan Duffy, Las Vegas divorce real estate specialist"
-              fill
-              priority
-              fetchPriority="high"
-              decoding="async"
-              quality={75}
-              className="object-cover object-top"
-              sizes="(max-width: 1024px) min(100vw - 2rem, 28rem), 576px"
-            />
-            <div className="absolute inset-0 bg-gradient-to-tr from-blue-900/30 via-transparent to-transparent" />
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { PageProps } from '@/types';
 import { setRequestLocale } from 'next-intl/server';
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import { DivorceCTA } from '@/components/divorce/DivorceCTA';
 import { DivorceHero } from '@/components/divorce/DivorceHero';
 import { DivorceOptions } from '@/components/divorce/DivorceOptions';
@@ -20,24 +21,24 @@ import {
 } from '@/lib/schema';
 
 const homeValueSkeleton = (
-  <div className="bg-gray-50 py-14 sm:py-16">
+  <div className="bg-pearl py-14 sm:py-16">
     <div className="container mx-auto px-4 sm:px-6">
       <div className="mx-auto max-w-2xl space-y-4">
-        <div className="mx-auto h-9 w-3/4 max-w-md animate-pulse rounded bg-gray-200" />
-        <div className="h-[min(700px,85vh)] min-h-[520px] animate-pulse rounded-xl bg-gray-200" />
+        <div className="mx-auto h-9 w-3/4 max-w-md animate-pulse rounded-sm bg-line" />
+        <div className="h-[min(700px,85vh)] min-h-[520px] animate-pulse rounded-sm bg-line" />
       </div>
     </div>
   </div>
 );
 
 const listingsSkeleton = (
-  <section className="bg-white py-16">
+  <section className="bg-white/80 py-16">
     <div className="container mx-auto px-4">
-      <div className="mx-auto mb-8 h-10 w-2/3 max-w-lg animate-pulse rounded bg-gray-200" />
+      <div className="mx-auto mb-8 h-10 w-2/3 max-w-lg animate-pulse rounded-sm bg-line" />
       <div className="min-h-[520px] space-y-4" role="status" aria-live="polite">
         <span className="sr-only">Loading property listings</span>
         {[1, 2, 3].map(i => (
-          <div key={i} className="h-64 animate-pulse rounded-lg bg-gray-200" />
+          <div key={i} className="h-64 animate-pulse rounded-sm bg-line" />
         ))}
       </div>
     </div>
@@ -45,13 +46,13 @@ const listingsSkeleton = (
 );
 
 const familyHomesSkeleton = (
-  <section className="bg-gray-50 py-16">
+  <section className="bg-pearl py-16">
     <div className="container mx-auto px-4">
-      <div className="mx-auto mb-8 h-10 w-2/3 max-w-lg animate-pulse rounded bg-gray-200" />
+      <div className="mx-auto mb-8 h-10 w-2/3 max-w-lg animate-pulse rounded-sm bg-line" />
       <div className="min-h-[520px] space-y-4" role="status" aria-live="polite">
         <span className="sr-only">Loading family home listings</span>
         {[1, 2, 3].map(i => (
-          <div key={i} className="h-64 animate-pulse rounded-lg bg-gray-200" />
+          <div key={i} className="h-64 animate-pulse rounded-sm bg-line" />
         ))}
       </div>
     </div>
@@ -59,11 +60,11 @@ const familyHomesSkeleton = (
 );
 
 const testimonialsSkeleton = (
-  <section className="bg-white py-14 sm:py-16">
+  <section className="bg-white/80 py-14 sm:py-16">
     <div className="container mx-auto px-4 sm:px-6">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {[1, 2, 3].map(i => (
-          <div key={i} className="h-56 animate-pulse rounded-2xl bg-gray-200" />
+          <div key={i} className="h-56 animate-pulse rounded-sm bg-line" />
         ))}
       </div>
     </div>
@@ -99,19 +100,19 @@ const Testimonials = dynamic(
 );
 
 // Allow static/ISR where Next.js can (Clerk loads only on /sign-in, /sign-up, /dashboard).
-const siteName = 'Dr. Jan Duffy | Las Vegas Divorce Real Estate Specialist';
+const siteName = 'Dr. Jan Duffy | Luxury Divorce Real Estate Las Vegas';
 
 export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates('/', locale);
   return {
-    title: 'Divorce Real Estate Agent Las Vegas | Dr. Jan Duffy - Divorce Realtor Near Me',
-    description: 'Dr. Jan Duffy is Las Vegas\' trusted Divorce Real Estate Agent. Expert divorce realtor near me helping with property division, home sales during divorce, buyouts, and fresh starts. Call (702) 500-1955.',
-    keywords: 'divorce real estate agent Las Vegas, divorce realtor near me, Dr. Jan Duffy, Divorce Real Estate, divorce realtor las vegas, divorce real estate specialist, las vegas divorce realtor, Dr Jan Duffy divorce, property division divorce',
+    title: 'Luxury Divorce Real Estate Agent Las Vegas | Dr. Jan Duffy',
+    description: 'Dr. Jan Duffy provides confidential luxury real estate for divorce transitions in Las Vegas and Henderson — high-value home sales, buyouts, and equitable division. Call (702) 500-1955.',
+    keywords: 'luxury divorce real estate Las Vegas, divorce realtor Summerlin, high net worth divorce home sale, divorce realtor near me, Dr. Jan Duffy, property division divorce Henderson',
     alternates: { canonical, languages },
     openGraph: {
-      title: 'Divorce Real Estate Agent Las Vegas | Dr. Jan Duffy',
-      description: 'Las Vegas\' trusted Divorce Real Estate Agent helping divorcing homeowners navigate property division with compassion and expertise.',
+      title: 'Luxury Divorce Real Estate Agent Las Vegas | Dr. Jan Duffy',
+      description: 'Confidential guidance for high-value Las Vegas homes when divorce requires a clean, discreet real estate path.',
       type: 'website',
       url: canonical,
       siteName,
@@ -119,8 +120,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Divorce Real Estate Agent Las Vegas | Dr. Jan Duffy',
-      description: 'Las Vegas\' trusted Divorce Real Estate Agent helping divorcing homeowners navigate property division with compassion and expertise.',
+      title: 'Luxury Divorce Real Estate Agent Las Vegas | Dr. Jan Duffy',
+      description: 'Confidential guidance for high-value Las Vegas homes when divorce requires a clean, discreet real estate path.',
     },
   };
 }
@@ -168,14 +169,25 @@ export default async function Index(props: PageProps) {
         <Testimonials />
       </LazyWhenVisible>
 
-      <section className="bg-gradient-to-b from-blue-600 to-blue-800 py-16 text-white sm:py-20 lg:py-24">
-        <div className="container mx-auto px-4 text-center sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden py-20 text-white sm:py-24 lg:py-28">
+        <div className="absolute inset-0" aria-hidden>
+          <Image
+            src="/images/hero/luxury-community-dusk.jpg"
+            alt=""
+            fill
+            className="object-cover"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-ink/85" />
+        </div>
+        <div className="relative container mx-auto px-4 text-center sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl">
-            <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-              It's Never Too Early to Discuss Your Options
+            <h2 className="font-display text-3xl font-medium tracking-tight text-balance sm:text-4xl md:text-[2.75rem]">
+              It&apos;s Never Too Early to Discuss Your Options
             </h2>
-            <p className="mt-4 text-lg leading-relaxed text-pretty text-blue-100 sm:text-xl">
-              Schedule a confidential strategy call today and take control of your future.
+            <div className="mx-auto mt-4 h-px w-12 bg-brass" aria-hidden />
+            <p className="mt-5 text-base leading-relaxed font-light text-pretty text-white/80 sm:text-lg">
+              A confidential strategy call — discreet, practical, and focused on the home that funds your next chapter.
             </p>
             <div className="mt-8 flex justify-center">
               <DivorceCTA variant="primaryLight" />

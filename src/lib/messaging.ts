@@ -1,54 +1,54 @@
 /**
- * Key messaging for Dr. Jan Duffy — Las Vegas / Henderson divorce real estate.
+ * Key messaging for Dr. Jan Duffy — luxury divorce real estate, Las Vegas / Henderson.
  */
 
 export const messaging = {
   headlines: {
-    primary: 'Dr. Jan Duffy - Divorce Real Estate',
-    subtitle: 'Las Vegas Divorce Real Estate Specialist',
+    primary: 'Dr. Jan Duffy',
+    subtitle: 'Luxury Divorce Real Estate',
     unlock: 'Unlock Your New Normal',
-    control: 'Get Control of Your Future',
+    control: 'Clarity for the Asset That Matters Most',
     notUsual: 'This Isn\'t Business As Usual',
-    houseKey: 'Your House Holds the Key to Unlocking Your Future',
-    decisions: 'The decisions you make impact your future.',
-    deserveExpert: 'Your home - and your future - deserve an expert.',
+    houseKey: 'Your home holds the key to a clean financial reset.',
+    decisions: 'The decisions you make shape what comes next.',
+    deserveExpert: 'A high-value home deserves a divorce specialist.',
   },
 
   fourPillars: {
     finances: {
-      title: 'FINANCES',
-      message: 'Making a decision on the house is the first step to your financial future.',
+      title: 'Finances',
+      message: 'A clear decision on the house is the first step toward a stable financial future.',
     },
     emotions: {
-      title: 'EMOTIONS',
-      message: 'Getting out of limbo allows you to protect your mental sanity.',
+      title: 'Emotions',
+      message: 'Leaving limbo protects your peace while the legal process continues.',
     },
     children: {
-      title: 'CHILDREN',
-      message: 'For kids, the house represents the next step for school, friends, and their new normal.',
+      title: 'Children',
+      message: 'For kids, the house shapes school, routines, and what normal looks like next.',
     },
     closure: {
-      title: 'CLOSURE',
-      message: 'Without handling the house, you can\'t move on. The house is closure.',
+      title: 'Closure',
+      message: 'Until the house is handled, the next chapter stays on hold.',
     },
   },
 
   serviceDifferentiators: {
-    neutrality: 'Equal treatment between all clients — we don\'t pick sides.',
-    divorceProcess: 'Customized for divorce listings so that problems are prevented.',
-    communication: 'Everyone kept on the same page so no one is left in the dark.',
-    timeline: 'You will know how long it will take to sell and when you will have to move.',
-    escalation: 'If someone deviates from the plan, our escalation protocol gets things back on track.',
-    courtAppointed: 'When Court-appointed, we dutifully ensure all orders are followed.',
+    neutrality: 'Equal treatment for every party — we do not pick sides.',
+    divorceProcess: 'Listing protocols built for divorce so avoidable problems stay off the table.',
+    communication: 'Everyone stays aligned so no one is left guessing.',
+    timeline: 'You know how long the sale will take and when you need to move.',
+    escalation: 'If someone drifts from the plan, escalation brings it back on track.',
+    courtAppointed: 'When court-appointed, every order is followed with precision.',
   },
 
-  warningMessage: 'Not because they mean to cause harm, but because they don\'t know any other way, non-specialized Realtors apply the traditional processes of real estate in divorce transactions — and that doesn\'t work.',
+  warningMessage: 'Non-specialized agents often apply ordinary listing habits to divorce transactions — and that approach fails high-stakes homes.',
 
   painPoints: [
-    'Do I need to sell my home?',
-    'How do I manage a home on my own?',
+    'Do I need to sell this home?',
+    'Can I keep the house on my own?',
     'Where will I live next?',
-    'Can I afford to stay in my home?',
+    'What is my equity position today?',
   ],
 
   valuePropositions: {
@@ -59,10 +59,10 @@ export const messaging = {
 
   ctas: {
     primary: 'Schedule a Confidential Consultation',
-    valuation: 'Get Your Free Home Valuation',
+    valuation: 'Get Your Private Home Valuation',
     discuss: 'Discuss Your Options Today',
     call: 'Call Dr. Jan: (702) 500-1955',
-    urgency: 'It\'s Never Too Early to Plan',
+    urgency: 'It\'s never too early to plan discreetly.',
     control: 'Take Control of Your Future Today',
   },
 
@@ -76,10 +76,10 @@ export const messaging = {
   },
 
   options: {
-    sell: 'Sell and split proceeds',
-    buyout: 'One spouse buys out the other',
-    coOwn: 'Co-own temporarily (bird nesting)',
-    refinance: 'Refinance to remove spouse',
-    shortSale: 'Short sale if underwater',
+    sell: 'Sell and divide proceeds with a clear settlement path',
+    buyout: 'One spouse buys out the other at a supported value',
+    coOwn: 'Co-own temporarily when timing needs breathing room',
+    refinance: 'Refinance to remove a spouse from the mortgage',
+    shortSale: 'Short sale strategy if the home is underwater',
   },
 } as const;

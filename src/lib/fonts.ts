@@ -1,25 +1,31 @@
-import { Inter, Playfair_Display } from 'next/font/google';
+import { Cormorant_Garamond, Outfit } from 'next/font/google';
 
 /**
- * Optimized font loading with next/font
- * Automatically optimizes fonts and self-hosts them
+ * Luxury typography for discreet divorce real estate.
+ * Display: Cormorant Garamond — editorial, estate-counsel feel.
+ * Body: Outfit — refined geometric sans (not Inter/system defaults).
  */
 
-// Primary font for body text
-export const inter = Inter({
+export const outfit = Outfit({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-body',
   preload: true,
+  weight: ['300', '400', '500', '600', '700'],
   adjustFontFallback: true,
 });
 
-// Display font for headings
-export const playfairDisplay = Playfair_Display({
+export const cormorantGaramond = Cormorant_Garamond({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-playfair',
-  preload: false, // Only load when needed
-  weight: ['400', '600', '700'],
+  variable: '--font-display',
+  preload: true,
+  weight: ['400', '500', '600', '700'],
   adjustFontFallback: true,
 });
+
+/** @deprecated Use `outfit` — kept for any lingering imports during migration. */
+export const inter = outfit;
+
+/** @deprecated Use `cormorantGaramond` — kept for any lingering imports during migration. */
+export const playfairDisplay = cormorantGaramond;
