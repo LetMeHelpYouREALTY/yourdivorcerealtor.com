@@ -51,7 +51,7 @@ export function DivorceOptions() {
               </h3>
               <p className="max-w-md text-sm leading-relaxed text-ink-muted sm:text-right sm:text-base">
                 {option.description}
-                <span className="mt-1 block text-sm font-medium tracking-wide text-brass">
+                <span className="mt-1 block text-sm font-medium tracking-wide text-brass-dark">
                   Learn more
                 </span>
               </p>

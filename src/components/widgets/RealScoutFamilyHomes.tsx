@@ -4,6 +4,7 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { SectionHeader } from '@/components/layouts/SectionHeader';
 import { useRealScoutScriptReady } from '@/hooks/useRealScoutScriptReady';
+import { useTitleWidgetIframes } from '@/hooks/useTitleWidgetIframes';
 
 /**
  * RealScout Single Family Home Listings Widget
@@ -13,6 +14,11 @@ function RealScoutFamilyHomesWidget() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const scriptReady = useRealScoutScriptReady(isVisible);
+  useTitleWidgetIframes(
+    containerRef,
+    'Las Vegas single-family home listings from RealScout',
+    isVisible && scriptReady,
+  );
   // Error state reserved for future widget load error detection
   const hasError = false;
 
@@ -70,7 +76,11 @@ function RealScoutFamilyHomesWidget() {
   }
 
   return (
-    <div ref={containerRef}>
+    <div
+      ref={containerRef}
+      role="region"
+      aria-label="Las Vegas single-family home listings"
+    >
       {/* @ts-expect-error - Custom element from RealScout */}
       <realscout-office-listings
         agent-encoded-id="QWdlbnQtMjI1MDUw"
