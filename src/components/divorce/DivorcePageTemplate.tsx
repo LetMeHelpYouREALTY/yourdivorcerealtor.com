@@ -16,6 +16,12 @@ type DivorcePageTemplateProps = {
   showHomeValue?: boolean;
   showCondoListings?: boolean;
   showFamilyHomes?: boolean;
+  /** Override RealScout family-homes section copy. */
+  familyHomesTitle?: string;
+  familyHomesDescription?: string;
+  /** Override RealScout condo section copy. */
+  condoListingsTitle?: string;
+  condoListingsDescription?: string;
   currentPath?: string;
   showRelatedLinks?: boolean;
   heroImageSrc?: string;
@@ -33,6 +39,10 @@ export function DivorcePageTemplate({
   showHomeValue = false,
   showCondoListings = false,
   showFamilyHomes = false,
+  familyHomesTitle,
+  familyHomesDescription,
+  condoListingsTitle,
+  condoListingsDescription,
   currentPath,
   showRelatedLinks = true,
   heroImageSrc,
@@ -97,15 +107,23 @@ export function DivorcePageTemplate({
 
       {/* Widgets */}
       {showHomeValue && (
-        <div id="home-value">
+        <div id="home-value" className="scroll-mt-24">
           <RealScoutHomeValue />
         </div>
       )}
-      {showCondoListings && (
-        <RealScoutCondoListings />
-      )}
       {showFamilyHomes && (
-        <RealScoutFamilyHomes />
+        <RealScoutFamilyHomes
+          sectionId="listings"
+          title={familyHomesTitle}
+          description={familyHomesDescription}
+        />
+      )}
+      {showCondoListings && (
+        <RealScoutCondoListings
+          sectionId={showFamilyHomes ? 'condo-listings' : 'listings'}
+          title={condoListingsTitle}
+          description={condoListingsDescription}
+        />
       )}
 
       {/* Related Content Links */}

@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import type { PageProps } from '@/types';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
@@ -14,7 +14,7 @@ import {
 } from '@/lib/schema';
 
 const path = '/divorce-las-vegas-homes-sold';
-const PAGE_UPDATED = '2026-11-30';
+const PAGE_UPDATED = '2026-12-01';
 
 const faqs = [
   {
@@ -69,7 +69,12 @@ export default async function DivorceLasVegasHomesSoldPage(props: PageProps) {
         h1="Divorce Las Vegas Homes Sold"
         heroSubhead="Closed sales—not wishful list prices—set equity numbers both sides can use."
         showHomeValue
+        showFamilyHomes
         showCondoListings
+        familyHomesTitle="Active listings that compete with sold comps"
+        familyHomesDescription="Pair a sold-comp brief with today’s asking prices so equity talks stay grounded in both closed and live data."
+        condoListingsTitle="Condo and townhome asking prices"
+        condoListingsDescription="Live inventory context for condo and townhome marital properties when closed comps alone are thin."
         currentPath={path}
         datePublished={PAGE_UPDATED}
         dateModified={PAGE_UPDATED}
@@ -80,8 +85,17 @@ export default async function DivorceLasVegasHomesSoldPage(props: PageProps) {
             {' '}
             <strong>divorce Las Vegas homes sold</strong>
             {' '}
-            is the right instinct before you split equity or set a list price. Settlements that rely on Zestimate-style averages often reopen when the home actually closes. Use recent closed sales matched by living area, lot size, year built, and community.
+            is the right instinct before you split equity or set a list price. Settlements that rely on Zestimate-style averages often reopen when the home actually closes. Use recent closed sales matched by living area, lot size, year built, and community—then cross-check against live listings below.
           </p>
+
+          <HomesInventoryCta
+            phoneLocation="keyword_homes_sold_cta"
+            heading="Request a sold-comp brief"
+            body="Bring your address and approximate living area. You will leave with a clear sold range for negotiations—plus live MLS asking prices on this page for context."
+            listingsLabel="Compare with live listings"
+            secondaryHref="#home-value"
+            secondaryLabel="Start with a private valuation"
+          />
 
           <h2>What a divorce-ready sold package includes</h2>
           <ul>
@@ -93,11 +107,11 @@ export default async function DivorceLasVegasHomesSoldPage(props: PageProps) {
           <p>
             Start with a
             {' '}
-            <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">divorce home valuation</Link>
+            <Link href="/divorce-home-valuation" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">divorce home valuation</Link>
             {' '}
             and review
             {' '}
-            <Link href="/divorce-home-equity-split" className="text-blue-600 underline hover:text-blue-700">how equity splits work</Link>
+            <Link href="/divorce-home-equity-split" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">how equity splits work</Link>
             .
           </p>
 
@@ -105,13 +119,13 @@ export default async function DivorceLasVegasHomesSoldPage(props: PageProps) {
           <p>
             Once both sides accept a value range, choose sell, buyout, or refinance. See
             {' '}
-            <Link href="/divorce-las-vegas-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">homes for sale during divorce</Link>
+            <Link href="/divorce-las-vegas-homes-for-sale" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">homes for sale during divorce</Link>
             ,
             {' '}
-            <Link href="/divorce-buyout-options" className="text-blue-600 underline hover:text-blue-700">buyout options</Link>
+            <Link href="/divorce-buyout-options" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">buyout options</Link>
             , and
             {' '}
-            <Link href="/splitting-house-proceeds-divorce" className="text-blue-600 underline hover:text-blue-700">splitting sale proceeds</Link>
+            <Link href="/splitting-house-proceeds-divorce" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">splitting sale proceeds</Link>
             .
           </p>
 
@@ -123,15 +137,13 @@ export default async function DivorceLasVegasHomesSoldPage(props: PageProps) {
             </div>
           ))}
 
-          <div className="not-prose my-8 border-l-4 border-blue-600 bg-blue-50 p-6">
-            <h3 className="mb-2 text-xl font-semibold text-gray-900">Request a sold-comp brief</h3>
-            <p className="mb-4 text-gray-700">
-              Bring your address and approximate living area. You will leave with a clear sold range for negotiations.
-            </p>
-            <CalendlyLink className="inline-block rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700">
-              Schedule Your Consultation
-            </CalendlyLink>
-          </div>
+          <HomesInventoryCta
+            phoneLocation="keyword_homes_sold_cta_bottom"
+            heading="Need comps before mediation or court?"
+            body="Call or schedule. We package closed sales and competing actives so both sides work from the same sheet."
+            secondaryHref="/divorce-home-equity-split"
+            secondaryLabel="Read equity split basics"
+          />
         </div>
       </DivorcePageTemplate>
     </>

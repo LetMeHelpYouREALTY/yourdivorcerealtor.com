@@ -94,13 +94,23 @@ function RealScoutListingsWidget() {
   );
 }
 
-export function RealScoutCondoListings() {
+type RealScoutCondoListingsProps = {
+  title?: string;
+  description?: string;
+  sectionId?: string;
+};
+
+export function RealScoutCondoListings({
+  title = 'Condos & Townhomes for Sale',
+  description = 'Browse Las Vegas condos and townhomes by price and square footage—often a fit after a marital home sale when maintenance load needs to drop.',
+  sectionId,
+}: RealScoutCondoListingsProps) {
   return (
-    <section className="bg-white py-16 sm:py-20 lg:py-24">
+    <section id={sectionId} className="scroll-mt-24 bg-white py-16 sm:py-20 lg:py-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          title="Condos & Townhomes for Your Fresh Start"
-          description="Ready for low-maintenance living? Browse Las Vegas condos and townhomes perfect for starting your next chapter after divorce."
+          title={title}
+          description={description}
         />
         <Suspense
           fallback={(

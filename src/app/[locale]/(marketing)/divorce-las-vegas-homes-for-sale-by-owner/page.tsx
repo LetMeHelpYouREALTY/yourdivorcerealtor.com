@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import type { PageProps } from '@/types';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
@@ -14,7 +14,7 @@ import {
 } from '@/lib/schema';
 
 const path = '/divorce-las-vegas-homes-for-sale-by-owner';
-const PAGE_UPDATED = '2026-11-30';
+const PAGE_UPDATED = '2026-12-01';
 
 const faqs = [
   {
@@ -69,6 +69,12 @@ export default async function DivorceLasVegasHomesFsboPage(props: PageProps) {
         h1="Divorce Las Vegas Homes for Sale by Owner"
         heroSubhead="FSBO saves commission only if conflict, pricing, and dual signatures do not sink the deal."
         showHomeValue
+        showFamilyHomes
+        showCondoListings
+        familyHomesTitle="Active listings your FSBO would compete with"
+        familyHomesDescription="See what MLS-listed single-family homes are asking—critical context before you try to price a divorce FSBO alone."
+        condoListingsTitle="Condo and townhome competition"
+        condoListingsDescription="If your property is a condo or townhome, compare live MLS asking prices before choosing FSBO."
         currentPath={path}
         datePublished={PAGE_UPDATED}
         dateModified={PAGE_UPDATED}
@@ -79,8 +85,17 @@ export default async function DivorceLasVegasHomesFsboPage(props: PageProps) {
             {' '}
             <strong>divorce Las Vegas homes for sale by owner</strong>
             {' '}
-            spike when spouses want to cut listing fees. In a calm, cooperative case with accurate pricing, FSBO can close. In a high-conflict case, unpaid showings, rejected dual signatures, and lowball “friends and family” offers often cost more than a commission.
+            spike when spouses want to cut listing fees. In a calm, cooperative case with accurate pricing, FSBO can close. In a high-conflict case, unpaid showings, rejected dual signatures, and lowball offers often cost more than a commission.
           </p>
+
+          <HomesInventoryCta
+            phoneLocation="keyword_homes_fsbo_cta"
+            heading="Get a net-sheet before you choose FSBO"
+            body="Compare FSBO savings against likely days on market and conflict risk. Call or book a consult, then check live MLS competition on this page."
+            listingsLabel="See competing MLS listings"
+            secondaryHref="#home-value"
+            secondaryLabel="Run a private valuation"
+          />
 
           <h2>FSBO checklist for divorce sellers</h2>
           <ol>
@@ -95,13 +110,13 @@ export default async function DivorceLasVegasHomesFsboPage(props: PageProps) {
           <p>
             Choose MLS representation when one spouse resists access, pricing opinions diverge by more than a few percent, or the court expects a market sale. See
             {' '}
-            <Link href="/divorce-listing-process" className="text-blue-600 underline hover:text-blue-700">the divorce listing process</Link>
+            <Link href="/divorce-listing-process" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">the divorce listing process</Link>
             ,
             {' '}
-            <Link href="/one-spouse-wont-sell-house-divorce" className="text-blue-600 underline hover:text-blue-700">options when one spouse will not sell</Link>
+            <Link href="/one-spouse-wont-sell-house-divorce" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">options when one spouse will not sell</Link>
             , and
             {' '}
-            <Link href="/court-ordered-home-sale" className="text-blue-600 underline hover:text-blue-700">court-ordered sales</Link>
+            <Link href="/court-ordered-home-sale" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">court-ordered sales</Link>
             .
           </p>
 
@@ -113,15 +128,13 @@ export default async function DivorceLasVegasHomesFsboPage(props: PageProps) {
             </div>
           ))}
 
-          <div className="not-prose my-8 border-l-4 border-blue-600 bg-blue-50 p-6">
-            <h3 className="mb-2 text-xl font-semibold text-gray-900">Get a net-sheet before you choose FSBO</h3>
-            <p className="mb-4 text-gray-700">
-              Compare FSBO savings against likely days on market and conflict risk with a confidential consult.
-            </p>
-            <CalendlyLink className="inline-block rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700">
-              Schedule Your Consultation
-            </CalendlyLink>
-          </div>
+          <HomesInventoryCta
+            phoneLocation="keyword_homes_fsbo_cta_bottom"
+            heading="Still weighing FSBO vs MLS?"
+            body="Bring your address and any settlement language. You will leave with a clear net comparison—not a sales pitch."
+            secondaryHref="/divorce-net-proceeds-calculator"
+            secondaryLabel="Open the net proceeds calculator"
+          />
         </div>
       </DivorcePageTemplate>
     </>
