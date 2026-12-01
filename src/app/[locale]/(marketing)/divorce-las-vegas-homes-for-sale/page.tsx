@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import type { PageProps } from '@/types';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
@@ -14,7 +14,7 @@ import {
 } from '@/lib/schema';
 
 const path = '/divorce-las-vegas-homes-for-sale';
-const PAGE_UPDATED = '2026-11-30';
+const PAGE_UPDATED = '2026-12-01';
 
 const faqs = [
   {
@@ -70,6 +70,11 @@ export default async function DivorceLasVegasHomesForSalePage(props: PageProps) 
         heroSubhead="Discreet listings and buyer search when the next chapter depends on the house."
         showHomeValue
         showFamilyHomes
+        showCondoListings
+        familyHomesTitle="Live single-family homes for sale"
+        familyHomesDescription="MLS-powered Las Vegas listings you can scan by price and square footage—then call to filter for your divorce timeline."
+        condoListingsTitle="Condos and townhomes on the market"
+        condoListingsDescription="Lower-maintenance options often reviewed after a marital home sale when the next purchase needs a tighter price band."
         currentPath={path}
         datePublished={PAGE_UPDATED}
         dateModified={PAGE_UPDATED}
@@ -83,23 +88,31 @@ export default async function DivorceLasVegasHomesForSalePage(props: PageProps) 
             usually means one of two jobs: selling a marital home under a settlement plan, or buying the first place after separation. Dr. Jan Duffy (S.0197614.LLC), Berkshire Hathaway HomeServices Nevada Properties, guides both with clear numbers—list price, net proceeds, and timing—not vague market talk.
           </p>
 
+          <HomesInventoryCta
+            phoneLocation="keyword_homes_for_sale_cta"
+            heading="See homes that fit your divorce timeline"
+            body="Call or book 15 minutes. Bring your price ceiling, preferred square footage, and any court or settlement dates—then browse live MLS listings on this page."
+            secondaryHref="#home-value"
+            secondaryLabel="Get a private home valuation"
+          />
+
           <h2>Selling the marital home</h2>
           <p>
             Nevada is a community-property state. If both spouses are on title, both typically must sign the listing and closing documents unless a court order says otherwise. A divorce-focused listing plan covers pricing for a timely sale, showing logistics that reduce conflict, and escrow instructions that match your decree.
           </p>
           <ul>
             <li>
-              <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">Get a divorce home valuation</Link>
+              <Link href="/divorce-home-valuation" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">Get a divorce home valuation</Link>
               {' '}
               before you negotiate equity
             </li>
             <li>
-              <Link href="/selling-home-during-divorce" className="text-blue-600 underline hover:text-blue-700">Selling a home during divorce</Link>
+              <Link href="/selling-home-during-divorce" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">Selling a home during divorce</Link>
               {' '}
               walkthrough for Las Vegas sellers
             </li>
             <li>
-              <Link href="/divorce-listing-process" className="text-blue-600 underline hover:text-blue-700">Divorce listing process</Link>
+              <Link href="/divorce-listing-process" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">Divorce listing process</Link>
               {' '}
               from agreement to closing
             </li>
@@ -107,7 +120,7 @@ export default async function DivorceLasVegasHomesForSalePage(props: PageProps) 
 
           <h2>Buying after divorce in Las Vegas</h2>
           <p>
-            Post-divorce buyers often need homes in a defined price range with specific bedroom counts and commute times to work. Live MLS search through this site and RealScout alerts keeps the hunt private. Communities frequently reviewed with clients include Summerlin, Henderson, Green Valley, Centennial Hills, and Southern Highlands—described by square footage, lot size, and HOA dues rather than lifestyle labels.
+            Post-divorce buyers often need homes in a defined price range with specific bedroom counts and commute times to work. Live MLS search on this page and RealScout alerts keep the hunt private. Communities frequently reviewed with clients include Summerlin, Henderson, Green Valley, Centennial Hills, and Southern Highlands—described by square footage, lot size, and HOA dues rather than lifestyle labels.
           </p>
 
           <h2>FAQ</h2>
@@ -118,22 +131,21 @@ export default async function DivorceLasVegasHomesForSalePage(props: PageProps) 
             </div>
           ))}
 
-          <div className="not-prose my-8 border-l-4 border-blue-600 bg-blue-50 p-6">
-            <h3 className="mb-2 text-xl font-semibold text-gray-900">See homes that fit your divorce timeline</h3>
-            <p className="mb-4 text-gray-700">
-              Schedule a 15-minute call. Bring your price ceiling, preferred square footage, and any court or settlement dates.
-            </p>
-            <CalendlyLink className="inline-block rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700">
-              Schedule Your Consultation
-            </CalendlyLink>
-          </div>
+          <HomesInventoryCta
+            phoneLocation="keyword_homes_for_sale_cta_bottom"
+            heading="Ready to list or buy?"
+            body="Schedule a confidential consult, or call now if a court date or listing deadline is already on the calendar."
+            listingsLabel="Jump to live listings"
+            secondaryHref="/divorce-home-equity-calculator"
+            secondaryLabel="Run the equity calculator"
+          />
 
           <h2>Related resources</h2>
           <ul>
-            <li><Link href="/divorce-las-vegas-homes-sold" className="text-blue-600 underline hover:text-blue-700">Divorce Las Vegas homes sold</Link></li>
-            <li><Link href="/divorce-las-vegas-homes-for-sale-by-owner" className="text-blue-600 underline hover:text-blue-700">FSBO during divorce</Link></li>
-            <li><Link href="/homes" className="text-blue-600 underline hover:text-blue-700">Search Las Vegas homes</Link></li>
-            <li><Link href="/communities" className="text-blue-600 underline hover:text-blue-700">Las Vegas communities</Link></li>
+            <li><Link href="/divorce-las-vegas-homes-sold" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">Divorce Las Vegas homes sold</Link></li>
+            <li><Link href="/divorce-las-vegas-homes-for-sale-by-owner" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">FSBO during divorce</Link></li>
+            <li><Link href="/homes" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">Search Las Vegas homes</Link></li>
+            <li><Link href="/communities" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">Las Vegas communities</Link></li>
           </ul>
         </div>
       </DivorcePageTemplate>

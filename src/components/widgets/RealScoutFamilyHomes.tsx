@@ -94,13 +94,24 @@ function RealScoutFamilyHomesWidget() {
   );
 }
 
-export function RealScoutFamilyHomes() {
+type RealScoutFamilyHomesProps = {
+  title?: string;
+  description?: string;
+  /** Anchor id for in-page jumps from CTAs. */
+  sectionId?: string;
+};
+
+export function RealScoutFamilyHomes({
+  title = 'Single-Family Homes for Sale',
+  description = 'Browse Las Vegas single-family listings by price, square footage, and lot size—useful for divorce buyers and sellers comparing the market.',
+  sectionId,
+}: RealScoutFamilyHomesProps) {
   return (
-    <section className="bg-gray-50 py-16 sm:py-20 lg:py-24">
+    <section id={sectionId} className="scroll-mt-24 bg-gray-50 py-16 sm:py-20 lg:py-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          title="Family Homes for Your New Beginning"
-          description="Need a home after divorce? Browse single-family homes in Las Vegas that give your children stability and space."
+          title={title}
+          description={description}
         />
         <Suspense
           fallback={(

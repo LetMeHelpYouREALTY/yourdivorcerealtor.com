@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import type { PageProps } from '@/types';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
@@ -14,7 +14,7 @@ import {
 } from '@/lib/schema';
 
 const path = '/divorce-las-vegas-homes-for-rent';
-const PAGE_UPDATED = '2026-11-30';
+const PAGE_UPDATED = '2026-12-01';
 
 const faqs = [
   {
@@ -69,6 +69,12 @@ export default async function DivorceLasVegasHomesForRentPage(props: PageProps) 
         h1="Divorce Las Vegas Homes for Rent"
         heroSubhead="Use a lease as a bridge—not a second fight—while equity and title get sorted."
         showHomeValue
+        showFamilyHomes
+        showCondoListings
+        familyHomesTitle="Homes you may buy after the rental bridge"
+        familyHomesDescription="While you rent, scan live for-sale inventory so your next purchase price and square footage stay realistic."
+        condoListingsTitle="Condos often considered after a rental period"
+        condoListingsDescription="Lower-maintenance for-sale options to compare against lease cost once income docs and equity are clear."
         currentPath={path}
         datePublished={PAGE_UPDATED}
         dateModified={PAGE_UPDATED}
@@ -82,6 +88,15 @@ export default async function DivorceLasVegasHomesForRentPage(props: PageProps) 
             are usually solving a timing problem: one spouse needs a separate address before closing, or both need short-term space while the marital home is listed. The rental decision should sit next to your sale price, mortgage balance, and court calendar—not replace them.
           </p>
 
+          <HomesInventoryCta
+            phoneLocation="keyword_homes_for_rent_cta"
+            heading="Map rent vs. sell vs. buy"
+            body="A short call can sequence lease length, list date, and purchase readiness. Browse for-sale listings below so rental months do not drift without a buy plan."
+            listingsLabel="Browse for-sale inventory below"
+            secondaryHref="#home-value"
+            secondaryLabel="Value the marital home first"
+          />
+
           <h2>When renting helps a divorce real estate plan</h2>
           <ul>
             <li>The marital home is listed and vacant homes show better or sell faster</li>
@@ -94,11 +109,11 @@ export default async function DivorceLasVegasHomesForRentPage(props: PageProps) 
           <p>
             Align move-out, listing photos, and lease start dates so you are not paying double housing longer than necessary. Track net proceeds with a
             {' '}
-            <Link href="/divorce-net-proceeds-calculator" className="text-blue-600 underline hover:text-blue-700">net proceeds calculator</Link>
+            <Link href="/divorce-net-proceeds-calculator" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">net proceeds calculator</Link>
             {' '}
             and a
             {' '}
-            <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">current valuation</Link>
+            <Link href="/divorce-home-valuation" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">current valuation</Link>
             .
           </p>
 
@@ -106,13 +121,13 @@ export default async function DivorceLasVegasHomesForRentPage(props: PageProps) 
           <p>
             Many clients rent 3–12 months, then buy. See
             {' '}
-            <Link href="/buying-home-after-divorce" className="text-blue-600 underline hover:text-blue-700">buying a home after divorce</Link>
+            <Link href="/buying-home-after-divorce" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">buying a home after divorce</Link>
             {' '}
             and
             {' '}
-            <Link href="/divorce-las-vegas-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">divorce Las Vegas homes for sale</Link>
+            <Link href="/divorce-las-vegas-homes-for-sale" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">divorce Las Vegas homes for sale</Link>
             {' '}
-            for MLS search next steps.
+            for MLS search next steps. Live listings on this page show what purchase prices look like while you lease.
           </p>
 
           <h2>FAQ</h2>
@@ -123,15 +138,13 @@ export default async function DivorceLasVegasHomesForRentPage(props: PageProps) 
             </div>
           ))}
 
-          <div className="not-prose my-8 border-l-4 border-blue-600 bg-blue-50 p-6">
-            <h3 className="mb-2 text-xl font-semibold text-gray-900">Map rent vs. sell vs. buy</h3>
-            <p className="mb-4 text-gray-700">
-              A short consult can sequence lease length, list date, and purchase readiness so housing costs stay controlled.
-            </p>
-            <CalendlyLink className="inline-block rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700">
-              Schedule Your Consultation
-            </CalendlyLink>
-          </div>
+          <HomesInventoryCta
+            phoneLocation="keyword_homes_for_rent_cta_bottom"
+            heading="Line up temporary housing with the house sale"
+            body="Call or schedule now if move-out and list dates are already set. We keep lease length and equity numbers on one timeline."
+            secondaryHref="/buying-home-after-divorce"
+            secondaryLabel="Read buying after divorce"
+          />
         </div>
       </DivorcePageTemplate>
     </>
