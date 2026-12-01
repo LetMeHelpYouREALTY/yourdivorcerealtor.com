@@ -103,6 +103,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/community-property-divorce-house',
     '/capital-gains-tax-divorce-home-sale',
     '/divorce-home-sale-taxes-nevada',
+    // Yahoo / related-search keyword landings
+    '/divorce-las-vegas-homes-for-sale',
+    '/divorce-las-vegas-homes-for-rent',
+    '/divorce-las-vegas-homes-for-sale-by-owner',
+    '/divorce-las-vegas-homes-sold',
+    '/divorce-attorney-las-vegas',
+    '/cheap-divorce-las-vegas',
+    '/quick-divorce-las-vegas',
+    '/divorce-records-las-vegas',
   ];
 
   // Community pages (medium-high priority)

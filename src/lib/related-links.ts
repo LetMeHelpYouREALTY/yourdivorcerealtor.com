@@ -13,6 +13,8 @@ const pageTitles: Record<string, string> = {
   '/divorce-real-estate-services': 'Divorce Real Estate Services',
   '/testimonials': 'Client Testimonials',
   '/faq': 'Frequently Asked Questions',
+  '/homes': 'Search Las Vegas Homes',
+  '/sell': 'Sell Your Home',
 
   // Process pages - Selling
   '/selling-home-during-divorce': 'Selling Home During Divorce',
@@ -87,6 +89,16 @@ const pageTitles: Record<string, string> = {
   '/divorce-real-estate-mistakes': 'Divorce Real Estate Mistakes',
   '/emotional-guide-selling-divorce': 'Emotional Guide Selling Divorce',
   '/financial-planning-divorce-real-estate': 'Financial Planning Divorce Real Estate',
+
+  // Related-search keyword landings
+  '/divorce-las-vegas-homes-for-sale': 'Divorce Las Vegas Homes for Sale',
+  '/divorce-las-vegas-homes-for-rent': 'Divorce Las Vegas Homes for Rent',
+  '/divorce-las-vegas-homes-for-sale-by-owner': 'Divorce Las Vegas Homes for Sale by Owner',
+  '/divorce-las-vegas-homes-sold': 'Divorce Las Vegas Homes Sold',
+  '/divorce-attorney-las-vegas': 'Divorce Attorney Las Vegas — Realtor Collaboration',
+  '/cheap-divorce-las-vegas': 'Cheap Divorce Las Vegas — Housing Costs',
+  '/quick-divorce-las-vegas': 'Quick Divorce Las Vegas — Home Timeline',
+  '/divorce-records-las-vegas': 'Divorce Records Las Vegas — Closing Guide',
 };
 
 // Topic cluster mappings - related pages for each URL
@@ -135,8 +147,56 @@ export const relatedLinksMap: Record<string, string[]> = {
   '/selling-home-during-divorce': [
     '/divorce-listing-process',
     '/divorce-home-valuation',
-    '/divorce-property-division',
+    '/divorce-las-vegas-homes-for-sale',
     '/divorce-real-estate-timeline',
+  ],
+  '/divorce-las-vegas-homes-for-sale': [
+    '/divorce-las-vegas-homes-sold',
+    '/selling-home-during-divorce',
+    '/divorce-home-valuation',
+    '/homes',
+  ],
+  '/divorce-las-vegas-homes-for-rent': [
+    '/buying-home-after-divorce',
+    '/divorce-las-vegas-homes-for-sale',
+    '/divorce-home-valuation',
+    '/divorce-real-estate-timeline',
+  ],
+  '/divorce-las-vegas-homes-for-sale-by-owner': [
+    '/divorce-listing-process',
+    '/divorce-las-vegas-homes-for-sale',
+    '/one-spouse-wont-sell-house-divorce',
+    '/court-ordered-home-sale',
+  ],
+  '/divorce-las-vegas-homes-sold': [
+    '/divorce-home-valuation',
+    '/divorce-home-equity-split',
+    '/divorce-las-vegas-homes-for-sale',
+    '/splitting-house-proceeds-divorce',
+  ],
+  '/divorce-attorney-las-vegas': [
+    '/attorney-resources',
+    '/family-law-attorney-collaboration',
+    '/divorce-mediator-resources',
+    '/divorce-records-las-vegas',
+  ],
+  '/cheap-divorce-las-vegas': [
+    '/divorce-net-proceeds-calculator',
+    '/divorce-las-vegas-homes-sold',
+    '/divorce-buyout-options',
+    '/financial-planning-divorce-real-estate',
+  ],
+  '/quick-divorce-las-vegas': [
+    '/divorce-home-sale-timeline',
+    '/divorce-real-estate-timeline',
+    '/selling-house-before-or-after-divorce',
+    '/divorce-las-vegas-homes-for-sale',
+  ],
+  '/divorce-records-las-vegas': [
+    '/divorce-real-estate-documents',
+    '/quitclaim-deed-divorce',
+    '/divorce-attorney-las-vegas',
+    '/attorney-resources',
   ],
   '/how-to-sell-house-during-divorce': [
     '/divorce-listing-process',

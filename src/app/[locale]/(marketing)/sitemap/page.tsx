@@ -62,6 +62,14 @@ const topicLinks = [
   { href: '/court-ordered-home-sale', label: 'Court-ordered sale' },
   { href: '/family-law-attorney-collaboration', label: 'Family law collaboration' },
   { href: '/divorce-mediator-resources', label: 'Mediator resources' },
+  { href: '/divorce-las-vegas-homes-for-sale', label: 'Divorce Las Vegas homes for sale' },
+  { href: '/divorce-las-vegas-homes-for-rent', label: 'Divorce Las Vegas homes for rent' },
+  { href: '/divorce-las-vegas-homes-for-sale-by-owner', label: 'Divorce Las Vegas homes for sale by owner' },
+  { href: '/divorce-las-vegas-homes-sold', label: 'Divorce Las Vegas homes sold' },
+  { href: '/divorce-attorney-las-vegas', label: 'Divorce attorney Las Vegas (realtor support)' },
+  { href: '/cheap-divorce-las-vegas', label: 'Cheap divorce Las Vegas — housing costs' },
+  { href: '/quick-divorce-las-vegas', label: 'Quick divorce Las Vegas — home timeline' },
+  { href: '/divorce-records-las-vegas', label: 'Divorce records Las Vegas' },
 ];
 
 export async function generateMetadata(props: { params: Promise<{ locale: string }> }): Promise<Metadata> {
