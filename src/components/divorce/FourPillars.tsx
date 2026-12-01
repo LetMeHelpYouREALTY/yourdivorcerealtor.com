@@ -30,7 +30,7 @@ export function FourPillars() {
         <div className="mx-auto grid max-w-5xl grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {pillars.map((pillar, index) => (
             <div key={pillar.title} className="text-center lg:text-left">
-              <p className="font-display mb-3 text-sm tracking-[0.2em] text-brass uppercase">
+              <p className="font-display mb-3 text-sm tracking-[0.2em] text-brass-dark uppercase">
                 {String(index + 1).padStart(2, '0')}
               </p>
               <h3 className="font-display mb-3 text-2xl font-medium text-ink">

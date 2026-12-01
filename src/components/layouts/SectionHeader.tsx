@@ -25,7 +25,7 @@ export function SectionHeader({
         {title}
       </h2>
       <div
-        className={`mt-4 h-px w-12 bg-brass ${centered ? 'mx-auto' : ''}`}
+        className={`mt-4 h-px w-12 bg-brass-dark ${centered ? 'mx-auto' : ''}`}
         aria-hidden
       />
       {description

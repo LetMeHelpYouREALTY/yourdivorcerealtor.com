@@ -37,7 +37,7 @@ export function WhySpecialist() {
           description="The real estate portion of your case deserves the same specialist care as every other piece of it."
         />
 
-        <blockquote className="mx-auto mb-12 max-w-2xl border-l-2 border-brass pl-6 text-left text-base leading-relaxed font-light text-ink sm:mb-14 sm:text-lg">
+        <blockquote className="mx-auto mb-12 max-w-2xl border-l-2 border-brass-dark pl-6 text-left text-base leading-relaxed font-light text-ink sm:mb-14 sm:text-lg">
           {messaging.warningMessage}
         </blockquote>
 

@@ -34,7 +34,8 @@
   --color-ink-muted: #5a6a7c;
   --color-pearl: #f3f5f7;
   --color-brass: #b08d57;
-  --color-brass-dark: #8c6e3f;
+  /* Darker brass for text on light surfaces (WCAG AA vs white/pearl) */
+  --color-brass-dark: #7a5f36;
   --color-sage: #5e7268;
   --color-line: #d5dde5;
 }
@@ -44,7 +45,7 @@
   --luxury-ink-muted: #5a6a7c;
   --luxury-pearl: #f3f5f7;
   --luxury-brass: #b08d57;
-  --luxury-brass-dark: #8c6e3f;
+  --luxury-brass-dark: #7a5f36;
   --luxury-sage: #5e7268;
   --luxury-line: #d5dde5;
 }

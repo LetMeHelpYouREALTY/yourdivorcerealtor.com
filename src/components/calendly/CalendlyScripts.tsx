@@ -3,6 +3,15 @@
 import Script from 'next/script';
 
 const CALENDLY_URL = 'https://calendly.com/drjanduffy/dr-duffy-private-15-min-conversation';
+const BADGE_IFRAME_TITLE = 'Schedule a consultation with Dr. Jan Duffy';
+
+function titleUntitledCalendlyIframes() {
+  document.querySelectorAll('iframe[src*="calendly.com"]').forEach((frame) => {
+    if (!frame.getAttribute('title')) {
+      frame.setAttribute('title', BADGE_IFRAME_TITLE);
+    }
+  });
+}
 
 function initBadge() {
   const w = typeof window !== 'undefined' ? window as unknown as { Calendly?: { initBadgeWidget: (opts: unknown) => void } } : null;
@@ -14,6 +23,10 @@ function initBadge() {
       textColor: '#1b2a3d',
       branding: false,
     });
+    // Badge injects an iframe asynchronously — title it for a11y (PSI iframe title audit).
+    titleUntitledCalendlyIframes();
+    window.setTimeout(titleUntitledCalendlyIframes, 500);
+    window.setTimeout(titleUntitledCalendlyIframes, 2000);
   }
 }
 
