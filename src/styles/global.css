@@ -88,6 +88,27 @@ realscout-office-listings {
   width: 100%;
 }
 
+/*
+  Click-safety: Calendly badge is no longer initialized. On mobile it injected a
+  ~310×186 fixed iframe at z-index 2147483647 that covered hero CTAs and stole taps.
+  Hide any residual badge/orphan overlay so it can never trap the page again.
+*/
+.calendly-badge-widget,
+.calendly-badge-widget * {
+  display: none !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  max-width: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+}
+
+body > .calendly-overlay:not(:has(.calendly-popup-content)) {
+  pointer-events: none !important;
+}
+
 /* Motion: calm, intentional presence */
 @keyframes fadeInUp {
   from {

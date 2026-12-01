@@ -5,7 +5,7 @@ import { messaging } from '@/lib/messaging';
 export function PainPoints() {
   return (
     <section className="relative overflow-hidden py-20 sm:py-24 lg:py-28">
-      <div className="absolute inset-0" aria-hidden>
+      <div className="pointer-events-none absolute inset-0 z-0" aria-hidden>
         <Image
           src="/images/hero/luxury-confidential-consult.jpg"
           alt=""
@@ -16,7 +16,7 @@ export function PainPoints() {
         <div className="absolute inset-0 bg-ink/82" />
       </div>
 
-      <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-3xl font-medium tracking-tight text-balance text-white sm:text-4xl md:text-[2.75rem]">
             Questions Keeping You Up at Night?

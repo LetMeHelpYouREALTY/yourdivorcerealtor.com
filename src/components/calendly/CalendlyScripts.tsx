@@ -1,73 +1,84 @@
 'use client';
 
 import Script from 'next/script';
+import { useEffect } from 'react';
 
-const CALENDLY_URL = 'https://calendly.com/drjanduffy/dr-duffy-private-15-min-conversation';
-const BADGE_IFRAME_TITLE = 'Schedule a consultation with Dr. Jan Duffy';
+const CALENDLY_CSS_HREF = 'https://assets.calendly.com/assets/external/widget.css';
 
-function titleUntitledCalendlyIframes() {
-  document.querySelectorAll('iframe[src*="calendly.com"]').forEach((frame) => {
-    if (!frame.getAttribute('title')) {
-      frame.setAttribute('title', BADGE_IFRAME_TITLE);
-    }
-  });
-}
-
-function initBadge() {
-  const w = typeof window !== 'undefined' ? window as unknown as { Calendly?: { initBadgeWidget: (opts: unknown) => void } } : null;
-  if (w?.Calendly) {
-    w.Calendly.initBadgeWidget({
-      url: CALENDLY_URL,
-      text: 'Schedule Now',
-      color: '#b08d57',
-      textColor: '#1b2a3d',
-      branding: false,
+function ensureCalendlyCssForScreen() {
+  const existing = document.querySelectorAll<HTMLLinkElement>(
+    `link[href*="assets.calendly.com/assets/external/widget.css"]`,
+  );
+  if (existing.length > 0) {
+    existing.forEach((link) => {
+      link.media = 'all';
     });
-    // Badge injects an iframe asynchronously — title it for a11y (PSI iframe title audit).
-    titleUntitledCalendlyIframes();
-    window.setTimeout(titleUntitledCalendlyIframes, 500);
-    window.setTimeout(titleUntitledCalendlyIframes, 2000);
+    return;
   }
+
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = CALENDLY_CSS_HREF;
+  link.media = 'all';
+  document.head.appendChild(link);
 }
 
-/** Defer badge paint until idle so main-thread work during LCP/TBT stays lower on mobile. */
-function scheduleInitBadge() {
-  const run = () => initBadge();
-  if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-    window.requestIdleCallback(run, { timeout: 8000 });
-  } else {
-    setTimeout(run, 2000);
+/**
+ * Tear down a Calendly overlay that left an invisible popup + body scroll lock.
+ * Only clears overflow when a .calendly-overlay is present — never unlocks
+ * unrelated modals/widgets that also set body overflow:hidden.
+ */
+function clearStuckCalendlyOverlay() {
+  const overlay = document.querySelector<HTMLElement>('.calendly-overlay');
+  if (!overlay) {
+    return;
+  }
+
+  const popup = overlay.querySelector<HTMLElement>('.calendly-popup-content, .calendly-popup');
+  const rect = popup?.getBoundingClientRect();
+  const invisible = !popup || !rect || rect.width < 40 || rect.height < 40;
+
+  if (invisible) {
+    overlay.remove();
+    document.body.style.removeProperty('overflow');
   }
 }
 
 /**
- * Loads Calendly widget script and CSS, and initializes the floating badge widget site-wide.
- * Include once in root layout.
+ * Loads Calendly widget script + CSS for popup/inline CTAs.
+ * Intentionally does NOT init the floating badge widget — that badge injects a
+ * large fixed iframe that intercepts clicks on mobile.
+ *
+ * CSS is forced to media=all in useEffect. The old media="print" + onLoad swap
+ * often never flips under React/Next, leaving popups invisible and body
+ * overflow:hidden (page feels frozen).
  */
 export function CalendlyScripts() {
+  useEffect(() => {
+    ensureCalendlyCssForScreen();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        clearStuckCalendlyOverlay();
+      }
+    };
+
+    // Only acts when a Calendly overlay exists and is invisible
+    const intervalId = window.setInterval(clearStuckCalendlyOverlay, 2000);
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      window.clearInterval(intervalId);
+    };
+  }, []);
+
   return (
-    <>
-      {/* Non-blocking: media=print defers render-blocking; onLoad switches to all media */}
-      <link
-        rel="stylesheet"
-        href="https://assets.calendly.com/assets/external/widget.css"
-        media="print"
-        onLoad={(e) => {
-          const el = e.currentTarget as HTMLLinkElement;
-          if (el) {
-            el.media = 'all';
-          }
-        }}
-      />
-      <noscript>
-        <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css" />
-      </noscript>
-      <Script
-        src="https://assets.calendly.com/assets/external/widget.js"
-        strategy="lazyOnload"
-        onLoad={scheduleInitBadge}
-        id="calendly-widget"
-      />
-    </>
+    <Script
+      src="https://assets.calendly.com/assets/external/widget.js"
+      strategy="lazyOnload"
+      id="calendly-widget"
+      onLoad={ensureCalendlyCssForScreen}
+    />
   );
 }

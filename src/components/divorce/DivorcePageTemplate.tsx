@@ -74,7 +74,7 @@ export function DivorcePageTemplate({
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-tr from-blue-900/30 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-blue-900/30 via-transparent to-transparent" />
               </div>
             )}
           </div>
@@ -119,8 +119,8 @@ export function DivorcePageTemplate({
 
       {/* Final CTA */}
       <section className="relative overflow-hidden py-16 sm:py-20">
-        <div className="absolute inset-0 bg-gradient-to-b from-blue-50 to-white" />
-        <div className="relative container mx-auto px-4 text-center sm:px-6">
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-blue-50 to-white" />
+        <div className="relative z-10 container mx-auto px-4 text-center sm:px-6">
           <h2 className="font-display mb-3 text-2xl font-medium text-ink sm:text-3xl">
             Ready to Take the Next Step?
           </h2>
