@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Consistent section titles and subtitles for marketing pages (readability, rhythm, hierarchy).
+ * Consistent section titles for marketing pages — serif display, brass rule.
  */
 type SectionHeaderProps = {
   title: string;
@@ -21,12 +21,16 @@ export function SectionHeader({
 
   return (
     <div className={`mb-10 sm:mb-12 ${align} ${className}`}>
-      <h2 className="text-3xl font-bold tracking-tight text-balance text-gray-900 sm:text-4xl">
+      <h2 className="font-display text-3xl font-medium tracking-tight text-balance text-ink sm:text-4xl md:text-[2.75rem]">
         {title}
       </h2>
+      <div
+        className={`mt-4 h-px w-12 bg-brass ${centered ? 'mx-auto' : ''}`}
+        aria-hidden
+      />
       {description
         ? (
-            <p className="mt-3 text-lg leading-relaxed text-pretty text-gray-600 sm:mt-4 sm:text-xl">
+            <p className="mt-4 text-base leading-relaxed font-light text-pretty text-ink-muted sm:mt-5 sm:text-lg">
               {description}
             </p>
           )

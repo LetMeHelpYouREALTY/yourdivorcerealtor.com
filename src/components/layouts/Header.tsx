@@ -56,18 +56,18 @@ export function Header() {
   const isActive = (href: string) => pathname === href || pathname?.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-md" role="banner">
+    <header className="sticky top-0 z-50 border-b border-line/80 bg-white/90 backdrop-blur-md" role="banner">
       {/* Top Banner */}
-      <div className="bg-blue-600 py-2.5 text-center text-sm text-white sm:py-3">
+      <div className="bg-ink py-2.5 text-center text-sm text-white sm:py-3">
         <div className="container mx-auto px-4 sm:px-6">
-          <p className="font-medium">
-            Skip the Stress. Get Expert Divorce Real Estate Help.
+          <p className="font-light tracking-wide">
+            Discreet luxury real estate for divorce transitions.
             {' '}
-            <CalendlyLink className="font-semibold underline transition-colors hover:text-blue-200">
+            <CalendlyLink className="font-medium text-brass underline decoration-brass/50 underline-offset-2 transition-colors hover:text-amber-300">
               Schedule a Consultation
             </CalendlyLink>
           </p>
-          <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-blue-100 sm:text-sm">
+          <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-white/70 sm:text-sm">
             <span>{HEADER_SERVICE_AREA}</span>
             <span className="hidden sm:inline" aria-hidden="true">
               ·
@@ -75,7 +75,7 @@ export function Header() {
             <EngagementPhoneLink
               href={SITE_PHONE_TEL}
               location="header_banner_phone"
-              className="font-semibold text-white underline decoration-blue-200 underline-offset-2 transition-colors hover:text-blue-50"
+              className="font-medium text-white underline decoration-white/30 underline-offset-2 transition-colors hover:text-brass"
               aria-label={`Call Dr. Jan Duffy at ${SITE_PHONE_DISPLAY}`}
             >
               {SITE_PHONE_DISPLAY}
@@ -85,7 +85,7 @@ export function Header() {
             </span>
             <Link
               href={servicesHref}
-              className="font-semibold text-white underline decoration-blue-200 underline-offset-2 transition-colors hover:text-blue-50"
+              className="font-medium text-white underline decoration-white/30 underline-offset-2 transition-colors hover:text-brass"
               prefetch={true}
             >
               Divorce real estate services
@@ -102,7 +102,7 @@ export function Header() {
             href="/"
             className="flex rounded focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 focus:outline-none"
             prefetch={true}
-            aria-label="Dr. Jan Duffy - Divorce Real Estate Specialist Home"
+            aria-label="Dr. Jan Duffy - Luxury Divorce Real Estate Home"
             itemScope
             itemType="https://schema.org/RealEstateAgent"
           >
@@ -115,11 +115,11 @@ export function Header() {
                 priority
               />
               <div className="flex flex-col">
-                <span className="text-2xl font-bold text-blue-600" itemProp="name">
+                <span className="font-display text-2xl font-medium tracking-tight text-ink" itemProp="name">
                   Dr. Jan Duffy
                 </span>
-                <span className="text-sm font-medium text-gray-600" itemProp="description">
-                  Divorce Real Estate Specialist
+                <span className="text-xs font-medium tracking-[0.12em] text-ink-muted uppercase" itemProp="description">
+                  Luxury Divorce Real Estate
                 </span>
               </div>
             </div>
@@ -149,13 +149,13 @@ export function Header() {
               Divorce real estate services
             </Link>
             <div className="mt-1 flex flex-wrap items-center justify-end gap-2">
-              <CalendlyLink className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 focus:outline-none">
+              <CalendlyLink className="rounded-sm bg-ink px-4 py-2.5 text-sm font-semibold tracking-wide text-white transition-colors hover:bg-blue-700 focus:ring-2 focus:ring-ink focus:ring-offset-2 focus:outline-none">
                 Schedule a Call
               </CalendlyLink>
               <EngagementPhoneLink
                 href={SITE_PHONE_TEL}
                 location="header_desktop"
-                className="inline-flex items-center justify-center rounded-lg bg-amber-400 px-4 py-2.5 text-sm font-semibold text-gray-900 transition-colors hover:bg-amber-300 focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 focus:outline-none"
+                className="inline-flex items-center justify-center rounded-sm bg-brass px-4 py-2.5 text-sm font-semibold tracking-wide text-ink transition-colors hover:bg-amber-300 focus:ring-2 focus:ring-brass focus:ring-offset-2 focus:outline-none"
                 aria-label={`Call Dr. Jan Duffy at ${SITE_PHONE_DISPLAY}`}
               >
                 Call
@@ -219,7 +219,7 @@ export function Header() {
                 href={SITE_PHONE_TEL}
                 location="header_mobile_nap"
                 onClick={closeMobileMenu}
-                className="inline-flex w-full items-center justify-center rounded-lg bg-amber-400 px-4 py-3 text-base font-semibold text-gray-900 transition-colors hover:bg-amber-300 focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                className="inline-flex w-full items-center justify-center rounded-sm bg-brass px-4 py-3 text-base font-semibold tracking-wide text-ink transition-colors hover:bg-amber-300 focus:ring-2 focus:ring-brass focus:outline-none"
                 aria-label={`Call Dr. Jan Duffy at ${SITE_PHONE_DISPLAY}`}
               >
                 Call
@@ -245,7 +245,7 @@ export function Header() {
               ))}
               <CalendlyLink
                 onClick={closeMobileMenu}
-                className="block rounded-md bg-blue-600 px-4 py-3 text-center font-semibold text-white transition-colors hover:bg-blue-700 focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                className="block rounded-sm bg-ink px-4 py-3 text-center font-semibold tracking-wide text-white transition-colors hover:bg-blue-700 focus:ring-2 focus:ring-ink focus:outline-none"
               >
                 Schedule a Call
               </CalendlyLink>

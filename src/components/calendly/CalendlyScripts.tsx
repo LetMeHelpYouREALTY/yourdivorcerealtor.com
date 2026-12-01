@@ -10,8 +10,8 @@ function initBadge() {
     w.Calendly.initBadgeWidget({
       url: CALENDLY_URL,
       text: 'Schedule Now',
-      color: '#0069ff',
-      textColor: '#ffffff',
+      color: '#b08d57',
+      textColor: '#1b2a3d',
       branding: false,
     });
   }

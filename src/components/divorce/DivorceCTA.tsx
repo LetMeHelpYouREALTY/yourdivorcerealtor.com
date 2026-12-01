@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn';
 import { messaging } from '@/lib/messaging';
 
 type DivorceCTAProps = {
-  /** primaryLight = white button with blue text (use on dark/blue backgrounds). */
+  /** primaryLight = brass button on dark backgrounds. */
   variant?: 'primary' | 'primaryLight' | 'secondary' | 'urgency';
   className?: string;
 };
@@ -13,24 +13,24 @@ export function DivorceCTA({ variant = 'primary', className = '' }: DivorceCTAPr
   const variants = {
     primary: {
       text: messaging.ctas.primary,
-      style: 'bg-blue-600 text-white hover:bg-blue-700',
+      style: 'bg-ink text-white hover:bg-blue-700',
       useCalendly: true,
     },
     primaryLight: {
       text: messaging.ctas.primary,
       style:
-        'bg-white text-blue-700 shadow-sm hover:bg-blue-50 hover:text-blue-800 focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-700 focus:outline-none',
+        'bg-brass text-ink shadow-sm hover:bg-amber-300 focus:ring-2 focus:ring-brass focus:ring-offset-2 focus:ring-offset-ink focus:outline-none',
       useCalendly: true,
     },
     secondary: {
       text: messaging.ctas.valuation,
       href: '#home-value',
-      style: 'bg-white text-blue-600 border-2 border-blue-600 hover:bg-blue-50',
+      style: 'bg-white text-ink border border-ink hover:bg-pearl',
       useCalendly: false,
     },
     urgency: {
       text: messaging.ctas.control,
-      style: 'bg-yellow-400 text-gray-900 hover:bg-yellow-300',
+      style: 'bg-brass text-ink hover:bg-amber-300',
       useCalendly: true,
     },
   };
@@ -41,7 +41,7 @@ export function DivorceCTA({ variant = 'primary', className = '' }: DivorceCTAPr
     return (
       <CalendlyLink
         className={cn(
-          'inline-block rounded-lg px-8 py-4 font-semibold transition-colors',
+          'inline-block rounded-sm px-8 py-4 font-semibold tracking-wide transition-colors',
           className,
           config.style,
         )}
@@ -51,12 +51,11 @@ export function DivorceCTA({ variant = 'primary', className = '' }: DivorceCTAPr
     );
   }
 
-  // secondary variant only
   return (
     <Link
       href="#home-value"
       className={cn(
-        'inline-block rounded-lg px-8 py-4 font-semibold transition-colors',
+        'inline-block rounded-sm px-8 py-4 font-semibold tracking-wide transition-colors',
         className,
         config.style,
       )}

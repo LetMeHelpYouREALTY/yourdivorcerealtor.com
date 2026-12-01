@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { routing } from '@/libs/I18nRouting';
 import { getI18nPath } from '@/utils/Helpers';
 
-export const siteName = 'Dr. Jan Duffy | Las Vegas Divorce Real Estate Specialist';
+export const siteName = 'Dr. Jan Duffy | Luxury Divorce Real Estate Las Vegas';
 export const siteUrl = 'https://www.yourdivorcerealtor.com';
 
 /**
