@@ -30,6 +30,7 @@
     "check:i18n": "i18n-check -l src/locales -s en -f next-intl -o missingKeys,invalidKeys",
     "check:seo-aeo": "bash scripts/verify-seo-aeo.sh",
     "check:marketing-faq": "bash scripts/check-marketing-faq.sh",
+    "check:aeo-local": "bash scripts/check-aeo-local.sh",
     "commit": "commit",
     "test": "vitest run",
     "test:e2e": "playwright test",

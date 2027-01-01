@@ -1,0 +1,30 @@
+# SEO / AEO status — yourdivorcerealtor.com
+
+**Updated:** 2027-01-01 (PT)  
+**Production checks:** `npm run check:seo-aeo` · `npm run check:marketing-faq`
+
+## AEO rubric (9 criteria)
+
+| # | Criterion | Status | Notes |
+|---|-----------|--------|-------|
+| 1 | Server JSON-LD + `@id` | Pass | `src/lib/schema.ts`, layout `StructuredData` |
+| 2 | `dateModified` on articles | Pass | `CONTENT_SEO_PASS_2027_01` on marketing articles |
+| 3 | FAQPage where FAQs exist | Pass | `check:marketing-faq` — 79 routes |
+| 4 | robots AI allowlist (≥18 UAs) | Pass | 20 UAs + `Disallow: /_next/` |
+| 5 | `llms.txt` live | Pass | `/llms.txt` → 200 |
+| 6 | Entity `#website` / `#localbusiness` etc. | Pass | `SCHEME_IDS` |
+| 7 | AggregateRating in schema | **Policy skip** | No self-serving review stars (`Testimonials.tsx`) |
+| 8 | Sitemap `lastmod` varied | Pass | `PATH_LASTMOD` in `sitemap-lastmod.ts` |
+| 9 | Extractable answers + CTA/NAP | Pass* | Template phone + H2 intros on money pages; *not every route line-audited |
+
+**Effective score:** 8/9 + documented waiver on #7.
+
+## GSC (export 2027-01-01)
+
+- CTR baseline **0.07%**; top impressions on sell-during-divorce URLs — title/meta passes 4–7 on `main`.
+- **32×5xx:** live sitemap + probe **0** 5xx (2027-01-01 curl). URL-level GSC list still needed to validate remediation.
+- **12 duplicate canonical / 29 robots blocked:** need drilldown export; intentional blocks documented in project `gsc-blockers-ydr-2027-01-01.md`.
+
+## NAP
+
+Visible and schema phone: **(702) 500-1955** — align with GBP (`src/lib/site-contact.ts`). Do not change without GBP update.

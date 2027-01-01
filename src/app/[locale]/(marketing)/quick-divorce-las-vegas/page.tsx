@@ -12,6 +12,7 @@ import {
   generateFAQPageSchema,
   generateServiceSchema,
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/quick-divorce-las-vegas';
 const PAGE_UPDATED = '2026-12-01';
@@ -35,9 +36,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Quick Divorce Las Vegas | Faster Home Sale Timeline | Dr. Jan Duffy',
+    title: 'Quick Divorce Las Vegas Home Sale | Real Estate Timeline',
     description:
-      'Planning a quick divorce in Las Vegas? Align listing, showings, and closing with your legal timeline. Dr. Jan Duffy accelerates the real estate side—not legal advice.',
+      'Quick divorce in Las Vegas? Sync listing and closing with court dates—real estate only, not legal advice. Call (702) 500-1955 for a timeline consult.',
     keywords:
       'quick divorce las vegas, fast divorce home sale las vegas, expedited divorce real estate nevada',
     alternates: { canonical, languages },
@@ -86,6 +87,16 @@ export default async function QuickDivorceLasVegasPage(props: PageProps) {
           </p>
 
           <h2>A parallel track that actually saves weeks</h2>
+          <p>
+            Run the marital home on a separate track from filings: get a neutral valuation, lock showings access with both spouses or counsel, and list with proceeds instructions ready before mediation. That keeps the MLS clock from waiting on the slower legal step—start at
+            {' '}
+            <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">divorce home valuation</Link>
+            {' '}
+            or call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            .
+          </p>
           <ol>
             <li>Valuation memo for counsel (week 0)</li>
             <li>Written authority to list / show (week 0–1)</li>
