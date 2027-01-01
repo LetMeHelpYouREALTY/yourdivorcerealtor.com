@@ -21,7 +21,7 @@
 | 33 | `f408075` | Doc sync + `print-gsc-indexing-batch.sh`; prod SHA aligned |
 | 34 | `55ae7df` | `/homes` + `/sell` extractable leads; hub gate covers 4 standalone layouts |
 | 35 | `3f2134a` | CDRE query extractable + homepage CDRE copy (pass C on-site) |
-| 36 | (ship) | Pass A `gbp-entity-audit-checklist.md` + llms.txt; Pass B `/divorce-real-estate-agent-las-vegas` |
+| 36 | `c46d402` | Pass A GBP audit doc + llms entity; Pass B agent landing; llms probe |
 
 ## Each pass on `main`
 
