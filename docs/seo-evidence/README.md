@@ -6,5 +6,6 @@ Snapshots for **Google Search Console → Validate fix** when live crawls show c
 |------|-----------|--------|
 | `sitemap-health-2027-01-02.csv` | 2027-01-02 (PT) | **80** sitemap URLs, **0×5xx** |
 | `sitemap-health-2027-01-02-post-pass19.csv` | 2027-01-02 after pass 19 | **80** URLs, **0×5xx** (re-crawl) |
+| `sitemap-health-2027-01-02-post-pass22.csv` | 2027-01-02 after pass 22 | **80** URLs, **0×5xx** (marketing meta phone gate) |
 
 Regenerate: `npm run report:sitemap-health -- https://www.yourdivorcerealtor.com docs/seo-evidence/sitemap-health-$(date +%Y-%m-%d).csv`

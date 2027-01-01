@@ -6,7 +6,7 @@ Exported counts from Search Console Coverage (row dated 2026-12-27). **URL lists
 
 | Check | Result |
 |-------|--------|
-| `npm run report:sitemap-health` | 80 sitemap URLs, **0×5xx** → `docs/seo-evidence/sitemap-health-2027-01-02.csv` |
+| `npm run report:sitemap-health` | 80 sitemap URLs, **0×5xx** → `sitemap-health-2027-01-02.csv`; post–pass 22: `sitemap-health-2027-01-02-post-pass22.csv` |
 | `probe-legacy-gsc-paths.sh` | No **5xx** on legacy auth/API/junk paths |
 | `probe-canonical-variants.sh` | `/en`, `/fr` samples → **www** canonical; apex → **www** |
 | Junk paths `/$`, `/%24`, `/&`, `/%26` | **410** via `/api/seo-junk-gone` |

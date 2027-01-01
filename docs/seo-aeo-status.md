@@ -28,7 +28,7 @@
 
 ## GSC (export 2027-01-01)
 
-- CTR baseline **0.07%**; passes 8–9 (2027-01-02 PT) retarget top GSC URLs (sell/how-to, valuation, CDRE, community property, settlement) + `lastmod`; re-export Performance ~14 days after deploy.
+- CTR baseline **0.07%**; passes 8–22 on `main` (`9438910`): GSC priority URLs + **28-route marketing meta phone** gate (`check:marketing-meta-phone`) (sell/how-to, valuation, CDRE, community property, settlement) + `lastmod`; re-export Performance ~14 days after deploy.
 - **32×5xx:** live sitemap + `docs/seo-evidence/sitemap-health-2027-01-02.csv` → **80** URLs, **0×5xx**; `probe-canonical-variants` includes apex → www. URL-level GSC list still needed for historical rows; use Validate fix with attached CSV.
 - **12 duplicate canonical / 29 robots blocked:** need drilldown export; intentional blocks in `docs/gsc-blockers-ydr-2027-01-01.md`.
 
