@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Production: visible extractable lead blocks render in HTML (pass 31).
+set -euo pipefail
+
+BASE="${1:-https://www.yourdivorcerealtor.com}"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck source=gsc-priority-paths.sh
+source "$ROOT/scripts/gsc-priority-paths.sh"
+
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+
+fail=0
+
+check_page() {
+  local path=$1
+  local needle=$2
+  curl -sL "${BASE}${path}" -o "$tmp"
+  if ! grep -qF "$needle" "$tmp"; then
+    echo "FAIL missing extractable lead marker on ${path} (expected: ${needle:0:50}...)" >&2
+    fail=1
+    return
+  fi
+  if ! grep -q 'not-prose mb-10' "$tmp"; then
+    echo "FAIL missing ExtractableAnswerBlock wrapper on ${path}" >&2
+    fail=1
+    return
+  fi
+  echo "OK ${path}"
+}
+
+check_page "/" "What does a Las Vegas divorce real estate specialist do?"
+check_page "/communities" "Does Dr. Jan Duffy serve all Las Vegas Valley communities"
+
+# Sample GSC priority pages (full set covered by source gates).
+for path in "${GSC_PRIORITY_PATHS[@]:0:3}"; do
+  curl -sL "${BASE}${path}" -o "$tmp"
+  if ! grep -q 'not-prose mb-10' "$tmp"; then
+    echo "FAIL missing extractable wrapper on ${path}" >&2
+    fail=1
+  else
+    echo "OK ${path} (extractable block)"
+  fi
+done
+
+test "$fail" -eq 0
+echo "OK: live HTML extractable lead blocks"
