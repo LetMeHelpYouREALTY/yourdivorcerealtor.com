@@ -12,6 +12,7 @@ import {
   generateFAQPageSchema,
   generateServiceSchema,
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-henderson-homes-for-sale';
 const PAGE_UPDATED = '2026-12-01';
@@ -107,6 +108,9 @@ export default async function DivorceHendersonHomesForSalePage(props: PageProps)
             guidance and the
             {' '}
             <Link href="/divorce-listing-process" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">divorce listing process</Link>
+            —or call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">{SITE_PHONE_DISPLAY}</a>
             .
           </p>
 

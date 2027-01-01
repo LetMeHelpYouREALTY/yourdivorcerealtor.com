@@ -12,6 +12,7 @@ import {
   generateFAQPageSchema,
   generateServiceSchema,
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-las-vegas-homes-for-rent';
 const PAGE_UPDATED = '2026-12-01';
@@ -98,6 +99,14 @@ export default async function DivorceLasVegasHomesForRentPage(props: PageProps) 
             secondaryHref="#home-value"
             secondaryLabel="Value the marital home first"
           />
+
+          <p>
+            Rental searches during divorce should line up with listing dates, buyout timelines, and what title needs at closing—not just monthly rent. Call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            to map housing options next to your sale or buyout plan.
+          </p>
 
           <h2>When renting helps a divorce real estate plan</h2>
           <ul>

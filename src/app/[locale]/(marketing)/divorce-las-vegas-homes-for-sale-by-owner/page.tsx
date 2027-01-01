@@ -12,6 +12,7 @@ import {
   generateFAQPageSchema,
   generateServiceSchema,
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-las-vegas-homes-for-sale-by-owner';
 const PAGE_UPDATED = '2026-12-01';
@@ -98,6 +99,14 @@ export default async function DivorceLasVegasHomesFsboPage(props: PageProps) {
             secondaryHref="#home-value"
             secondaryLabel="Run a private valuation"
           />
+
+          <p>
+            For-sale-by-owner during divorce still needs both signatures, disclosures, and escrow instructions that match your decree—unless a court order says otherwise. Call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            before you list if spouses disagree on price or showing access.
+          </p>
 
           <h2>FSBO checklist for divorce sellers</h2>
           <ol>

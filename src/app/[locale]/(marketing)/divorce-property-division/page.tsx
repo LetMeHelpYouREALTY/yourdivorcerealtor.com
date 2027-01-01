@@ -11,6 +11,7 @@ import {
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-property-division';
 
@@ -76,7 +77,11 @@ export default async function PropertyDivision(props: IPropertyDivisionProps) {
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>Understanding Property Division During Divorce</h2>
           <p>
-            Property division is one of the most complex aspects of divorce, especially when real estate is involved. Your home is often your most valuable asset, and how it's divided can significantly impact your financial future. Dr. Jan Duffy provides specialized expertise in divorce property division, helping you understand your options and achieve fair, equitable outcomes.
+            Property division is one of the most complex aspects of divorce, especially when real estate is involved. Your home is often your most valuable asset, and how it's divided can significantly impact your financial future. Dr. Jan Duffy provides specialized expertise in divorce property division, helping you understand your options and achieve fair, equitable outcomes—call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            in Las Vegas for a confidential consult.
           </p>
 
           <h3>The Importance of Accurate Valuation</h3>

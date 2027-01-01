@@ -12,6 +12,7 @@ import {
   generateFAQPageSchema,
   generateServiceSchema,
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-attorney-las-vegas';
 const PAGE_UPDATED = '2026-12-01';
@@ -93,6 +94,12 @@ export default async function DivorceAttorneyLasVegasPage(props: PageProps) {
           </p>
 
           <h2>How realtor + attorney collaboration works</h2>
+          <p>
+            Dr. Jan Duffy is a Las Vegas divorce real estate specialist—not a divorce attorney—who supplies valuations, neutral listings, and closing coordination your counsel can cite in stipulations. For the house track only, call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            .
+          </p>
           <ul>
             <li>Broker price opinion or CMA for settlement talks</li>
             <li>Listing terms that match temporary orders and final decrees</li>

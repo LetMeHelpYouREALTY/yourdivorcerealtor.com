@@ -12,6 +12,7 @@ import {
   generateFAQPageSchema,
   generateServiceSchema,
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-las-vegas-homes-sold';
 const PAGE_UPDATED = '2026-12-01';
@@ -98,6 +99,13 @@ export default async function DivorceLasVegasHomesSoldPage(props: PageProps) {
             secondaryHref="#home-value"
             secondaryLabel="Start with a private valuation"
           />
+
+          <p>
+            Recent closed sales near your address set realistic list prices for settlement talks—not national averages. Dr. Jan Duffy prepares comps and net sheets in Las Vegas; start by calling
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">{SITE_PHONE_DISPLAY}</a>
+            .
+          </p>
 
           <h2>What a divorce-ready sold package includes</h2>
           <ul>
