@@ -1,7 +1,7 @@
 # SEO / AEO status — yourdivorcerealtor.com
 
 **Updated:** 2027-01-02 (PT)  
-**Production checks:** `npm run check:seo-all` (FAQ + phone + NAP + GSC-priority meta + **marketing meta phone** + prod curl + canonical probe + legacy paths + indexing URLs)
+**Production checks:** `npm run check:seo-all` — **green on www** as of 2027-01-02 (PT) at Vercel `dpl_3voVpq8` (`148f5f7`); `main` may be ahead until pass 25 build promotes (`/api/build-info`).
 
 ## AEO rubric (9 criteria)
 
