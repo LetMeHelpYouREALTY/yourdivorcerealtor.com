@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_LEAD, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -52,7 +53,7 @@ export default async function CDRE(props: ICDREProps) {
     'Real estate divorce specialist in Las Vegas: CDRE-trained neutral listing, buyouts, and court-ordered sales.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(cdreFaqs);
   const serviceSchema = generateServiceSchema(
@@ -70,21 +71,24 @@ export default async function CDRE(props: ICDREProps) {
         currentPath={currentPath}
         showHomeValue
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Real estate divorce specialist in Las Vegas">
+            <p>
+              A divorce real estate specialist manages the marital home when emotions and attorneys are involved: pricing, showings, offers, and proceeds per your Nevada settlement. Dr. Jan Duffy brings CDRE-level training—call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              {' '}
+              or read
+              {' '}
+              <Link href="/how-to-sell-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">how to sell during divorce</Link>
+              {' '}
+              for the full process.
+            </p>
+          </ExtractableAnswerBlock>
+        )}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>Real estate divorce specialist in Las Vegas</h2>
-          <p>
-            A divorce real estate specialist manages the marital home when emotions and attorneys are involved: pricing, showings, offers, and proceeds per your Nevada settlement. Dr. Jan Duffy brings CDRE-level training—call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
-            {' '}
-            or read
-            {' '}
-            <Link href="/how-to-sell-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">how to sell during divorce</Link>
-            {' '}
-            for the full process.
-          </p>
 
           <h2>What is a CDRE Real Estate Agent?</h2>
           <p>

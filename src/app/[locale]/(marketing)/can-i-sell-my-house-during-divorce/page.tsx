@@ -4,8 +4,9 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_LEAD, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -54,7 +55,7 @@ export default async function CanISellMyHouseDuringDivorce(props: PageProps) {
     'Yes—in most Nevada divorces you can sell the marital home with agreement or court approval. Learn requirements and next steps for Las Vegas homeowners.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(canSellFaqs);
   const serviceSchema = generateServiceSchema(
@@ -72,20 +73,23 @@ export default async function CanISellMyHouseDuringDivorce(props: PageProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Can I sell my house during divorce?">
+            <p>
+              Yes—you can sell your house during divorce when both spouses agree or a Nevada court orders the sale. You will need clear title, a signed listing agreement, and a plan for paying off the mortgage and splitting net proceeds per your settlement or community-property rules. Dr. Jan Duffy helps Las Vegas homeowners coordinate attorneys, signatures, and showings—call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              {' '}
+              or use the
+              {' '}
+              <Link href="/how-to-sell-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">step-by-step sell-during-divorce guide</Link>
+              .
+            </p>
+          </ExtractableAnswerBlock>
+        )}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>Can I sell my house during divorce?</h2>
-          <p>
-            Yes—you can sell your house during divorce when both spouses agree or a Nevada court orders the sale. You will need clear title, a signed listing agreement, and a plan for paying off the mortgage and splitting net proceeds per your settlement or community-property rules. Dr. Jan Duffy helps Las Vegas homeowners coordinate attorneys, signatures, and showings—call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
-            {' '}
-            or use the
-            {' '}
-            <Link href="/how-to-sell-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">step-by-step sell-during-divorce guide</Link>
-            .
-          </p>
 
           <h2>Yes, You Can Sell Your House During Divorce</h2>
           <p>

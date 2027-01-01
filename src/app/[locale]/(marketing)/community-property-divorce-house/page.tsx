@@ -4,8 +4,9 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_LEAD, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -54,7 +55,7 @@ export default async function CommunityPropertyDivorceHouse(props: PageProps) {
     'Complete guide to community property and divorce house in Nevada. How community property laws affect property division, home sales, and equity split.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_LEAD),
   );
   const serviceSchema = generateServiceSchema(
     'Community Property Divorce Services',
@@ -72,20 +73,23 @@ export default async function CommunityPropertyDivorceHouse(props: PageProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Is Nevada a community property state for your home?">
+            <p>
+              Yes—Nevada is a community property state. A marital home purchased during marriage is generally owned 50/50, even if only one spouse is on the title. Equity is split after mortgages and agreed reimbursements. Dr. Jan Duffy helps Las Vegas couples translate community property rules into a
+              {' '}
+              <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">divorce home valuation</Link>
+              {' '}
+              and sale or buyout plan—call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              .
+            </p>
+          </ExtractableAnswerBlock>
+        )}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>Is Nevada a community property state for your home?</h2>
-          <p>
-            Yes—Nevada is a community property state. A marital home purchased during marriage is generally owned 50/50, even if only one spouse is on the title. Equity is split after mortgages and agreed reimbursements. Dr. Jan Duffy helps Las Vegas couples translate community property rules into a
-            {' '}
-            <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">divorce home valuation</Link>
-            {' '}
-            and sale or buyout plan—call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
-            .
-          </p>
 
           <h2>Nevada Community Property Laws</h2>
           <p>

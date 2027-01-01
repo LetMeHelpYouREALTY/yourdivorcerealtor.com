@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_LEAD, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl, siteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -40,7 +41,7 @@ export default async function CompleteGuide(props: IGuideProps) {
     'Comprehensive guide to divorce real estate in Las Vegas. Everything you need to know about property division, home sales, and fresh starts.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_LEAD),
   );
   const guideFaqs = [
     {
@@ -79,40 +80,43 @@ export default async function CompleteGuide(props: IGuideProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Divorce real estate guide for Las Vegas homeowners">
+            <p>
+              This hub walks through valuation, listing, buyouts, and Nevada property division—linking to detailed pages on
+              {' '}
+              <Link href="/can-i-sell-my-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">can I sell during divorce</Link>
+              ,
+              {' '}
+              <Link href="/how-to-sell-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">how to sell the house</Link>
+              ,
+              {' '}
+              <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">divorce home valuation</Link>
+              ,
+              {' '}
+              <Link href="/divorce-buyout-options" className="text-blue-600 underline hover:text-blue-700">buyouts</Link>
+              , and
+              {' '}
+              <Link href="/divorce-settlement-options" className="text-blue-600 underline hover:text-blue-700">settlement options</Link>
+              ,
+              {' '}
+              <Link href="/certified-divorce-real-estate-expert" className="text-blue-600 underline hover:text-blue-700">divorce real estate specialist (CDRE)</Link>
+              , and
+              {' '}
+              <Link href="/community-property-divorce-house" className="text-blue-600 underline hover:text-blue-700">Nevada community property and your home</Link>
+              , or see
+              {' '}
+              <Link href="/divorce-property-division" className="text-blue-600 underline hover:text-blue-700">who gets the house in a Nevada divorce</Link>
+              . Questions? Call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              .
+            </p>
+          </ExtractableAnswerBlock>
+        )}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>Divorce real estate guide for Las Vegas homeowners</h2>
-          <p>
-            This hub walks through valuation, listing, buyouts, and Nevada property division—linking to detailed pages on
-            {' '}
-            <Link href="/can-i-sell-my-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">can I sell during divorce</Link>
-            ,
-            {' '}
-            <Link href="/how-to-sell-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">how to sell the house</Link>
-            ,
-            {' '}
-            <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">divorce home valuation</Link>
-            ,
-            {' '}
-            <Link href="/divorce-buyout-options" className="text-blue-600 underline hover:text-blue-700">buyouts</Link>
-            , and
-            {' '}
-            <Link href="/divorce-settlement-options" className="text-blue-600 underline hover:text-blue-700">settlement options</Link>
-            ,
-            {' '}
-            <Link href="/certified-divorce-real-estate-expert" className="text-blue-600 underline hover:text-blue-700">divorce real estate specialist (CDRE)</Link>
-            , and
-            {' '}
-            <Link href="/community-property-divorce-house" className="text-blue-600 underline hover:text-blue-700">Nevada community property and your home</Link>
-            , or see
-            {' '}
-            <Link href="/divorce-property-division" className="text-blue-600 underline hover:text-blue-700">who gets the house in a Nevada divorce</Link>
-            . Questions? Call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
-            .
-          </p>
 
           <h2>Your Comprehensive Divorce Real Estate Guide</h2>
           <p>

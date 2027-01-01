@@ -4,8 +4,9 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_LEAD, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -50,7 +51,7 @@ export default async function SellingHouseDuringDivorceNevadaGuide(props: PagePr
     'Complete ultimate guide to selling house during divorce in Nevada. Nevada laws, community property, court orders, timelines, and expert strategies. Everything you need to know.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(nevadaGuideFaqs);
   const serviceSchema = generateServiceSchema(
@@ -66,27 +67,26 @@ export default async function SellingHouseDuringDivorceNevadaGuide(props: PagePr
         h1="Ultimate Guide: Selling House During Divorce in Nevada"
         heroSubhead="Complete Guide to Nevada Divorce Real Estate"
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_LEAD}
         showHomeValue
         currentPath={currentPath}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Is Nevada a community property state for the marital home?">
+            <p>
+              Yes—homes bought during marriage with marital funds are usually community property and split 50/50 unless a valid agreement says otherwise. Courts can order a sale when spouses disagree on price or proceeds. Plan with a
+              {' '}
+              <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">divorce home valuation</Link>
+              {' '}
+              and call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              {' '}
+              before mediation.
+            </p>
+          </ExtractableAnswerBlock>
+        )}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>How do you sell a house during divorce in Nevada?</h2>
-          <p>
-            Start with community-property status, who must sign, and whether your decree sets a sale deadline. Next, get a neutral valuation, draft MLS terms both attorneys accept, and map net proceeds to the settlement. Dr. Jan Duffy handles Las Vegas Valley listings—read
-            {' '}
-            <Link href="/community-property-divorce-house" className="text-blue-600 underline hover:text-blue-700">
-              Nevada community property and your home
-            </Link>
-            {' '}
-            or call
-            {' '}
-            <a href={`tel:${SITE_PHONE_TEL}`} className="text-blue-600 underline hover:text-blue-700">
-              {SITE_PHONE_DISPLAY}
-            </a>
-            {' '}
-            before you price the marital home.
-          </p>
           <h2>Introduction: Nevada Divorce Real Estate</h2>
           <p>
             Selling a house during divorce in Nevada involves unique considerations due to Nevada's community property laws, court processes, and real estate market. This comprehensive guide covers everything you need to know about selling your home during divorce in Nevada, from legal requirements to practical strategies.

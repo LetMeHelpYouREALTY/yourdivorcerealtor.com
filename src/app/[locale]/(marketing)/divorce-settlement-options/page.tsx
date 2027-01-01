@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_LEAD, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -40,7 +41,7 @@ export default async function SettlementOptions(props: ISettlementProps) {
     'Understand all your divorce settlement real estate options. Sell, buyout, co-own, or refinance - expert guidance for each option.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_LEAD),
   );
   const settlementFaqs = [
     {
@@ -68,21 +69,24 @@ export default async function SettlementOptions(props: ISettlementProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Divorce house settlement options (overview)">
+            <p>
+              Your marital home can be sold and split, bought out, co-owned temporarily, or refinanced to release one spouse from the loan. In Las Vegas, start with
+              {' '}
+              <Link href="/community-property-divorce-house" className="text-blue-600 underline hover:text-blue-700">Nevada community property rules</Link>
+              {' '}
+              and a current valuation—then call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              {' '}
+              to compare paths with Dr. Jan Duffy.
+            </p>
+          </ExtractableAnswerBlock>
+        )}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>Divorce house settlement options (overview)</h2>
-          <p>
-            Your marital home can be sold and split, bought out, co-owned temporarily, or refinanced to release one spouse from the loan. In Las Vegas, start with
-            {' '}
-            <Link href="/community-property-divorce-house" className="text-blue-600 underline hover:text-blue-700">Nevada community property rules</Link>
-            {' '}
-            and a current valuation—then call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
-            {' '}
-            to compare paths with Dr. Jan Duffy.
-          </p>
 
           <h2>Understanding Your Divorce Settlement Options</h2>
           <p>

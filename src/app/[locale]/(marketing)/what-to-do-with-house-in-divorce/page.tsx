@@ -6,8 +6,9 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { MarkdownContent } from '@/components/content/MarkdownContent';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_LEAD, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -52,7 +53,7 @@ export default async function WhatToDoWithHouseInDivorce(props: PageProps) {
     'What to do with house in divorce? Complete guide to your options: sell, buyout, co-own, refinance. Understand each option and make informed decisions.',
     getCanonicalSiteUrl(pagePath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(houseOptionsFaqs);
   const serviceSchema = generateServiceSchema(
@@ -68,24 +69,25 @@ export default async function WhatToDoWithHouseInDivorce(props: PageProps) {
         h1="What to Do with House in Divorce: Your Complete Options Guide"
         heroSubhead="Understand All Your Options and Make Informed Decisions"
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_LEAD}
         showHomeValue
         currentPath={pagePath}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="What are the main options for the marital home in a Nevada divorce?">
+            <p>
+              Most couples sell and divide net proceeds, pursue a buyout with refinance, co-own temporarily under a written agreement, or follow decree terms. Each path changes taxes and mortgage liability—compare options with a
+              {' '}
+              <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">Las Vegas valuation</Link>
+              {' '}
+              and call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              {' '}
+              before you lock mediation numbers.
+            </p>
+          </ExtractableAnswerBlock>
+        )}
       >
-        <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>What should you do with the house in a Las Vegas divorce?</h2>
-          <p>
-            Compare selling for a clean break, buying out with a refinance, short-term co-ownership, or holding until the decree orders a transfer—Nevada community property rules usually start with equal net equity. See
-            {' '}
-            <Link href="/divorce-settlement-options" className="text-blue-600 underline hover:text-blue-700">settlement options for the home</Link>
-            {' '}
-            and call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
-            {' '}
-            to model each path with Dr. Jan Duffy before you sign.
-          </p>
-        </div>
         <MarkdownContent content={markdownContent} />
       </DivorcePageTemplate>
     </>

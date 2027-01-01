@@ -3,8 +3,9 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_LEAD, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -61,7 +62,7 @@ export default async function SellingDuringDivorce(props: ISellingProps) {
     'Expert guidance for selling house during divorce in Las Vegas. Specialized divorce listing process, neutral representation, and proven results.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_LEAD),
   );
   const serviceSchema = generateServiceSchema(
     'Divorce Home Sale Services',
@@ -79,26 +80,29 @@ export default async function SellingDuringDivorce(props: ISellingProps) {
         heroSubhead="Your House is Closure - Let's Help You Move Forward"
         showHomeValue
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Selling house during divorce in Las Vegas">
+            <p>
+              Selling the marital home during divorce means both spouses (or the court) agree to list, you price from a neutral
+              {' '}
+              <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">home valuation</Link>
+              , and proceeds follow your decree. Dr. Jan Duffy runs a divorce-specific listing process—see
+              {' '}
+              <Link href="/can-i-sell-my-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">whether you can sell</Link>
+              {' '}
+              and
+              {' '}
+              <Link href="/how-to-sell-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">how to sell step by step</Link>
+              —or call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              .
+            </p>
+          </ExtractableAnswerBlock>
+        )}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>Selling house during divorce in Las Vegas</h2>
-          <p>
-            Selling the marital home during divorce means both spouses (or the court) agree to list, you price from a neutral
-            {' '}
-            <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">home valuation</Link>
-            , and proceeds follow your decree. Dr. Jan Duffy runs a divorce-specific listing process—see
-            {' '}
-            <Link href="/can-i-sell-my-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">whether you can sell</Link>
-            {' '}
-            and
-            {' '}
-            <Link href="/how-to-sell-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">how to sell step by step</Link>
-            —or call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
-            .
-          </p>
 
           <h2>Why Selling During Divorce is Different</h2>
           <p>

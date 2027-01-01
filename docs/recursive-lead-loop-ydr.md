@@ -13,6 +13,7 @@
 | 26 | `6337296` | SHA probe FAIL if prod is branch redeploy or older than pass 24; checklist §0 main-only promote |
 | 27 | `5968b66` | `(2027)` in `<title>` on `/` + all 13 GSC paths; `check:gsc-priority-title-year` + expanded `probe-ctr-hub-titles.sh` |
 | 27b | `0f4be8c` | Pin Node **22.x** (Vercel + `package.json`); deploy recovery docs |
+| 28 | (ship) | `ExtractableAnswerBlock` + `extractableLead` on all 13 GSC paths; `check:gsc-priority-extractable-lead` |
 
 ## Each pass on `main`
 
@@ -30,6 +31,7 @@
 | `check:marketing-phone` | GBP phone in page body |
 | `check:marketing-nap` | No hardcoded street in pages |
 | `check:gsc-priority-meta` | Phone in meta description on 13 priority URLs |
+| `check:gsc-priority-extractable-lead` | `extractableLead` + `CONTENT_SEO_PASS_2027_01_LEAD` on 13 paths — **pass 28** |
 | `check:marketing-meta-phone` | Phone in meta on all marketing routes (excl. legal/utility) — **pass 22** |
 | `check:seo-aeo` | robots, llms, junk 410, sitemap 200 |
 | `probe-*` | Canonicals, legacy paths, indexing URLs, **live** phone on priority HTML |

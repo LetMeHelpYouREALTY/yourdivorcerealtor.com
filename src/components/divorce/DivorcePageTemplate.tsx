@@ -40,6 +40,8 @@ type DivorcePageTemplateProps = {
   datePublished?: string;
   /** Last updated date (YYYY-MM-DD or ISO) for byline and Article schema. */
   dateModified?: string;
+  /** AEO: visible answer block rendered above page body (GSC priority pages). */
+  extractableLead?: ReactNode;
 };
 
 export function DivorcePageTemplate({
@@ -61,6 +63,7 @@ export function DivorcePageTemplate({
   heroImageAlt,
   datePublished,
   dateModified,
+  extractableLead,
 }: DivorcePageTemplateProps) {
   const mappedHeroImage = currentPath ? heroImageMap[currentPath] : undefined;
   const resolvedHeroImage = heroImageSrc ?? mappedHeroImage?.src;
@@ -134,6 +137,7 @@ export function DivorcePageTemplate({
               className="mb-2"
             />
           )}
+          {extractableLead}
           {children}
         </div>
       </div>

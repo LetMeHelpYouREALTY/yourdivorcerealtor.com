@@ -4,8 +4,9 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_LEAD, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -53,7 +54,7 @@ export default async function HowToSellHouseDuringDivorce(props: PageProps) {
     'How to sell a house during divorce in Las Vegas: valuation, court orders, listing, and proceeds.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(howToSellFaqs);
   const serviceSchema = generateServiceSchema(
@@ -69,23 +70,22 @@ export default async function HowToSellHouseDuringDivorce(props: PageProps) {
         h1="How to Sell a House During Divorce — Las Vegas"
         heroSubhead="Step-by-step from valuation to closing"
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_LEAD}
         showHomeValue
         currentPath={currentPath}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="How do you sell a house during divorce in Las Vegas?">
+            <p>
+              Confirm you may sell (agreement or court order), get a neutral valuation, prepare the home, list with a divorce-experienced agent, review offers together, close, and distribute proceeds per your decree. Call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              {' '}
+              or book a confidential consult with Dr. Jan Duffy before you sign listing paperwork.
+            </p>
+          </ExtractableAnswerBlock>
+        )}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>How to sell a house during divorce (overview)</h2>
-          <p>
-            Selling a house during divorce in Las Vegas means agreeing you will list (or following a court order), getting a neutral
-            {' '}
-            <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">divorce home valuation</Link>
-            , preparing the property, marketing on the MLS, accepting an offer both sides approve, closing, and dividing net proceeds per your settlement. Dr. Jan Duffy keeps spouses, attorneys, and escrow aligned—call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
-            {' '}
-            to start.
-          </p>
-
           <h2>Introduction: Why Selling During Divorce is Different</h2>
           <p>
             Selling a house during divorce is fundamentally different from a traditional real estate transaction. It involves emotional dynamics, legal considerations, coordination with attorneys, and often court involvement. This comprehensive guide walks you through the entire process, from initial decision-making to closing, helping you understand what to expect and how to navigate each step successfully.

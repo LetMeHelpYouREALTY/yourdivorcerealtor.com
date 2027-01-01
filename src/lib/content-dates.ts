@@ -11,6 +11,8 @@ export const CONTENT_LAST_UPDATED = '2025-02-16';
 export const CONTENT_SEO_PASS_2027_01 = '2027-01-01';
 /** CTR title pass — top GSC impression URLs (can-i-sell, how-to-sell). */
 export const CONTENT_SEO_PASS_2027_01_CTR = '2027-01-02';
+/** Pass 28 — GSC priority extractable lead-answer blocks. */
+export const CONTENT_SEO_PASS_2027_01_LEAD = '2027-01-03';
 
 /**
  * Format an ISO date string for user-visible byline (e.g. "Feb 16, 2025").
