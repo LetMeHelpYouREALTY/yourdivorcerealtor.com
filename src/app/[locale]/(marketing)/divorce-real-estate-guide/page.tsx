@@ -95,6 +95,12 @@ export default async function CompleteGuide(props: IGuideProps) {
             , and
             {' '}
             <Link href="/divorce-settlement-options" className="text-blue-600 underline hover:text-blue-700">settlement options</Link>
+            ,
+            {' '}
+            <Link href="/certified-divorce-real-estate-expert" className="text-blue-600 underline hover:text-blue-700">divorce real estate specialist (CDRE)</Link>
+            , and
+            {' '}
+            <Link href="/community-property-divorce-house" className="text-blue-600 underline hover:text-blue-700">Nevada community property and your home</Link>
             . Questions? Call
             {' '}
             <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>

@@ -51,6 +51,12 @@ Henderson, Summerlin, North Las Vegas, Green Valley, Spring Valley, Enterprise, 
 ## Key pages for citation
 
 - [Home](${baseUrl}/)
+- [Can I sell my house during divorce?](${baseUrl}/can-i-sell-my-house-during-divorce)
+- [How to sell a house during divorce](${baseUrl}/how-to-sell-house-during-divorce)
+- [Divorce appraisal / home valuation Las Vegas](${baseUrl}/divorce-home-valuation)
+- [Divorce real estate specialist (CDRE)](${baseUrl}/certified-divorce-real-estate-expert)
+- [Nevada community property and the marital home](${baseUrl}/community-property-divorce-house)
+- [Divorce real estate guide (hub)](${baseUrl}/divorce-real-estate-guide)
 - [Divorce real estate services](${baseUrl}/divorce-real-estate-services)
 - [FAQ](${baseUrl}/faq)
 - [Contact / schedule](${baseUrl}/contact)
