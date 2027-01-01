@@ -21,8 +21,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Nevada Community Property & Divorce House | Equity Split | Dr. Jan Duffy',
-    description: 'Nevada is a community property state: marital homes bought during marriage are usually split 50/50. How equity, buyouts, and sales work in Las Vegas divorces.',
+    title: 'Nevada Community Property Divorce House | Equity Rules',
+    description: 'Nevada community property: marital homes are often split 50/50. Las Vegas equity, buyout, and sale options—call (702) 500-1955 for neutral help.',
     keywords: 'community property divorce house, Nevada community property divorce, community property laws Nevada, divorce community property division',
     alternates: { canonical, languages },
   };

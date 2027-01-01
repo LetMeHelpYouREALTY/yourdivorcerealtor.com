@@ -23,8 +23,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Complete Guide to Divorce Real Estate Las Vegas | Dr. Jan Duffy',
-    description: 'Comprehensive guide to divorce real estate in Las Vegas. Everything you need to know about property division, home sales, and fresh starts.',
+    title: 'Divorce Real Estate Guide Las Vegas | Sell, Buyout, Split',
+    description: 'Las Vegas divorce real estate hub: valuation, selling during divorce, buyouts, and Nevada property division. Start here or call (702) 500-1955.',
     keywords: 'divorce real estate guide, complete guide divorce property, las vegas divorce guide',
     alternates: { canonical, languages },
   };
@@ -75,7 +75,13 @@ export default async function CompleteGuide(props: IGuideProps) {
           <p>
             This hub walks through valuation, listing, buyouts, and Nevada property division—linking to detailed pages on
             {' '}
-            <Link href="/can-i-sell-my-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">selling during divorce</Link>
+            <Link href="/can-i-sell-my-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">can I sell during divorce</Link>
+            ,
+            {' '}
+            <Link href="/how-to-sell-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">how to sell the house</Link>
+            ,
+            {' '}
+            <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">divorce home valuation</Link>
             ,
             {' '}
             <Link href="/divorce-buyout-options" className="text-blue-600 underline hover:text-blue-700">buyouts</Link>

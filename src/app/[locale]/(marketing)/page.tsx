@@ -192,6 +192,17 @@ export default async function Index(props: PageProps) {
               <Link href="/divorce-real-estate-guide" className="text-blue-600 underline hover:text-blue-700">
                 divorce real estate guide
               </Link>
+              ,
+              {' '}
+              <Link href="/can-i-sell-my-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">
+                selling during divorce
+              </Link>
+              ,
+              {' '}
+              <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">
+                divorce appraisal Las Vegas
+              </Link>
+              ,
               {' '}
               or call
               {' '}

@@ -23,8 +23,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Real Estate Specialist Las Vegas | CDRE Expert | Dr. Jan Duffy',
-    description: 'Real estate divorce specialist in Las Vegas: CDRE-trained neutral listing, buyouts, and court-ordered sales in Nevada. Call for a confidential consult.',
+    title: 'CDRE Divorce Realtor Las Vegas | Neutral Specialist',
+    description: 'Certified divorce real estate specialist in Las Vegas: neutral listings, buyouts, court-ordered sales. Schedule or call (702) 500-1955.',
     keywords: 'real estate divorce specialist, CDRE real estate agent Nevada, certified divorce real estate expert Las Vegas, divorce real estate certification',
     alternates: { canonical, languages },
   };
