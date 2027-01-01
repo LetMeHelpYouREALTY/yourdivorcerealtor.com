@@ -7,6 +7,7 @@ import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
+import { GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
   generateArticleSchema,
   generateFAQPageSchema,
@@ -77,7 +78,10 @@ export default async function DivorceHomeEquitySplit(props: PageProps) {
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>Understanding Home Equity in Divorce</h2>
           <p>
-            Home equity is often the most valuable asset in a divorce, and understanding how it's calculated and divided is essential for fair property division. Your equity equals your home's value minus any outstanding mortgage balance and liens. In Nevada, as a community property state, marital equity is typically divided equally (50/50), but the calculation can be complex. For a neutral equity worksheet, contact Dr. Jan Duffy at Berkshire Hathaway HomeServices Nevada Properties, 601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155 —
+            Home equity is often the most valuable asset in a divorce, and understanding how it's calculated and divided is essential for fair property division. Your equity equals your home's value minus any outstanding mortgage balance and liens. In Nevada, as a community property state, marital equity is typically divided equally (50/50), but the calculation can be complex. For a neutral equity worksheet, contact Dr. Jan Duffy at
+            {' '}
+            {GBP_OFFICE_INLINE}
+            —
             {' '}
             <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
             .

@@ -7,6 +7,7 @@ import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
+import { AGENT_LICENSE_INLINE, GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
   generateArticleSchema,
   generateFAQPageSchema,
@@ -101,7 +102,12 @@ export default async function DivorceHendersonHomesForSalePage(props: PageProps)
 
           <h2>Selling a Henderson home during divorce</h2>
           <p>
-            Dr. Jan Duffy (S.0197614.LLC), Berkshire Hathaway HomeServices Nevada Properties, serves Henderson and Las Vegas from 601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155. Call
+            {AGENT_LICENSE_INLINE}
+            {' '}
+            serves Henderson and Las Vegas from
+            {' '}
+            {GBP_OFFICE_INLINE}
+            . Call
             {' '}
             <a href={SITE_PHONE_TEL} className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">{SITE_PHONE_DISPLAY}</a>
             {' '}

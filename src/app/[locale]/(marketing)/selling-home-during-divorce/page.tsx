@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -24,8 +24,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Selling House During Divorce Las Vegas | Neutral Listing',
-    description: 'Selling house during divorce in Las Vegas: court-order compliance, neutral MLS marketing, equity split. Free value widget or call (702) 500-1955.',
+    title: 'Selling House During Divorce | Las Vegas Agent (2027)',
+    description: 'Selling house during divorce in Las Vegas: court orders, neutral MLS marketing, and equity split. Free value widget or call (702) 500-1955.',
     keywords: 'selling house during divorce Las Vegas, selling house during divorce, how to sell house during divorce, divorce home sale, las vegas divorce home sale, selling marital home divorce',
     alternates: { canonical, languages },
   };
@@ -61,7 +61,7 @@ export default async function SellingDuringDivorce(props: ISellingProps) {
     'Expert guidance for selling house during divorce in Las Vegas. Specialized divorce listing process, neutral representation, and proven results.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const serviceSchema = generateServiceSchema(
     'Divorce Home Sale Services',
@@ -79,7 +79,7 @@ export default async function SellingDuringDivorce(props: ISellingProps) {
         heroSubhead="Your House is Closure - Let's Help You Move Forward"
         showHomeValue
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>Selling house during divorce in Las Vegas</h2>

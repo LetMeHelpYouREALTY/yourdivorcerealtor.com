@@ -7,6 +7,7 @@ import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
+import { GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
   generateArticleSchema,
   generateFAQPageSchema,
@@ -101,7 +102,10 @@ export default async function DivorceSummerlinHomesForSalePage(props: PageProps)
 
           <h2>Selling a Summerlin home during divorce</h2>
           <p>
-            Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties, lists Summerlin divorce sellers from 601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155. Call
+            Dr. Jan Duffy lists Summerlin divorce sellers from
+            {' '}
+            {GBP_OFFICE_INLINE}
+            . Call
             {' '}
             <a href={SITE_PHONE_TEL} className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">{SITE_PHONE_DISPLAY}</a>
             {' '}

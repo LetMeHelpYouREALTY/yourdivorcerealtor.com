@@ -5,6 +5,7 @@ import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
+import { GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
   generateArticleSchema,
   generateFAQPageSchema,
@@ -77,7 +78,10 @@ export default async function PropertyDivision(props: IPropertyDivisionProps) {
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>Understanding Property Division During Divorce</h2>
           <p>
-            Property division is one of the most complex aspects of divorce, especially when real estate is involved. Your home is often your most valuable asset, and how it's divided can significantly impact your financial future. Dr. Jan Duffy provides specialized expertise in divorce property division, helping you understand your options and achieve fair, equitable outcomes. Berkshire Hathaway HomeServices Nevada Properties, 601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155 —
+            Property division is one of the most complex aspects of divorce, especially when real estate is involved. Your home is often your most valuable asset, and how it's divided can significantly impact your financial future. Dr. Jan Duffy provides specialized expertise in divorce property division, helping you understand your options and achieve fair, equitable outcomes.
+            {' '}
+            {GBP_OFFICE_INLINE}
+            —
             {' '}
             <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
             .

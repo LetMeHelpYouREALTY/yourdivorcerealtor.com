@@ -7,6 +7,7 @@ import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
+import { AGENT_LICENSE_INLINE, GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
   generateArticleSchema,
   generateFAQPageSchema,
@@ -102,7 +103,14 @@ export default async function DivorceLasVegasHomesForRentPage(props: PageProps) 
 
           <h2>When renting helps a divorce real estate plan</h2>
           <p>
-            Rental searches during divorce should line up with listing dates, buyout timelines, and what title needs at closing—not just monthly rent. Dr. Jan Duffy (S.0197614.LLC), Berkshire Hathaway HomeServices Nevada Properties, helps align rental months with listing and purchase timelines in Las Vegas and Henderson. Office: 601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155. Call
+            Rental searches during divorce should line up with listing dates, buyout timelines, and what title needs at closing—not just monthly rent.
+            {' '}
+            {AGENT_LICENSE_INLINE}
+            {' '}
+            helps align rental months with listing and purchase timelines in Las Vegas and Henderson. Office:
+            {' '}
+            {GBP_OFFICE_INLINE}
+            . Call
             {' '}
             <a href={SITE_PHONE_TEL} className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">{SITE_PHONE_DISPLAY}</a>
             {' '}

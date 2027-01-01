@@ -7,12 +7,13 @@ import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
+import { GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
   generateArticleSchema,
   generateFAQPageSchema,
   generateServiceSchema,
 } from '@/lib/schema';
-import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
+import { REAL_ESTATE_LICENSE_NV, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-attorney-las-vegas';
 const PAGE_UPDATED = '2026-12-01';
@@ -95,9 +96,12 @@ export default async function DivorceAttorneyLasVegasPage(props: PageProps) {
 
           <h2>How realtor + attorney collaboration works</h2>
           <p>
-            Dr. Jan Duffy is a Nevada real estate agent (S.0197614.LLC), not a divorce attorney. Berkshire Hathaway HomeServices Nevada Properties lists
+            Dr. Jan Duffy is a Nevada real estate agent (
+            {REAL_ESTATE_LICENSE_NV}
+            ), not a divorce attorney.
             {' '}
-            601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155. For valuation, MLS listings, and closings alongside your counsel, call
+            {GBP_OFFICE_INLINE}
+            . For valuation, MLS listings, and closings alongside your counsel, call
             {' '}
             <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
             .

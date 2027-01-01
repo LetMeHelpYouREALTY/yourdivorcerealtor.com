@@ -7,6 +7,7 @@ import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
+import { AGENT_LICENSE_INLINE, GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
   generateArticleSchema,
   generateFAQPageSchema,
@@ -96,7 +97,14 @@ export default async function DivorceRecordsLasVegasPage(props: PageProps) {
 
           <h2>Official places to start (not this website)</h2>
           <p>
-            Once you have decree pages that control the house, Dr. Jan Duffy (S.0197614.LLC) handles the real estate side—not court filings. Berkshire Hathaway HomeServices Nevada Properties, 601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155. Call
+            Once you have decree pages that control the house,
+            {' '}
+            {AGENT_LICENSE_INLINE}
+            {' '}
+            handles the real estate side—not court filings.
+            {' '}
+            {GBP_OFFICE_INLINE}
+            . Call
             {' '}
             <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
             {' '}
