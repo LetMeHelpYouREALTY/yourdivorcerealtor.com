@@ -31,11 +31,11 @@
 
 Run: **`npm run seo:manual-checklist`**
 
-1. **Vercel** — Production deployment = latest `origin/main` (`/api/build-info` SHA matches). Until then live probes for passes 34–36 may WARN.
+1. **Vercel** — `npm run seo:manual-checklist` (deploy OK when production SHA is **ancestor** of `origin/main` — docs-only tips do not require redeploy).
 2. **GBP + listings** — Execute every box in `docs/gbp-entity-audit-checklist.md` (fixes wrong numbers in AI Overviews).
-3. **GSC indexing** — `npm run gsc:indexing-batch` → Request indexing for all **14** URLs (checklist in output).
-4. **GSC drilldowns** — Export **5xx** and **duplicate canonical** URL lists → save as `docs/seo-evidence/gsc-drilldown-*.csv` per `UPLOAD-GSC-DRILLDOWN.md` → Validate fix.
-5. **Performance** — After deploy + **~14 days**, export GSC Performance → new row in `docs/gsc-performance-log.md` (baseline **0.07%** CTR in `docs/gsc-performance-baseline.md`).
+3. **GSC indexing** — `docs/seo-evidence/gsc-indexing-batch-2027-01-09.txt` (**14** URLs) → URL Inspection → Request indexing.
+4. **GSC drilldowns** — Export **5xx** and **duplicate canonical** URL lists → `docs/seo-evidence/gsc-drilldown-*.csv` per `docs/seo-evidence/UPLOAD-GSC-DRILLDOWN.md` → Validate fix.
+5. **Performance** — export ≥ **2027-01-23** (PT) → row in `docs/gsc-performance-log.md` (baseline **0.07%** CTR).
 6. **AEO #7** — **Done in repo** (9/9 policy path). No further schema work unless Google policy changes.
 
 ## When `check:seo-all` is green

@@ -24,6 +24,7 @@
 | 36 | `c46d402` | Pass A GBP audit doc + llms entity; Pass B agent landing; llms probe |
 | 37 | `5729d11` | GSC priority **14** URLs; shared meta gate; post-pass36 prod sitemap CSV |
 | 38 | `7190100` → prod **`37c792d`** | AEO **9/9** review policy; GoogleReviewsCta; remove self-serving Review JSON-LD |
+| 38b | prod **`16352fd`** | Deploy bump + live `probe-aeo-review-policy-live.sh`; `check:seo-all` green on www |
 | — | pass 38+ | **Repo exhausted** — `docs/seo-loop-terminal-state.md` · `npm run seo:manual-checklist` |
 
 ## Each pass on `main`
