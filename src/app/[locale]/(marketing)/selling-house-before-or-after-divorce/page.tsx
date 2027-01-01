@@ -5,13 +5,15 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/selling-house-before-or-after-divorce';
 
@@ -20,7 +22,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Selling House Before or After Divorce | Timing Guide | Dr. Jan Duffy',
-    description: 'Should you sell house before or after divorce? Pros and cons, tax implications, timeline considerations, and financial impact. Expert guidance from Las Vegas divorce real estate specialist.',
+    description: 'Selling before vs after divorce changes tax exclusions and who signs the listing. Call Dr. Jan Duffy in Las Vegas to time your Clark County sale with your decree.',
     keywords: 'selling house before or after divorce, when to sell house divorce, divorce home sale timing, sell house before divorce final',
     alternates: { canonical, languages },
   };
@@ -31,13 +33,24 @@ export default async function SellingHouseBeforeOrAfterDivorce(props: PageProps)
   setRequestLocale(locale);
 
   const currentPath = '/selling-house-before-or-after-divorce';
+  const timingFaqs = [
+    {
+      question: 'Is it better to sell the house before the divorce is final?',
+      answer: 'Selling while still married can preserve a larger federal primary-residence exclusion when filing jointly, but it requires cooperation and clear disbursement instructions. After divorce, each spouse typically has a separate $250,000 cap.',
+    },
+    {
+      question: 'Can one spouse list before the other agrees?',
+      answer: 'Both owners usually must sign listing agreements unless a court order or power of attorney exists. Nevada mediators often set a sale deadline if spouses disagree.',
+    },
+  ];
   const articleSchema = generateArticleSchema(
     'Selling House Before or After Divorce: Timing Your Sale',
     'Should you sell house before or after divorce? Pros and cons, tax implications, timeline considerations, and financial impact.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(timingFaqs);
   const serviceSchema = generateServiceSchema(
     'Divorce Home Sale Timing Services',
     'Should you sell house before or after divorce? Pros and cons, tax implications, timeline considerations, and financial impact.',
@@ -46,16 +59,29 @@ export default async function SellingHouseBeforeOrAfterDivorce(props: PageProps)
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Selling House Before or After Divorce: Timing Your Sale"
         heroSubhead="Make Informed Decisions About When to Sell"
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>Should you sell before or after divorce in Nevada?</h2>
+          <p>
+            Selling before final judgment can simplify joint tax exclusion when you still file together, while selling after may fit separate housing plans—either way, net proceeds follow your decree. Review
+            {' '}
+            <Link href="/divorce-home-sale-taxes-nevada" className="text-blue-600 underline hover:text-blue-700">Nevada divorce home sale taxes</Link>
+            {' '}
+            and call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            to align listing dates with Dr. Jan Duffy.
+          </p>
+
           <h2>Timing Your Home Sale During Divorce</h2>
           <p>
             One of the most important decisions in divorce real estate is when to sell your home. Should you sell before the divorce is final, or wait until after? The timing affects taxes, proceeds distribution, legal requirements, and your ability to move forward. Understanding the pros and cons of each approach helps you make informed decisions.

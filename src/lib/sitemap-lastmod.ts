@@ -22,6 +22,14 @@ const PATH_LASTMOD: Record<string, string> = {
   '/divorce-net-proceeds-calculator': '2027-01-01',
   '/splitting-house-proceeds-divorce': '2027-01-01',
   '/remove-spouse-from-mortgage-after-divorce': '2027-01-01',
+  '/divorce-real-estate-expert-witness': '2027-01-01',
+  '/what-to-do-with-house-in-divorce': '2027-01-01',
+  '/buying-home-after-divorce': '2027-01-01',
+  '/selling-house-before-or-after-divorce': '2027-01-01',
+  '/court-ordered-home-sale': '2027-01-01',
+  '/capital-gains-tax-divorce-home-sale': '2027-01-01',
+  '/divorce-and-mortgage': '2027-01-01',
+  '/refinancing-after-divorce': '2027-01-01',
 };
 
 /**

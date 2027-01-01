@@ -5,13 +5,15 @@ import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { RealScoutCondoListings } from '@/components/widgets/RealScoutCondoListings';
 import { RealScoutFamilyHomes } from '@/components/widgets/RealScoutFamilyHomes';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type IBuyingProps = {
   params: Promise<{ locale: string }>;
@@ -24,7 +26,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Buying a Home After Divorce in Las Vegas | Dr. Jan Duffy',
-    description: 'Expert guidance for buying a home after divorce in Las Vegas. Your fresh start awaits with specialized support for post-divorce home buying.',
+    description: 'Post-divorce mortgages hinge on new income, alimony, and settlement timing. Call Dr. Jan Duffy in Las Vegas when you are ready to qualify and search again.',
     keywords: 'buying home after divorce, post divorce home purchase, las vegas divorce home buying',
     alternates: { canonical, languages },
   };
@@ -35,13 +37,24 @@ export default async function BuyingAfterDivorce(props: IBuyingProps) {
   setRequestLocale(locale);
 
   const currentPath = '/buying-home-after-divorce';
+  const buyingFaqs = [
+    {
+      question: 'Can I buy a home before my Nevada divorce is final?',
+      answer: 'Lenders and courts may restrict new debt while a case is open. Many buyers wait until the decree clarifies support, division, and who pays existing housing costs—but timing depends on your stipulation and lender overlays.',
+    },
+    {
+      question: 'How does divorce affect mortgage approval in Las Vegas?',
+      answer: 'Underwriters use post-divorce income, court-ordered support, and remaining liabilities. Your quitclaim or sale of the marital home may change reserves and loan-to-value on the next purchase.',
+    },
+  ];
   const articleSchema = generateArticleSchema(
     'Buying a Home After Divorce in Las Vegas',
     'Expert guidance for buying a home after divorce in Las Vegas. Your fresh start awaits with specialized support for post-divorce home buying.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(buyingFaqs);
   const serviceSchema = generateServiceSchema(
     'Post-Divorce Home Buying Services',
     'Expert guidance for buying a home after divorce in Las Vegas. Specialized support for post-divorce home buying.',
@@ -50,15 +63,29 @@ export default async function BuyingAfterDivorce(props: IBuyingProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Buying a Home After Divorce in Las Vegas"
         heroSubhead="Your Fresh Start Awaits"
+        showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>Can you buy a home after divorce in Las Vegas?</h2>
+          <p>
+            Yes—once income, support orders, and marital debt are documented, most buyers requalify on Clark County programs and conventional loans. Read
+            {' '}
+            <Link href="/divorce-and-mortgage" className="text-blue-600 underline hover:text-blue-700">mortgage options during divorce</Link>
+            {' '}
+            below and call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            so Dr. Jan Duffy aligns your search with lender timing and your decree.
+          </p>
+
           <h2>Starting Fresh After Divorce</h2>
           <p>
             Buying a home after divorce represents a new beginning—a chance to create a space that's truly yours and build a new life. But post-divorce home buying comes with unique considerations, from financial qualifications to timing relative to your divorce proceedings. Dr. Jan Duffy provides specialized guidance for buying a home after divorce in

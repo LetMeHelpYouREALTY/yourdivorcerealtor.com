@@ -1,16 +1,19 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { RealScoutCondoListings } from '@/components/widgets/RealScoutCondoListings';
 import { RealScoutFamilyHomes } from '@/components/widgets/RealScoutFamilyHomes';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type IRefinancingProps = {
   params: Promise<{ locale: string }>;
@@ -23,7 +26,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Refinancing Your Home After Divorce | Dr. Jan Duffy',
-    description: 'Expert guidance for refinancing your home after divorce. Remove your ex from the mortgage and protect your credit.',
+    description: 'Refinance to drop your ex from the note and protect both credit scores. Call Dr. Jan Duffy in Las Vegas to line up sale or buyout timing with your lender.',
     keywords: 'refinancing after divorce, remove spouse from mortgage, divorce refinancing',
     alternates: { canonical, languages },
   };
@@ -34,13 +37,24 @@ export default async function RefinancingAfterDivorce(props: IRefinancingProps) 
   setRequestLocale(locale);
 
   const currentPath = '/refinancing-after-divorce';
+  const refinanceFaqs = [
+    {
+      question: 'How soon can I refinance after divorce in Nevada?',
+      answer: 'Lenders want a final decree, stable income, and updated credit. Many orders give 60–90 days to close a refinance after the divorce judgment—verify your document and lender overlays.',
+    },
+    {
+      question: 'Do I need a quitclaim deed before refinancing?',
+      answer: 'Lenders typically require title vesting to match the borrower. Attorneys often record the quitclaim at or before closing so the remaining spouse is sole owner on title and the new loan.',
+    },
+  ];
   const articleSchema = generateArticleSchema(
     'Refinancing Your Home After Divorce',
     'Expert guidance for refinancing your home after divorce. Remove your ex from the mortgage and protect your credit.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(refinanceFaqs);
   const serviceSchema = generateServiceSchema(
     'Post-Divorce Refinancing Services',
     'Expert guidance for refinancing your home after divorce. Remove your ex from the mortgage and protect your credit.',
@@ -49,15 +63,29 @@ export default async function RefinancingAfterDivorce(props: IRefinancingProps) 
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Refinancing Your Home After Divorce"
         heroSubhead="Remove Your Ex from the Mortgage"
+        showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>Why refinance after divorce in Las Vegas?</h2>
+          <p>
+            A new loan in one name pays off the marital mortgage and releases your ex from liability—critical even when the decree assigns the payment. Review
+            {' '}
+            <Link href="/quitclaim-deed-divorce" className="text-blue-600 underline hover:text-blue-700">quitclaim deeds in divorce</Link>
+            {' '}
+            with counsel and call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            so Dr. Jan Duffy syncs appraisal and listing plans with your refinance date.
+          </p>
+
           <h2>Why Refinancing After Divorce Matters</h2>
           <p>
             If you're keeping the home after divorce, refinancing removes your ex-spouse from the mortgage, protecting both your credit and theirs. This is essential even if your divorce decree says you're responsible for the mortgage—without refinancing, both names remain on the loan, and both credit scores are affected by payment history. Dr. Jan Duffy helps coordinate the refinancing process, ensuring it supports your property division agreement and protects your financial future.

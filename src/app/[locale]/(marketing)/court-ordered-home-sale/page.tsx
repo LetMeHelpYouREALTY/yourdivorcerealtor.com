@@ -1,14 +1,17 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type ICourtOrderedProps = {
   params: Promise<{ locale: string }>;
@@ -21,7 +24,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Court-Ordered Home Sale in Divorce | Dr. Jan Duffy',
-    description: 'Expert handling of court-ordered home sales in divorce. We handle court orders with strict compliance and professional service.',
+    description: 'Clark County court-ordered listings need neutral agents and strict deadlines. Call Dr. Jan Duffy in Las Vegas to execute your divorce sale order without delays.',
     keywords: 'court ordered home sale, divorce court order sale, las vegas court ordered sale',
     alternates: { canonical, languages },
   };
@@ -32,13 +35,24 @@ export default async function CourtOrderedSale(props: ICourtOrderedProps) {
   setRequestLocale(locale);
 
   const currentPath = '/court-ordered-home-sale';
+  const courtSaleFaqs = [
+    {
+      question: 'What does a court-ordered home sale include in Nevada?',
+      answer: 'Orders often name a listing agent, set list-price parameters, reporting deadlines, and how net proceeds are paid into escrow or trust. The broker must document compliance for the family law judge.',
+    },
+    {
+      question: 'Can spouses still reject offers on a court-ordered listing?',
+      answer: 'Unless the order says otherwise, reasonable offers within the judge\'s guidelines should be accepted or presented with a documented reason for denial. Your attorney interprets the specific Clark County order.',
+    },
+  ];
   const articleSchema = generateArticleSchema(
     'Court-Ordered Home Sale in Divorce',
     'Expert handling of court-ordered home sales in divorce. We handle court orders with strict compliance and professional service.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(courtSaleFaqs);
   const serviceSchema = generateServiceSchema(
     'Court-Ordered Home Sale Services',
     'Expert handling of court-ordered home sales in divorce. Strict compliance and professional service.',
@@ -47,16 +61,29 @@ export default async function CourtOrderedSale(props: ICourtOrderedProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Court-Ordered Home Sale in Divorce"
         heroSubhead="We Handle Court Orders"
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>How does a court-ordered home sale work in Las Vegas?</h2>
+          <p>
+            A family court judge sets listing terms, deadlines, and disbursement rules; the appointed broker markets the home and reports back to counsel. If one spouse stalled the sale, read
+            {' '}
+            <Link href="/one-spouse-wont-sell-house-divorce" className="text-blue-600 underline hover:text-blue-700">when a spouse won&apos;t sell</Link>
+            {' '}
+            and call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            so Dr. Jan Duffy fulfills the Clark County order on schedule.
+          </p>
+
           <h2>Understanding Court-Ordered Home Sales</h2>
           <p>
             When courts order home sales as part of divorce proceedings, strict compliance is required. Court orders may specify timelines, pricing requirements, or other conditions that must be followed exactly. Dr. Jan Duffy has extensive experience with court-ordered sales, ensuring all court directives are followed while maximizing your property's value and ensuring timely closings.

@@ -5,13 +5,15 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/capital-gains-tax-divorce-home-sale';
 
@@ -20,7 +22,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Capital Gains Tax Divorce Home Sale | Tax Guide Nevada | Dr. Jan Duffy',
-    description: 'Complete guide to capital gains tax on divorce home sale. IRS rules, exemptions, and Nevada-specific considerations. Minimize taxes when selling your home during divorce.',
+    description: 'Federal capital gains rules still apply on Las Vegas divorce sales—Nevada has no state income tax. Call Dr. Jan Duffy to align closing date with your CPA plan.',
     keywords: 'capital gains tax divorce home sale, divorce home sale taxes Nevada, capital gains tax divorce, home sale tax divorce',
     alternates: { canonical, languages },
   };
@@ -31,13 +33,24 @@ export default async function CapitalGainsTaxDivorceHomeSale(props: PageProps) {
   setRequestLocale(locale);
 
   const currentPath = '/capital-gains-tax-divorce-home-sale';
+  const capitalGainsFaqs = [
+    {
+      question: 'Do Las Vegas sellers pay state capital gains tax on a divorce home sale?',
+      answer: 'Nevada does not impose a state income or capital gains tax on individuals, so federal rules and the primary-residence exclusion drive most planning. Confirm with a CPA for your filing status.',
+    },
+    {
+      question: 'How is gain split when ex-spouses sell after divorce?',
+      answer: 'Each owner reports their share of gain on their federal return and may apply their own $250,000 exclusion when they meet IRS ownership and use tests.',
+    },
+  ];
   const articleSchema = generateArticleSchema(
     'Capital Gains Tax on Divorce Home Sale: Complete Tax Guide',
     'Complete guide to capital gains tax on divorce home sale. IRS rules, exemptions, and Nevada-specific considerations. Minimize taxes when selling your home during divorce.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(capitalGainsFaqs);
   const serviceSchema = generateServiceSchema(
     'Divorce Home Sale Tax Services',
     'Complete guide to capital gains tax on divorce home sale. IRS rules, exemptions, and Nevada-specific considerations.',
@@ -46,15 +59,29 @@ export default async function CapitalGainsTaxDivorceHomeSale(props: PageProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Capital Gains Tax on Divorce Home Sale: Complete Tax Guide"
         heroSubhead="Understand Tax Implications and Minimize Your Tax Burden"
+        showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>How does capital gains tax work on a Nevada divorce home sale?</h2>
+          <p>
+            Profit above your adjusted basis may be taxable federally, but the IRS primary-residence exclusion can shield up to $250,000 per owner—or $500,000 when you sell jointly while married. Pair this guide with
+            {' '}
+            <Link href="/divorce-home-sale-taxes-nevada" className="text-blue-600 underline hover:text-blue-700">Nevada divorce sale tax overview</Link>
+            {' '}
+            and call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            to schedule closing with Dr. Jan Duffy.
+          </p>
+
           <h2>Understanding Capital Gains Tax on Home Sales</h2>
           <p>
             When you sell your home during divorce, you may be subject to capital gains tax on any profit. However, the IRS provides significant exemptions that can eliminate or reduce this tax burden. Understanding these rules helps you minimize taxes and maximize proceeds from your home sale.

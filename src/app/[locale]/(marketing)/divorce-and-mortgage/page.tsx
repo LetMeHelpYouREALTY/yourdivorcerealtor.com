@@ -1,14 +1,17 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type IMortgageProps = {
   params: Promise<{ locale: string }>;
@@ -21,7 +24,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Divorce and Your Mortgage in Las Vegas | Dr. Jan Duffy',
-    description: 'Expert guidance for handling your mortgage during divorce. Understand your options and protect your credit.',
+    description: 'Both names stay on the note until refinance or sale. Call Dr. Jan Duffy in Las Vegas to map mortgage options before your decree is final.',
     keywords: 'divorce and mortgage, mortgage during divorce, divorce mortgage options',
     alternates: { canonical, languages },
   };
@@ -32,13 +35,24 @@ export default async function DivorceAndMortgage(props: IMortgageProps) {
   setRequestLocale(locale);
 
   const currentPath = '/divorce-and-mortgage';
+  const mortgageFaqs = [
+    {
+      question: 'Who pays the mortgage during a Nevada divorce?',
+      answer: 'Until the court or agreement assigns responsibility, both borrowers remain liable to the lender. Temporary orders often specify who writes the check while the case is open.',
+    },
+    {
+      question: 'Does the divorce decree remove someone from the loan?',
+      answer: 'No—the decree can obligate a spouse to pay, but only the lender releases liability through payoff, assumption if allowed, or refinance.',
+    },
+  ];
   const articleSchema = generateArticleSchema(
     'Divorce and Your Mortgage in Las Vegas',
     'Expert guidance for handling your mortgage during divorce. Understand your options and protect your credit.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(mortgageFaqs);
   const serviceSchema = generateServiceSchema(
     'Divorce Mortgage Services',
     'Expert guidance for handling your mortgage during divorce. Understand your options and protect your credit.',
@@ -47,15 +61,29 @@ export default async function DivorceAndMortgage(props: IMortgageProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Divorce and Your Mortgage in Las Vegas"
         heroSubhead="Untangle the Financial Web"
+        showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>How is the mortgage handled during divorce in Las Vegas?</h2>
+          <p>
+            Keep paying the lender while you choose to sell, refinance, or buy out—both borrowers stay on the note until the bank releases liability. See
+            {' '}
+            <Link href="/remove-spouse-from-mortgage-after-divorce" className="text-blue-600 underline hover:text-blue-700">removing a spouse from the mortgage</Link>
+            {' '}
+            and call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            so Dr. Jan Duffy coordinates timing with your Clark County counsel.
+          </p>
+
           <h2>Understanding Mortgage Implications During Divorce</h2>
           <p>
             Your mortgage is one of the most important financial considerations during divorce. How it's handled affects your credit, financial obligations, and ability to move forward. Dr. Jan Duffy helps you understand your mortgage options and navigate the complexities of mortgage handling during divorce.
