@@ -1,29 +1,12 @@
 import { expect, test } from '@playwright/test';
 
+// Locale URLs exist; public nav no longer exposes a boilerplate lang switcher.
 test.describe('I18n', () => {
-  test.describe('Language Switching', () => {
-    test('should switch language from English to French using dropdown and verify text on the homepage', async ({ page }) => {
-      await page.goto('/');
+  test('should load the French homepage route', async ({ page }) => {
+    await page.goto('/fr');
 
-      await expect(
-        page.getByRole('heading', { name: 'Boilerplate Code for Your Next.js Project with Tailwind CSS' }),
-      ).toBeVisible();
-
-      await page.getByLabel('lang-switcher').selectOption('fr');
-
-      await expect(
-        page.getByRole('heading', { name: 'Code de démarrage pour Next.js avec Tailwind CSS' }),
-      ).toBeVisible();
-    });
-
-    test('should switch language from English to French using URL and verify text on the sign-in page', async ({ page }) => {
-      await page.goto('/sign-in');
-
-      await expect(page.getByText('Email address')).toBeVisible();
-
-      await page.goto('/fr/sign-in');
-
-      await expect(page.getByText('Adresse e-mail')).toBeVisible();
-    });
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Luxury Real Estate for Divorce Transitions' }),
+    ).toBeVisible();
   });
 });

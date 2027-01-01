@@ -1,23 +1,15 @@
 import { expect, takeSnapshot, test } from '@chromatic-com/playwright';
 
+const homeH1 = 'Luxury Real Estate for Divorce Transitions';
+const aboutH1 = 'Dr. Jan Duffy - Your Las Vegas Divorce Real Estate Expert';
+const canSellH1 = 'Can I Sell My House During Divorce in Nevada?';
+
 test.describe('Visual testing', () => {
-  test.describe('Static pages', () => {
+  test.describe('Marketing pages', () => {
     test('should take screenshot of the homepage', async ({ page }, testInfo) => {
       await page.goto('/');
 
-      await expect(
-        page.getByRole('heading', { name: 'Boilerplate Code for Your Next.js Project with Tailwind CSS' }),
-      ).toBeVisible();
-
-      await takeSnapshot(page, testInfo);
-    });
-
-    test('should take screenshot of the portfolio page', async ({ page }, testInfo) => {
-      await page.goto('/portfolio');
-
-      await expect(
-        page.getByText('Welcome to my portfolio page!'),
-      ).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1, name: homeH1 })).toBeVisible();
 
       await takeSnapshot(page, testInfo);
     });
@@ -26,27 +18,17 @@ test.describe('Visual testing', () => {
       await page.goto('/about');
 
       await expect(
-        page.getByText('Welcome to our About page!'),
+        page.locator('main').getByRole('heading', { level: 1, name: aboutH1 }),
       ).toBeVisible();
 
       await takeSnapshot(page, testInfo);
     });
 
-    test('should take screenshot of the portfolio details page', async ({ page }, testInfo) => {
-      await page.goto('/portfolio/2');
+    test('should take screenshot of the can-I-sell guide', async ({ page }, testInfo) => {
+      await page.goto('/can-i-sell-my-house-during-divorce');
 
       await expect(
-        page.getByText('Created a set of promotional'),
-      ).toBeVisible();
-
-      await takeSnapshot(page, testInfo);
-    });
-
-    test('should take screenshot of the French homepage', async ({ page }, testInfo) => {
-      await page.goto('/fr');
-
-      await expect(
-        page.getByRole('heading', { name: 'Code de démarrage pour Next.js avec Tailwind CSS' }),
+        page.locator('main').getByRole('heading', { level: 1, name: canSellH1 }),
       ).toBeVisible();
 
       await takeSnapshot(page, testInfo);

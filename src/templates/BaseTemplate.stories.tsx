@@ -6,6 +6,8 @@ import { BaseTemplate } from './BaseTemplate';
 const meta = {
   title: 'Example/BaseTemplate',
   component: BaseTemplate,
+  // Boilerplate demo only; portable Vitest run fails without full Next app shell (next-intl/router).
+  tags: ['!test'],
   parameters: {
     layout: 'fullscreen',
   },

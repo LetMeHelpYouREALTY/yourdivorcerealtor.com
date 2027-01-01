@@ -23,7 +23,7 @@ const config: KnipConfig = {
     'src/libs/Logger.ts',
     'src/utils/DBConnection.ts',
     'src/validations/CounterValidation.ts',
-    '.storybook/vitest.setup.ts',
+    '.storybook/vitest.setup.tsx',
   ],
   // Dependencies to ignore during analysis
   ignoreDependencies: [
@@ -42,7 +42,7 @@ const config: KnipConfig = {
     'production', // False positive raised with dotenv-cli
   ],
   ignoreUnresolved: [
-    '.storybook/vitest.setup.ts',
+    '.storybook/vitest.setup.tsx',
   ],
   ignoreIssues: {
     'src/lib/fonts.ts': ['exports', 'duplicates'],
