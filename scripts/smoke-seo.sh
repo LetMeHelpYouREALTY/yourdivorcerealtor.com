@@ -115,6 +115,7 @@ run_step "gsc-priority live phone" bash "$ROOT/scripts/probe-gsc-priority-live-m
 run_step "marketing meta sample live" bash "$ROOT/scripts/probe-marketing-live-meta-sample.sh" "$BASE"
 run_step "extractable lead live (hubs + GSC)" bash "$ROOT/scripts/probe-extractable-lead-live.sh" "$BASE"
 run_step "llms pass-24/36 lines" bash "$ROOT/scripts/probe-llms-pass24.sh" "$BASE"
+run_step "aeo review policy live" bash "$ROOT/scripts/probe-aeo-review-policy-live.sh" "$BASE"
 
 echo ""
 if [ "$FAILED" -ne 0 ]; then

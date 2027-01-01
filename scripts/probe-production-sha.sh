@@ -5,7 +5,7 @@ set -euo pipefail
 BASE="${1:-https://www.yourdivorcerealtor.com}"
 EXPECTED="${2:-}"
 # Pass 24 on main (llms about/checklist + live probes). Reject older production aliases.
-MIN_SEO_SHA="${MIN_SEO_SHA:-148f5f72839cc2f5c9541e52cbb4989d91666f73}"
+MIN_SEO_SHA="${MIN_SEO_SHA:-37c792d938a8aede24f04506cb2f0fbd45a96181}"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 if [ -z "$EXPECTED" ]; then

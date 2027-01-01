@@ -12,7 +12,7 @@
 | 4 | robots AI allowlist (≥18 UAs) | Pass | 20 UAs + `Disallow: /_next/` |
 | 5 | `llms.txt` live | Pass | `/llms.txt` → 200, one-phone + CDRE positioning |
 | 6 | Entity `#website` / `#localbusiness` etc. | Pass | `SCHEMA_IDS` |
-| 7 | Reviews / ratings (policy) | **Pass (9/9)** | **No** self-serving `Review` / `AggregateRating` on `LocalBusiness` / `RealEstateAgent` ([Google review-snippet policy](https://developers.google.com/search/docs/appearance/structured-data/review-snippet)). **Visible** Google reviews via `GoogleReviewsCta` + `SITE_GBP_MAPS_URL`. Gate: `npm run check:aeo-review-policy` |
+| 7 | Reviews / ratings (policy) | **Pass (9/9)** | **No** self-serving `Review` / `AggregateRating` on `LocalBusiness` / `RealEstateAgent` ([Google review-snippet policy](https://developers.google.com/search/docs/appearance/structured-data/review-snippet)). **Visible** Google reviews via `GoogleReviewsCta` + `SITE_GBP_MAPS_URL`. Gates: `npm run check:aeo-review-policy` (source), `probe-aeo-review-policy-live.sh` (www) |
 | 8 | Sitemap `lastmod` varied | Pass | `PATH_LASTMOD` |
 | 9 | Extractable answers + CTA/NAP | Pass | Passes 28–37; live `probe-extractable-lead-live.sh` |
 
