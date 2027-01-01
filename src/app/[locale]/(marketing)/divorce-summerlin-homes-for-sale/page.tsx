@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import { GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
@@ -37,9 +37,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Summerlin Homes for Sale | Listings & Guidance | Dr. Jan Duffy',
+    title: 'Divorce Summerlin Homes for Sale | Listings & Guidance | Dr. Jan Duffy (2027)',
     description:
-      'Browse divorce Summerlin homes for sale with MLS inventory, valuation, and discreet listing help. Dr. Jan Duffy guides Summerlin sellers and buyers through Nevada property division.',
+      'Browse divorce Summerlin homes for sale with MLS inventory, valuation, and discreet listing help. Dr. Jan Duffy guides Summerlin sellers and buyers through Nevada property division. Call (702) 500-1955',
     keywords:
       'divorce summerlin homes for sale, summerlin homes for sale during divorce, summerlin divorce real estate listings',
     alternates: { canonical, languages },
@@ -55,7 +55,7 @@ export default async function DivorceSummerlinHomesForSalePage(props: PageProps)
     'MLS search and listing guidance for Summerlin homes tied to divorce transitions.',
     getCanonicalSiteUrl(path, locale),
     toSchemaDateTime(PAGE_UPDATED),
-    toSchemaDateTime(PAGE_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const serviceSchema = generateServiceSchema(
     'Divorce Summerlin Homes for Sale',

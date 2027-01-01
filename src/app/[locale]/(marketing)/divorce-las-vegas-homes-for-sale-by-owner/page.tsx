@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import { AGENT_LICENSE_INLINE, GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
@@ -37,9 +37,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Las Vegas Homes for Sale by Owner | FSBO vs Agent | Dr. Jan Duffy',
+    title: 'Divorce Las Vegas Homes for Sale by Owner | FSBO vs Agent | Dr. Jan Duffy (2027)',
     description:
-      'Weigh divorce Las Vegas homes for sale by owner against a specialist listing. When FSBO works, when it stalls, and how Dr. Jan Duffy protects equity and timelines.',
+      'Weigh divorce Las Vegas homes for sale by owner against a specialist listing. When FSBO works, when it stalls, and how Dr. Jan Duffy protects equity and timelines. Call (702) 500-1955',
     keywords:
       'divorce las vegas homes for sale by owner, FSBO divorce las vegas, sell house yourself during divorce nevada',
     alternates: { canonical, languages },
@@ -55,7 +55,7 @@ export default async function DivorceLasVegasHomesFsboPage(props: PageProps) {
     'FSBO risks and alternatives when selling a Las Vegas home during divorce.',
     getCanonicalSiteUrl(path, locale),
     toSchemaDateTime(PAGE_UPDATED),
-    toSchemaDateTime(PAGE_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const serviceSchema = generateServiceSchema(
     'Divorce Home Listing Alternatives to FSBO',

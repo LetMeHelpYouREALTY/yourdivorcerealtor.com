@@ -20,9 +20,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Browse Homes & Listings | Las Vegas Divorce Real Estate',
+    title: 'Browse Homes & Listings | Las Vegas Divorce Real Estate (2027)',
     description:
-      'Explore active listing tools from the yourdivorcerealtor.com home page, or talk with Dr. Jan Duffy about divorce-related buying and selling in Las Vegas and Henderson.',
+      'Explore active listing tools from the yourdivorcerealtor.com home page, or talk with Dr. Jan Duffy about divorce-related buying and selling in Las Vegas and Henderson. Call (702) 500-1955',
     alternates: { canonical, languages },
   };
 }

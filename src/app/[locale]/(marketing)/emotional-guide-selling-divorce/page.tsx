@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -22,9 +22,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Emotional Guide to Selling Your Home in Divorce | Dr. Jan Duffy',
+    title: 'Emotional Guide to Selling Your Home in Divorce (2027) | Dr. Jan Duffy',
     description:
-      'Selling a Las Vegas home during divorce brings grief and logistics together. Dr. Jan Duffy offers compassionate, neutral guidance—call for a confidential consult.',
+      'Selling a Las Vegas home during divorce brings grief and logistics together. Dr. Jan Duffy offers compassionate, neutral guidance—call for a confidential consult. Call (702) 500-1955',
     keywords: 'emotional guide divorce, selling home emotions, divorce emotional support',
     alternates: { canonical, languages },
   };
@@ -52,7 +52,7 @@ export default async function EmotionalGuide(props: IEmotionalGuideProps) {
     'Emotional support and guidance for selling your home during divorce. Navigate the emotional challenges with compassion and expertise.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(emotionalFaqs);
   const serviceSchema = generateServiceSchema(
@@ -69,7 +69,7 @@ export default async function EmotionalGuide(props: IEmotionalGuideProps) {
         heroSubhead="Navigating the Emotional Journey"
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
         showHomeValue
         showCondoListings
         showFamilyHomes

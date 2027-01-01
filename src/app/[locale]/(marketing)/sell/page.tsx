@@ -18,9 +18,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Selling a Home During Divorce | Dr. Jan Duffy — Las Vegas',
+    title: 'Selling a Home During Divorce | Dr. Jan Duffy — Las Vegas (2027)',
     description:
-      'Neutral, specialized listing support for divorcing homeowners in Las Vegas and Henderson. Strategy, valuation coordination, and court-aware timelines—not generic “instant offer” programs.',
+      'Neutral, specialized listing support for divorcing homeowners in Las Vegas and Henderson. Strategy, valuation coordination, and court-aware timelines—not generic “instant offer” programs. Call (702) 500-1955',
     alternates: { canonical, languages },
   };
 }

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import { AGENT_LICENSE_INLINE, GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
@@ -37,9 +37,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Henderson Homes for Sale | Listings & Guidance | Dr. Jan Duffy',
+    title: 'Divorce Henderson Homes for Sale | Listings & Guidance | Dr. Jan Duffy (2027)',
     description:
-      'Browse divorce Henderson homes for sale with MLS inventory, valuation, and discreet listing help. Dr. Jan Duffy guides Henderson sellers and buyers through Nevada property division.',
+      'Browse divorce Henderson homes for sale with MLS inventory, valuation, and discreet listing help. Dr. Jan Duffy guides Henderson sellers and buyers through Nevada property division. Call (702) 500-1955',
     keywords:
       'divorce henderson homes for sale, henderson homes for sale during divorce, henderson divorce real estate listings',
     alternates: { canonical, languages },
@@ -55,7 +55,7 @@ export default async function DivorceHendersonHomesForSalePage(props: PageProps)
     'MLS search and listing guidance for Henderson homes tied to divorce transitions.',
     getCanonicalSiteUrl(path, locale),
     toSchemaDateTime(PAGE_UPDATED),
-    toSchemaDateTime(PAGE_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const serviceSchema = generateServiceSchema(
     'Divorce Henderson Homes for Sale',

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { MarkdownContent } from '@/components/content/MarkdownContent';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -25,9 +25,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(pagePath, locale);
   return {
-    title: 'Real Estate Guide for Divorcing Couples Nevada | Dr. Jan Duffy',
+    title: 'Real Estate Guide for Divorcing Couples Nevada (2027) | Dr. Jan Duffy',
     description:
-      'Nevada divorcing couples: compare selling, buyouts, and co-ownership with Clark County comps and privacy-aware marketing. Call Dr. Jan Duffy for a confidential valuation consult.',
+      'Nevada divorcing couples: compare selling, buyouts, and co-ownership with Clark County comps and privacy-aware marketing. Call Dr. Jan Duffy at (702) 500-1955 for a confidential valuation consult.',
     keywords: 'divorce real estate guide, divorcing couples real estate, nevada divorce property guide, las vegas divorce home sale',
     alternates: { canonical, languages },
   };
@@ -57,7 +57,7 @@ export default async function DivorcingCouplesGuide(props: IGuideProps) {
     'Complete guide for divorcing couples in Las Vegas and Nevada. Property division, selling vs. keeping the home, privacy during marketing, and professional team advice.',
     getCanonicalSiteUrl(pagePath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(guideFaqs);
   const serviceSchema = generateServiceSchema(
@@ -74,7 +74,7 @@ export default async function DivorcingCouplesGuide(props: IGuideProps) {
         heroSubhead="Nevada Community Property, Your Options, and Protecting Your Privacy"
         currentPath={pagePath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
         showHomeValue
         showCondoListings
         showFamilyHomes

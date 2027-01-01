@@ -4,7 +4,7 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   brochuresLinks,
@@ -32,9 +32,9 @@ export async function generateMetadata(props: {
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'References & Links | Dr. Jan Duffy – Divorce Real Estate Expert',
+    title: 'References & Links | Dr. Jan Duffy – Divorce Real Estate Expert (2027)',
     description:
-      'Official resources, brochures, Clark County and Nevada state links, law libraries, and videos for divorce and real estate in Las Vegas and Henderson.',
+      'Official resources, brochures, Clark County and Nevada state links, law libraries, and videos for divorce and real estate in Las Vegas and Henderson. Call (702) 500-1955',
     keywords:
       'references and links, divorce resources Nevada, Clark County family law, Nevada e-filing, law library, Legal Aid Southern Nevada',
     alternates: { canonical, languages },
@@ -122,7 +122,7 @@ export default async function ReferencesAndLinksPage(props: ReferencesAndLinksPr
     'Official resources, brochures, Clark County and Nevada state links for divorce and real estate.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(referencesFaqs);
 
@@ -134,7 +134,7 @@ export default async function ReferencesAndLinksPage(props: ReferencesAndLinksPr
         h1="References & Links"
         heroSubhead="Official resources for divorce and real estate in Clark County and Nevada"
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="mx-auto max-w-5xl space-y-12">
           <div className="prose prose-lg max-w-none">

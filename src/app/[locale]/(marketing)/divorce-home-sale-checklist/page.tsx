@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -21,8 +21,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Home Sale Checklist | Complete Step-by-Step Checklist | Dr. Jan Duffy',
-    description: 'Phase-by-phase Las Vegas divorce sale checklist from decision through closing. Call Dr. Jan Duffy to keep decree deadlines on track.',
+    title: 'Divorce Home Sale Checklist | Complete Step-by-Step Checklist | Dr. Jan Duffy (2027)',
+    description: 'Phase-by-phase Las Vegas divorce sale checklist from decision through closing. Call Dr. Jan Duffy at (702) 500-1955 to keep decree deadlines on track.',
     keywords: 'divorce home sale checklist, selling home divorce checklist, divorce property sale checklist, home sale during divorce checklist',
     alternates: { canonical, languages },
   };
@@ -48,7 +48,7 @@ export default async function DivorceHomeSaleChecklist(props: PageProps) {
     'Complete divorce home sale checklist for Las Vegas. Step-by-step checklist for selling your home during divorce.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(saleChecklistFaqs);
   const serviceSchema = generateServiceSchema(
@@ -66,7 +66,7 @@ export default async function DivorceHomeSaleChecklist(props: PageProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>What steps are on a divorce home sale checklist?</h2>

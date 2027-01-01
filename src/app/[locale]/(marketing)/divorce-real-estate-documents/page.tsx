@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -23,8 +23,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Real Estate Documents You Need | Dr. Jan Duffy',
-    description: 'Nevada divorce home sale checklist: deeds, decree, payoff letters, and HOA docs. Call Dr. Jan Duffy in Las Vegas before you list or close.',
+    title: 'Divorce Real Estate Documents You Need (2027) | Dr. Jan Duffy',
+    description: 'Nevada divorce home sale checklist: deeds, decree, payoff letters, and HOA docs. Call Dr. Jan Duffy at (702) 500-1955 in Las Vegas before you list or close.',
     keywords: 'divorce real estate documents, property division documents, divorce property paperwork',
     alternates: { canonical, languages },
   };
@@ -50,7 +50,7 @@ export default async function RealEstateDocuments(props: IDocumentsProps) {
     'Essential documents for divorce real estate transactions in Las Vegas and Clark County. Know what documents you need and why.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(documentFaqs);
   const serviceSchema = generateServiceSchema(
@@ -67,7 +67,7 @@ export default async function RealEstateDocuments(props: IDocumentsProps) {
         heroSubhead="Know What Documents You Need and Why"
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>What divorce real estate documents does a Las Vegas sale need?</h2>

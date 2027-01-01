@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import { AGENT_LICENSE_INLINE, GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
@@ -37,9 +37,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Records Las Vegas | Property & Closing Guide | Dr. Jan Duffy',
+    title: 'Divorce Records Las Vegas | Property & Closing Guide | Dr. Jan Duffy (2027)',
     description:
-      'Need divorce records in Las Vegas for a home sale? Learn what title needs vs. what courts hold—and how Dr. Jan Duffy coordinates closings (not record retrieval).',
+      'Need divorce records in Las Vegas for a home sale? Learn what title needs vs. what courts hold—and how Dr. Jan Duffy coordinates closings (not record retrieval). Call (702) 500-1955',
     keywords:
       'divorce records las vegas, clark county divorce records, divorce decree home sale las vegas',
     alternates: { canonical, languages },
@@ -55,7 +55,7 @@ export default async function DivorceRecordsLasVegasPage(props: PageProps) {
     'How divorce records and decrees interact with title, escrow, and Las Vegas home sales.',
     getCanonicalSiteUrl(path, locale),
     toSchemaDateTime(PAGE_UPDATED),
-    toSchemaDateTime(PAGE_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const serviceSchema = generateServiceSchema(
     'Divorce Decree Closing Coordination',

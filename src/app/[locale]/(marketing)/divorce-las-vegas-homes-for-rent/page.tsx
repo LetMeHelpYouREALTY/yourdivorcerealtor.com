@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import { AGENT_LICENSE_INLINE, GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
@@ -37,9 +37,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Las Vegas Homes for Rent | Temporary Housing Guide | Dr. Jan Duffy',
+    title: 'Divorce Las Vegas Homes for Rent | Temporary Housing Guide | Dr. Jan Duffy (2027)',
     description:
-      'Plan divorce Las Vegas homes for rent as a bridge while you sell or buy. Timing, occupancy, and equity guidance from Dr. Jan Duffy in Las Vegas and Henderson.',
+      'Plan divorce Las Vegas homes for rent as a bridge while you sell or buy. Timing, occupancy, and equity guidance from Dr. Jan Duffy in Las Vegas and Henderson. Call (702) 500-1955',
     keywords:
       'divorce las vegas homes for rent, renting during divorce las vegas, temporary housing after divorce las vegas',
     alternates: { canonical, languages },
@@ -55,7 +55,7 @@ export default async function DivorceLasVegasHomesForRentPage(props: PageProps) 
     'How renting fits a Las Vegas divorce timeline while selling or buying a home.',
     getCanonicalSiteUrl(path, locale),
     toSchemaDateTime(PAGE_UPDATED),
-    toSchemaDateTime(PAGE_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const serviceSchema = generateServiceSchema(
     'Divorce Housing Transition Planning',

@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -22,9 +22,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Real Estate Success Stories Las Vegas | Testimonials',
+    title: 'Divorce Real Estate Success Stories Las Vegas | Testimonials (2027)',
     description:
-      'Las Vegas and Henderson clients share divorce real estate outcomes—neutral listings, buyouts, and court-ordered sales. Read verified stories; call Dr. Jan Duffy to discuss your home.',
+      'Las Vegas and Henderson clients share divorce real estate outcomes—neutral listings, buyouts, and court-ordered sales. Read verified stories; call Dr. Jan Duffy to discuss your home. Call (702) 500-1955',
     keywords: 'divorce realtor reviews, divorce real estate testimonials, las vegas divorce realtor success stories',
     alternates: { canonical, languages },
   };
@@ -54,7 +54,7 @@ export default async function Testimonials(props: ITestimonialsProps) {
     'Success stories from Las Vegas families who worked with Dr. Jan Duffy for divorce real estate.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(testimonialsFaqs);
   const reviewSchemas = [
@@ -98,7 +98,7 @@ export default async function Testimonials(props: ITestimonialsProps) {
         heroSubhead="Real Stories from Real Families"
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="mx-auto max-w-4xl">
           <div className="prose prose-lg mb-12">

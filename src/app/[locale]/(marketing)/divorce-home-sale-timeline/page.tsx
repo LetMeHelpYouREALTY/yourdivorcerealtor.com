@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -21,8 +21,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'How Long to Sell House in Divorce | Divorce Home Sale Timeline | Dr. Jan Duffy',
-    description: 'Las Vegas divorce listings often need 60–120 days on market plus escrow. Call Dr. Jan Duffy to map prep, DOM, and court deadlines.',
+    title: 'How Long to Sell House in Divorce | Divorce Home Sale Timeline | Dr. Jan Duffy (2027)',
+    description: 'Las Vegas divorce listings often need 60–120 days on market plus escrow. Call Dr. Jan Duffy at (702) 500-1955 to map prep, DOM, and court deadlines.',
     keywords: 'how long to sell house in divorce, divorce home sale timeline, selling house divorce timeline, how long does it take to sell house divorce',
     alternates: { canonical, languages },
   };
@@ -48,7 +48,7 @@ export default async function DivorceHomeSaleTimeline(props: PageProps) {
     'Complete timeline guide for selling a house during divorce in Las Vegas.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(homeSaleTimelineFaqs);
   const serviceSchema = generateServiceSchema(
@@ -66,7 +66,7 @@ export default async function DivorceHomeSaleTimeline(props: PageProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>How long does a divorce home sale take in Las Vegas?</h2>

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import { GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
@@ -37,9 +37,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Las Vegas Homes for Sale | Listings & Guidance | Dr. Jan Duffy',
+    title: 'Divorce Las Vegas Homes for Sale | Listings & Guidance | Dr. Jan Duffy (2027)',
     description:
-      'Find divorce Las Vegas homes for sale with discreet MLS search, valuation, and listing strategy. Dr. Jan Duffy helps sellers and buyers through Nevada property division.',
+      'Find divorce Las Vegas homes for sale with discreet MLS search, valuation, and listing strategy. Dr. Jan Duffy helps sellers and buyers through Nevada property division. Call (702) 500-1955',
     keywords:
       'divorce las vegas homes for sale, homes for sale during divorce las vegas, las vegas divorce real estate listings',
     alternates: { canonical, languages },
@@ -55,7 +55,7 @@ export default async function DivorceLasVegasHomesForSalePage(props: PageProps) 
     'Search and list divorce Las Vegas homes for sale with guidance on timing, spouse consent, and Nevada community property.',
     getCanonicalSiteUrl(path, locale),
     toSchemaDateTime(PAGE_UPDATED),
-    toSchemaDateTime(PAGE_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const serviceSchema = generateServiceSchema(
     'Divorce Las Vegas Homes for Sale',

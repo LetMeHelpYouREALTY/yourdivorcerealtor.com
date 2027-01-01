@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -23,9 +23,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Real Estate Expert Family Law | Divorce Attorney Real Estate Referral | Dr. Jan Duffy',
+    title: 'Real Estate Expert Family Law | Divorce Attorney Real Estate Referral | Dr. Jan Duffy (2027)',
     description:
-      'Family law referral partner for Las Vegas divorce real estate—court-ready valuations, expert witness support, and neutral transaction coordination. Contact Dr. Jan Duffy for B2B collaboration.',
+      'Family law referral partner for Las Vegas divorce real estate—court-ready valuations, expert witness support, and neutral transaction coordination. Contact Dr. Jan Duffy for B2B collaboration. Call (702) 500-1955',
     keywords: 'real estate expert family law, divorce attorney real estate referral, family law real estate specialist, court appointed real estate Nevada, collaborative divorce real estate, real estate expert witness family law',
     alternates: { canonical, languages },
   };
@@ -58,7 +58,7 @@ export default async function AttorneyResources(props: IAttorneyResourcesProps) 
     'Real estate expert for family law attorneys: valuations, expert testimony, and court-appointed services in Nevada.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(attorneyFaqs);
 
@@ -70,7 +70,7 @@ export default async function AttorneyResources(props: IAttorneyResourcesProps) 
         h1="Attorney Resources for Divorce Real Estate"
         heroSubhead="Working Together for Your Clients"
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>Real estate expertise for Nevada family law practices</h2>

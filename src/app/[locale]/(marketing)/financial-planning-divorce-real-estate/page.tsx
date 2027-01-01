@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -22,9 +22,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Financial Planning for Divorce Real Estate | Dr. Jan Duffy',
+    title: 'Financial Planning for Divorce Real Estate (2027) | Dr. Jan Duffy',
     description:
-      'Plan Las Vegas divorce real estate costs, net proceeds, and tax timing before you list or buy out. Call Dr. Jan Duffy for valuation-backed financial guidance.',
+      'Plan Las Vegas divorce real estate costs, net proceeds, and tax timing before you list or buy out. Call Dr. Jan Duffy at (702) 500-1955 for valuation-backed financial guidance.',
     keywords: 'financial planning divorce, divorce real estate finances, property division finances',
     alternates: { canonical, languages },
   };
@@ -52,7 +52,7 @@ export default async function FinancialPlanning(props: IFinancialPlanningProps) 
     'Expert financial planning guidance for divorce real estate. Understand financial implications and plan for your future.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(financialFaqs);
   const serviceSchema = generateServiceSchema(
@@ -69,7 +69,7 @@ export default async function FinancialPlanning(props: IFinancialPlanningProps) 
         heroSubhead="Plan for Your Financial Future"
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
         showHomeValue
         showCondoListings
         showFamilyHomes
