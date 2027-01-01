@@ -8,6 +8,7 @@
 |------|--------|--------|
 | 22 | `9438910` | 28 routes meta phone + `check:marketing-meta-phone`; homepage/guide CTR |
 | 23 | `66c0fbe` | GSC Validate fix CSV `sitemap-health-2027-01-02-post-pass22.csv` |
+| 24 | `148f5f7` | `llms.txt` about/checklist links; live probes for marketing phone + hub `(2027)` titles |
 
 ## Each pass on `main`
 
