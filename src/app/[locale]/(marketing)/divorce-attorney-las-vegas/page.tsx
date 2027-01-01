@@ -95,7 +95,9 @@ export default async function DivorceAttorneyLasVegasPage(props: PageProps) {
 
           <h2>How realtor + attorney collaboration works</h2>
           <p>
-            Dr. Jan Duffy is a Las Vegas divorce real estate specialist—not a divorce attorney—who supplies valuations, neutral listings, and closing coordination your counsel can cite in stipulations. For the house track only, call
+            Dr. Jan Duffy is a Nevada real estate agent (S.0197614.LLC), not a divorce attorney. Berkshire Hathaway HomeServices Nevada Properties lists
+            {' '}
+            601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155. For valuation, MLS listings, and closings alongside your counsel, call
             {' '}
             <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
             .

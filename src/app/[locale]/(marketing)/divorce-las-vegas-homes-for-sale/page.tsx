@@ -101,9 +101,9 @@ export default async function DivorceLasVegasHomesForSalePage(props: PageProps) 
 
           <h2>Selling the marital home</h2>
           <p>
-            Nevada is a community-property state. If both spouses are on title, both typically must sign the listing and closing documents unless a court order says otherwise. A divorce-focused listing plan covers pricing for a timely sale, showing logistics that reduce conflict, and escrow instructions that match your decree. Questions on your timeline? Call
+            Nevada is a community-property state. If both spouses are on title, both typically must sign the listing and closing documents unless a court order says otherwise. A divorce-focused listing plan covers pricing for a timely sale, showing logistics that reduce conflict, and escrow instructions that match your decree. Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties, 601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155 —
             {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            <a href={SITE_PHONE_TEL} className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">{SITE_PHONE_DISPLAY}</a>
             .
           </p>
           <ul>

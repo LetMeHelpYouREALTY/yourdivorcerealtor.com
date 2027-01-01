@@ -108,6 +108,13 @@ export default async function DivorceLasVegasHomesSoldPage(props: PageProps) {
           </p>
 
           <h2>What a divorce-ready sold package includes</h2>
+          <p>
+            Request closed-sale comps from Dr. Jan Duffy (S.0197614.LLC), Berkshire Hathaway HomeServices Nevada Properties, at 601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155. Call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            with your address and living area for a divorce-ready sold brief.
+          </p>
           <ul>
             <li>5–8 closed comps with sale date and price per square foot</li>
             <li>Active and pending listings that compete with your home</li>
