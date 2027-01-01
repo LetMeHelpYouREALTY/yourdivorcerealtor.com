@@ -23,6 +23,8 @@ export const CONTENT_SEO_PASS_2027_01_INVENTORY_LEAD = '2027-01-06';
 export const CONTENT_SEO_PASS_2027_01_CDRE_QUERY = '2027-01-07';
 /** Pass 36 — query landing `/divorce-real-estate-agent-las-vegas` + GBP entity audit (on-site). */
 export const CONTENT_SEO_PASS_2027_01_AGENT_LANDING = '2027-01-08';
+/** Pass 38 — AEO #7 policy-complete; Google reviews CTA; NAP doc. */
+export const CONTENT_SEO_PASS_2027_01_AEO_REVIEWS = '2027-01-08';
 
 /**
  * Format an ISO date string for user-visible byline (e.g. "Feb 16, 2025").

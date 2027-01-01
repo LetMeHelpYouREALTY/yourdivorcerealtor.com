@@ -1,3 +1,4 @@
+import { GoogleReviewsCta } from '@/components/seo/GoogleReviewsCta';
 import {
   BROKERAGE_NAME,
   NAP_ADDRESS_LOCALITY,
@@ -49,6 +50,7 @@ export function VisibleNapBlock({ className = '' }: VisibleNapBlockProps) {
           {SITE_EMAIL}
         </a>
       </p>
+      <GoogleReviewsCta className="mt-3 text-gray-800" />
     </aside>
   );
 }

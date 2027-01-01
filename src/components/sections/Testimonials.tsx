@@ -1,6 +1,7 @@
 import type { Testimonial } from '@/types';
 import { Suspense } from 'react';
 import { SectionHeader } from '@/components/layouts/SectionHeader';
+import { GoogleReviewsCta } from '@/components/seo/GoogleReviewsCta';
 
 const testimonials: Testimonial[] = [
   {
@@ -74,6 +75,9 @@ export function Testimonials() {
             ))}
           </div>
         </Suspense>
+        <div className="mx-auto mt-12 max-w-3xl text-center">
+          <GoogleReviewsCta className="text-base text-ink" />
+        </div>
       </div>
     </section>
   );

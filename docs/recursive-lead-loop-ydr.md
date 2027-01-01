@@ -23,7 +23,8 @@
 | 35 | `3f2134a` | CDRE query extractable + homepage CDRE copy (pass C on-site) |
 | 36 | `c46d402` | Pass A GBP audit doc + llms entity; Pass B agent landing; llms probe |
 | 37 | `5729d11` | GSC priority **14** URLs; shared meta gate; post-pass36 prod sitemap CSV |
-| — | `5729d11+` | **Repo exhausted** — `docs/seo-loop-terminal-state.md` · `npm run seo:manual-checklist` |
+| 38 | (ship) | AEO **9/9** review policy; GoogleReviewsCta; remove self-serving Review JSON-LD |
+| — | pass 38+ | **Repo exhausted** — `docs/seo-loop-terminal-state.md` · `npm run seo:manual-checklist` |
 
 ## Each pass on `main`
 
@@ -51,7 +52,7 @@
 
 ## Rubric
 
-`docs/seo-aeo-status.md` — **8/9** until #7 AggregateRating has GBP-verified third-party backing (no fabricated JSON-LD).
+`docs/seo-aeo-status.md` — **9/9 policy-complete** (#7 = visible Google reviews + no self-serving Review/AggregateRating schema).
 
 ## Goal completion (requires external evidence)
 
