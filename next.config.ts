@@ -28,6 +28,7 @@ const baseConfig: NextConfig = {
     '/': ['./migrations/**/*'],
   },
   experimental: {
+    agentUpgrade: 'security',
     turbopackFileSystemCacheForDev: true,
     /** Inline CSS in HTML in production (App Router) to cut render-blocking CSS chain. */
     inlineCss: true,
