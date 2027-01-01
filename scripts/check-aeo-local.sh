@@ -10,6 +10,7 @@ npm run check:gsc-priority-meta
 npm run check:gsc-priority-title-year
 npm run check:gsc-priority-extractable-lead
 npm run check:marketing-extractable-lead
+npm run check:hub-extractable-lead
 npm run check:marketing-meta-phone
 npm run check:types
 if [[ -n "${BASE:-}" ]]; then

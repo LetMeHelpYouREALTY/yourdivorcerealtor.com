@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { communities } from '@/lib/communities';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import {
+  CONTENT_LAST_UPDATED,
+  CONTENT_SEO_PASS_2027_01_HUB_LEAD,
+  toSchemaDateTime,
+} from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl, siteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -54,7 +59,7 @@ export default async function CommunitiesPage(props: CommunitiesPageProps) {
     'Divorce real estate help across Las Vegas, Henderson, Summerlin, North Las Vegas, and Nevada communities.',
     getCanonicalSiteUrl(path, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_HUB_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(communitiesFaqs);
 
@@ -71,23 +76,25 @@ export default async function CommunitiesPage(props: CommunitiesPageProps) {
           </p>
         </div>
 
-        <div className="prose prose-lg mx-auto mb-12 max-w-4xl">
-          <h2>Divorce real estate by Las Vegas Valley community</h2>
-          <p>
-            Nevada community-property rules affect every Clark County neighborhood differently on timing, signatures, and net proceeds. Browse area guides for Summerlin, Henderson, and North Las Vegas, then review our
-            {' '}
-            <Link href="/divorce-real-estate-services" className="text-blue-600 underline hover:text-blue-700">
-              divorce real estate services
-            </Link>
-            {' '}
-            or call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">
-              {SITE_PHONE_DISPLAY}
-            </a>
-            {' '}
-            to plan valuations and listing strategy.
-          </p>
+        <div className="mx-auto mb-12 max-w-4xl">
+          <ExtractableAnswerBlock heading="Does Dr. Jan Duffy serve all Las Vegas Valley communities for divorce real estate?">
+            <p>
+              Yes. Dr. Jan Duffy provides divorce-focused valuations, listings, and buyout coordination across Las Vegas, Henderson, Summerlin, North Las Vegas, and surrounding Clark County communities. Browse area hubs below, review our
+              {' '}
+              <Link href="/divorce-real-estate-services" className="text-blue-600 underline hover:text-blue-700">
+                divorce real estate services
+              </Link>
+              ,
+              {' '}
+              or call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">
+                {SITE_PHONE_DISPLAY}
+              </a>
+              {' '}
+              to plan valuations and listing strategy.
+            </p>
+          </ExtractableAnswerBlock>
         </div>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">

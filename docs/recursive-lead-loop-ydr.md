@@ -14,7 +14,8 @@
 | 27 | `5968b66` | `(2027)` in `<title>` on `/` + all 13 GSC paths; `check:gsc-priority-title-year` + expanded `probe-ctr-hub-titles.sh` |
 | 27b | `0f4be8c` | Pin Node **22.x** (Vercel + `package.json`); deploy recovery docs |
 | 28 | `90a1506` | `ExtractableAnswerBlock` + `extractableLead` on all 13 GSC paths; `check:gsc-priority-extractable-lead` |
-| 29 | (ship) | Extractable lead on all **DivorcePageTemplate** marketing routes (~72); `check:marketing-extractable-lead` |
+| 29 | `7da9c39` | Extractable lead on all **DivorcePageTemplate** marketing routes (~72); `check:marketing-extractable-lead` |
+| 30 | (ship) | Homepage + `/communities` `ExtractableAnswerBlock`; `check:hub-extractable-lead` |
 
 ## Each pass on `main`
 
@@ -34,6 +35,7 @@
 | `check:gsc-priority-meta` | Phone in meta description on 13 priority URLs |
 | `check:gsc-priority-extractable-lead` | `extractableLead` + `CONTENT_SEO_PASS_2027_01_LEAD` on 13 paths — **pass 28** |
 | `check:marketing-extractable-lead` | `extractableLead` on all DivorcePageTemplate routes (excl. legal/utility) — **pass 29** |
+| `check:hub-extractable-lead` | `ExtractableAnswerBlock` on `/` and `/communities` — **pass 30** |
 | `check:marketing-meta-phone` | Phone in meta on all marketing routes (excl. legal/utility) — **pass 22** |
 | `check:seo-aeo` | robots, llms, junk 410, sitemap 200 |
 | `probe-*` | Canonicals, legacy paths, indexing URLs, **live** phone on priority HTML |

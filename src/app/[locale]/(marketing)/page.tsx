@@ -14,9 +14,14 @@ import { FourPillars } from '@/components/divorce/FourPillars';
 import { InventoryPathway } from '@/components/divorce/InventoryPathway';
 import { PainPoints } from '@/components/divorce/PainPoints';
 import { WhySpecialist } from '@/components/divorce/WhySpecialist';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { LazyWhenVisible } from '@/components/shared/LazyWhenVisible';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import {
+  CONTENT_LAST_UPDATED,
+  CONTENT_SEO_PASS_2027_01_HUB_LEAD,
+  toSchemaDateTime,
+} from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -166,7 +171,7 @@ export default async function Index(props: PageProps) {
     'Confidential divorce real estate for Las Vegas and Henderson—home sales, buyouts, and Nevada property division.',
     getCanonicalSiteUrl('/', locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_HUB_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(homeFaqs);
 
@@ -184,35 +189,34 @@ export default async function Index(props: PageProps) {
 
       <section className="border-b border-line bg-pearl/60">
         <div className="container mx-auto px-4 py-10 sm:px-6">
-          <div className="prose prose-lg mx-auto max-w-3xl text-center">
-            <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">
-              Divorce real estate across Las Vegas and Henderson
-            </h2>
-            <p className="text-pretty text-gray-700">
-              Nevada community property rules shape when you can list, buy out, or refinance the marital home. Dr. Jan Duffy documents comps, net proceeds, and MLS steps for Clark County spouses—start with our
-              {' '}
-              <Link href="/divorce-real-estate-guide" className="text-blue-600 underline hover:text-blue-700">
-                divorce real estate guide
-              </Link>
-              ,
-              {' '}
-              <Link href="/can-i-sell-my-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">
-                selling during divorce
-              </Link>
-              ,
-              {' '}
-              <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">
-                divorce appraisal Las Vegas
-              </Link>
-              ,
-              {' '}
-              or call
-              {' '}
-              <EngagementPhoneLink href={SITE_PHONE_TEL} location="homepage_prose_intro" className="text-blue-600 underline hover:text-blue-700">
-                {SITE_PHONE_DISPLAY}
-              </EngagementPhoneLink>
-              .
-            </p>
+          <div className="mx-auto max-w-3xl">
+            <ExtractableAnswerBlock heading="What does a Las Vegas divorce real estate specialist do?">
+              <p>
+                Dr. Jan Duffy coordinates neutral valuations, MLS listings, buyouts, and court-ordered sales so Nevada homeowners can divide property with documented numbers and clear timelines. Start with our
+                {' '}
+                <Link href="/divorce-real-estate-guide" className="text-blue-600 underline hover:text-blue-700">
+                  divorce real estate guide
+                </Link>
+                ,
+                {' '}
+                <Link href="/can-i-sell-my-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">
+                  selling during divorce
+                </Link>
+                ,
+                {' '}
+                <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">
+                  divorce appraisal Las Vegas
+                </Link>
+                ,
+                {' '}
+                or call
+                {' '}
+                <EngagementPhoneLink href={SITE_PHONE_TEL} location="homepage_prose_intro" className="text-blue-600 underline hover:text-blue-700">
+                  {SITE_PHONE_DISPLAY}
+                </EngagementPhoneLink>
+                .
+              </p>
+            </ExtractableAnswerBlock>
           </div>
         </div>
       </section>
