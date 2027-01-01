@@ -24,7 +24,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Who Gets the House in a Nevada Divorce? | 2027 Guide',
+    title: 'Who Gets the House in a Nevada Divorce? (2027) | Las Vegas',
     description: 'Nevada community property: sell, buy out, or co-own the marital home. Neutral valuation and MLS execution—call (702) 500-1955 before you sign.',
     keywords: 'Nevada divorce property division, who gets the house in a divorce Nevada, divorce property division, property division divorce, las vegas divorce property division, community property divorce house',
     alternates: { canonical, languages },
