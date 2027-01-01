@@ -26,6 +26,12 @@ export function proxy(request: NextRequest) {
     return Response.redirect(url, 301);
   }
 
+  // Default locale uses as-needed prefix — canonical URLs omit /en
+  if (pathname === '/en' || pathname.startsWith('/en/')) {
+    url.pathname = pathname === '/en' ? '/' : pathname.slice(3) || '/';
+    return Response.redirect(url, 301);
+  }
+
   // Handle trailing slashes - remove trailing slash except for root
   if (url.pathname !== '/' && url.pathname.endsWith('/')) {
     url.pathname = url.pathname.slice(0, -1);

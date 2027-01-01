@@ -4,6 +4,7 @@ import { setRequestLocale } from 'next-intl/server';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { EngagementPhoneLink } from '@/components/analytics/EngagementPhoneLink';
+import { DivorceContentPathway } from '@/components/divorce/DivorceContentPathway';
 import { DivorceCTA } from '@/components/divorce/DivorceCTA';
 import { DivorceHero } from '@/components/divorce/DivorceHero';
 import { DivorceOptions } from '@/components/divorce/DivorceOptions';
@@ -159,6 +160,7 @@ export default async function Index(props: PageProps) {
       <DivorceProcess />
       <PainPoints />
       <DivorceOptions />
+      <DivorceContentPathway />
       <InventoryPathway />
 
       <div id="home-value" className="scroll-mt-24">
