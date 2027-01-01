@@ -17,7 +17,8 @@
 | 29 | `7da9c39` | Extractable lead on all **DivorcePageTemplate** marketing routes (~72); `check:marketing-extractable-lead` |
 | 30 | `4649967` | Homepage + `/communities` `ExtractableAnswerBlock`; `check:hub-extractable-lead` |
 | 31 | `667a161` | `probe-extractable-lead-live.sh` + post-pass30 sitemap-health CSV for GSC Validate |
-| 32 | (ship) | Full GSC extractable live probe + `probe-gsc-priority-canonical.sh` + optional drilldown CSV gate |
+| 32 | `3d81e70` | Full GSC extractable live probe + `probe-gsc-priority-canonical.sh` + optional drilldown CSV gate |
+| 33 | (ship) | Doc sync + `print-gsc-indexing-batch.sh`; confirm prod SHA after deploy |
 
 ## Each pass on `main`
 

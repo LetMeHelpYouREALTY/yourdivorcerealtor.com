@@ -42,6 +42,7 @@
     "check:seo-all": "bash scripts/probe-production-sha.sh && npm run check:marketing-faq && npm run check:marketing-phone && npm run check:marketing-nap && npm run check:gsc-priority-meta && npm run check:gsc-priority-title-year && npm run check:gsc-priority-extractable-lead && npm run check:marketing-extractable-lead && npm run check:hub-extractable-lead && npm run check:marketing-meta-phone && npm run check:seo-aeo && bash scripts/probe-sitemap-canonicals.sh && bash scripts/probe-canonical-variants.sh && bash scripts/probe-legacy-gsc-paths.sh && bash scripts/probe-gsc-indexing-urls.sh && bash scripts/probe-gsc-priority-canonical.sh && bash scripts/probe-gsc-drilldown-urls.sh && bash scripts/probe-gsc-priority-live-meta.sh && bash scripts/probe-gsc-priority-titles.sh && bash scripts/probe-marketing-live-meta-sample.sh && bash scripts/probe-ctr-hub-titles.sh && bash scripts/probe-extractable-lead-live.sh && bash scripts/probe-llms-pass24.sh",
     "report:sitemap-health": "bash scripts/report-sitemap-health.sh",
     "probe:gsc-drilldown": "bash scripts/probe-gsc-drilldown-urls.sh",
+    "gsc:indexing-batch": "bash scripts/print-gsc-indexing-batch.sh",
     "commit": "commit",
     "test": "vitest run",
     "test:e2e": "playwright test",

@@ -1,7 +1,7 @@
 # SEO / AEO status — yourdivorcerealtor.com
 
-**Updated:** 2027-01-02 (PT)  
-**Production checks:** `npm run check:seo-all` — **green on www** (2027-01-01 PT). Live `/api/build-info` **`4649967`**; pass **30** hub extractable blocks on `/` + `/communities` (`check:hub-extractable-lead`). Template routes pass **29**; GSC 13 pass **28**.
+**Updated:** 2027-01-05 (PT)  
+**Production checks:** `npm run check:seo-all` on **`origin/main`** — run after deploy. Target SHA **`3d81e70`** (passes 31–32: live extractable probe all 13 GSC URLs, priority canonical probe, optional drilldown CSV gate). Pass **30** hub / **29** template / **28** GSC lead blocks.
 
 ## AEO rubric (9 criteria)
 
