@@ -5,4 +5,4 @@ Append a row after each Search Console **Performance** export (do not overwrite 
 | Export (PT) | Window | Clicks | Impressions | CTR | Notes |
 |-------------|--------|--------|-------------|-----|-------|
 | 2027-01-01 | ~3 mo Oct–Dec 2026 | 2 | ~2,925 | **0.07%** | Baseline — `gsc-performance-baseline.md` |
-| _pending_ | ≥2027-01-16 | — | — | — | After passes 22–33 on production ≥14 days |
+| _pending_ | export ≥ **2027-01-23** (PT) | — | — | — | **14 days** after pass **38** live on prod (**2027-01-09**, SHA `16352fd`); compare CTR to **0.07%** baseline |
