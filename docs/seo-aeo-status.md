@@ -1,7 +1,7 @@
 # SEO / AEO status — yourdivorcerealtor.com
 
 **Updated:** 2027-01-02 (PT)  
-**Production checks:** `npm run check:seo-all` — **green on www** (2027-01-02 PT). Live `/api/build-info` **`0f4be8c`** (`dpl_6knoo2`); `origin/main` **`585aef9`** (docs-only lag OK). Pass 27 CTR `(2027)` gate on all 13 GSC paths + homepage.
+**Production checks:** `npm run check:seo-all` — **green on www** (2027-01-01 PT). Live `/api/build-info` **`90a1506`**; pass **28** extractable lead blocks on 13 GSC paths + `check:gsc-priority-extractable-lead`. Pass 27 CTR `(2027)` titles unchanged.
 
 ## AEO rubric (9 criteria)
 
