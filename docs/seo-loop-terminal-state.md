@@ -1,8 +1,8 @@
 # SEO / GEO / AEO loop — terminal state (repo exhausted)
 
-**Updated:** 2027-01-09 (PT) · **`main`:** `759894e`+ (pass **38** on branch; prod may lag) · **Production alias:** re-check `/api/build-info` vs `origin/main`
+**Updated:** 2027-01-09 (PT) · **`main` / Production:** `37c792d` — `smoke:seo` + `check:seo-all` **green** on www (pass **38** live; 81-url sitemap **0×5xx** — `sitemap-health-2027-01-09-post-pass38-prod.csv`)
 
-**Vercel:** Ignored Build Step skips deploys when the latest commit changes only `**/*.md` — ship a non-doc commit (e.g. `content-dates`) after doc-only merges so pass 38 reaches www.
+**Vercel:** Ignored Build Step skips deploys when the latest commit changes only `**/*.md` — after doc-only merges, ship a non-doc commit (e.g. `content-dates`) so code reaches www.
 
 ## Verdict
 

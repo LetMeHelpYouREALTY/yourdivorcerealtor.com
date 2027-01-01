@@ -1,6 +1,6 @@
 # SEO / AEO status — yourdivorcerealtor.com
 
-**Updated:** 2027-01-01 (PT) · **Pass 38** — rubric **9/9 policy-complete**
+**Updated:** 2027-01-09 (PT) · **Pass 38** — rubric **9/9 policy-complete** · **Production:** `37c792d` verified
 
 ## AEO rubric (9 criteria)
 

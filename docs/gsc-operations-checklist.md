@@ -2,7 +2,7 @@
 
 **Last updated:** 2027-01-02 (PT)  
 **Live verify:** `npm run check:seo-all` (www)  
-**5xx evidence (optional attachment for Validate fix):** latest `docs/seo-evidence/sitemap-health-*-post-pass30.csv` (**80** URLs, **0×5xx**), or `npm run report:sitemap-health -- https://www.yourdivorcerealtor.com docs/seo-evidence/sitemap-health-$(date +%Y-%m-%d)-post-pass30.csv`.
+**5xx evidence (optional attachment for Validate fix):** `docs/seo-evidence/sitemap-health-2027-01-09-post-pass38-prod.csv` (**81** URLs, **0×5xx** on prod `37c792d`), or regenerate via `npm run report:sitemap-health`.
 
 ## After each `main` SEO pass
 
