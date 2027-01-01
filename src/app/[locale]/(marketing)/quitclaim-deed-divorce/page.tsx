@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -23,8 +23,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Quitclaim Deed in Divorce Transactions | Dr. Jan Duffy',
-    description: 'Quitclaim transfers title—not the mortgage. Call Dr. Jan Duffy in Las Vegas to pair deed recording with refinance or sale timing.',
+    title: 'Quitclaim Deed in Divorce | Las Vegas (2027)',
+    description: 'Quitclaim transfers title—not the mortgage. Call (702) 500-1955 to pair deed recording with refinance or sale timing.',
     keywords: 'quitclaim deed divorce, transfer property divorce, divorce property transfer',
     alternates: { canonical, languages },
   };
@@ -50,7 +50,7 @@ export default async function QuitclaimDeed(props: IQuitclaimProps) {
     'Expert guidance for quitclaim deeds in divorce. Transfer ownership correctly with professional assistance.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(quitclaimFaqs);
   const serviceSchema = generateServiceSchema(
@@ -67,7 +67,7 @@ export default async function QuitclaimDeed(props: IQuitclaimProps) {
         heroSubhead="Transfer Ownership Correctly"
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>What is a quitclaim deed in a Las Vegas divorce?</h2>

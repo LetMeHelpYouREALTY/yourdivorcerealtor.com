@@ -5,7 +5,7 @@ import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { RealScoutCondoListings } from '@/components/widgets/RealScoutCondoListings';
 import { RealScoutFamilyHomes } from '@/components/widgets/RealScoutFamilyHomes';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -25,8 +25,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Buying a Home After Divorce in Las Vegas | Dr. Jan Duffy',
-    description: 'Post-divorce mortgages hinge on new income, alimony, and settlement timing. Call Dr. Jan Duffy in Las Vegas when you are ready to qualify and search again.',
+    title: 'Buying a Home After Divorce | Las Vegas (2027)',
+    description: 'Post-divorce mortgages hinge on income, support orders, and settlement timing. Call (702) 500-1955 when you are ready to qualify and search again.',
     keywords: 'buying home after divorce, post divorce home purchase, las vegas divorce home buying',
     alternates: { canonical, languages },
   };
@@ -52,7 +52,7 @@ export default async function BuyingAfterDivorce(props: IBuyingProps) {
     'Expert guidance for buying a home after divorce in Las Vegas. Your fresh start awaits with specialized support for post-divorce home buying.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(buyingFaqs);
   const serviceSchema = generateServiceSchema(
@@ -70,7 +70,7 @@ export default async function BuyingAfterDivorce(props: IBuyingProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>Can you buy a home after divorce in Las Vegas?</h2>

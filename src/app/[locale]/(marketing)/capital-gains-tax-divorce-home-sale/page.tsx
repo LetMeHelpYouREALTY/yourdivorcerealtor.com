@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -21,8 +21,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Capital Gains Tax Divorce Home Sale | Tax Guide Nevada | Dr. Jan Duffy',
-    description: 'Federal capital gains rules still apply on Las Vegas divorce sales—Nevada has no state income tax. Call Dr. Jan Duffy to align closing date with your CPA plan.',
+    title: 'Capital Gains Tax on Divorce Home Sale | Nevada (2027)',
+    description: 'Federal capital gains still apply on Las Vegas divorce sales—no Nevada state income tax. Call (702) 500-1955 to align closing with your CPA plan.',
     keywords: 'capital gains tax divorce home sale, divorce home sale taxes Nevada, capital gains tax divorce, home sale tax divorce',
     alternates: { canonical, languages },
   };
@@ -48,7 +48,7 @@ export default async function CapitalGainsTaxDivorceHomeSale(props: PageProps) {
     'Complete guide to capital gains tax on divorce home sale. IRS rules, exemptions, and Nevada-specific considerations. Minimize taxes when selling your home during divorce.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(capitalGainsFaqs);
   const serviceSchema = generateServiceSchema(
@@ -66,7 +66,7 @@ export default async function CapitalGainsTaxDivorceHomeSale(props: PageProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>How does capital gains tax work on a Nevada divorce home sale?</h2>
