@@ -22,6 +22,11 @@ const PATH_LASTMOD: Record<string, string> = {
   '/divorce-net-proceeds-calculator': '2027-01-01',
   '/splitting-house-proceeds-divorce': '2027-01-01',
   '/remove-spouse-from-mortgage-after-divorce': '2027-01-01',
+  '/divorce-realtor-summerlin': '2027-01-01',
+  '/divorce-realtor-henderson': '2027-01-01',
+  '/divorce-realtor-centennial-hills': '2027-01-01',
+  '/divorce-realtor-paradise': '2027-01-01',
+  '/divorce-realtor-enterprise': '2027-01-01',
 };
 
 /**
