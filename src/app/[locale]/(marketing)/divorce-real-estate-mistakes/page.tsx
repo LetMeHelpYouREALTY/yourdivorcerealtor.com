@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
-
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-real-estate-mistakes';
 
@@ -21,7 +23,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Divorce Real Estate Mistakes to Avoid | Dr. Jan Duffy',
-    description: 'Common divorce real estate mistakes and how to avoid them. Learn from others\' experiences and protect your interests.',
+    description:
+      'Avoid costly Las Vegas divorce real estate mistakes—timing, valuation, and dual approvals. Call Dr. Jan Duffy for neutral guidance before you list or sign.',
     keywords: 'divorce real estate mistakes, property division mistakes, divorce home sale mistakes',
     alternates: { canonical, languages },
   };
@@ -32,13 +35,26 @@ export default async function MistakesToAvoid(props: IMistakesProps) {
   setRequestLocale(locale);
 
   const currentPath = '/divorce-real-estate-mistakes';
+  const mistakesFaqs = [
+    {
+      question: 'What is the biggest divorce real estate mistake in Nevada?',
+      answer:
+        'Delaying a neutral valuation often leads to unfair buyout numbers or rushed listings. Document comps and net proceeds early with Dr. Jan Duffy before settlement talks intensify.',
+    },
+    {
+      question: 'Can one spouse list the home without the other in Clark County?',
+      answer:
+        'Both titled owners usually must sign listing agreements unless a court order authorizes one spouse. Listing without cooperation can stall MLS marketing and invite legal disputes.',
+    },
+  ];
   const articleSchema = generateArticleSchema(
     'Divorce Real Estate Mistakes to Avoid',
     'Common divorce real estate mistakes and how to avoid them. Learn from others\' experiences and protect your interests.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(mistakesFaqs);
   const serviceSchema = generateServiceSchema(
     'Divorce Real Estate Mistakes Guide Services',
     'Common divorce real estate mistakes and how to avoid them. Learn from others\' experiences and protect your interests.',
@@ -47,15 +63,32 @@ export default async function MistakesToAvoid(props: IMistakesProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Divorce Real Estate Mistakes to Avoid"
         heroSubhead="Learn from Others' Experiences"
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
+        showHomeValue
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>Divorce real estate mistakes Las Vegas homeowners make</h2>
+          <p>
+            Nevada divorces stall when spouses guess at value, skip net sheets, or list before signatures align. Review common errors here, then read
+            {' '}
+            <Link href="/divorce-real-estate-checklist" className="text-blue-600 underline hover:text-blue-700">
+              the divorce real estate checklist
+            </Link>
+            {' '}
+            or call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">
+              {SITE_PHONE_DISPLAY}
+            </a>
+            {' '}
+            for a confidential consult before you commit to a path.
+          </p>
           <h2>Common Divorce Real Estate Mistakes</h2>
           <p>
             Divorce real estate is complex, and mistakes can be costly. Understanding common mistakes helps you avoid them and protect your interests. Dr. Jan Duffy has seen many mistakes over the years and helps clients avoid them through education and expert guidance.

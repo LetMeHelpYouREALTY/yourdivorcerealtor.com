@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { RealScoutCondoListings } from '@/components/widgets/RealScoutCondoListings';
-import { RealScoutFamilyHomes } from '@/components/widgets/RealScoutFamilyHomes';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
-
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/emotional-guide-selling-divorce';
 
@@ -23,7 +23,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Emotional Guide to Selling Your Home in Divorce | Dr. Jan Duffy',
-    description: 'Emotional support and guidance for selling your home during divorce. Navigate the emotional challenges with compassion and expertise.',
+    description:
+      'Selling a Las Vegas home during divorce brings grief and logistics together. Dr. Jan Duffy offers compassionate, neutral guidance—call for a confidential consult.',
     keywords: 'emotional guide divorce, selling home emotions, divorce emotional support',
     alternates: { canonical, languages },
   };
@@ -34,13 +35,26 @@ export default async function EmotionalGuide(props: IEmotionalGuideProps) {
   setRequestLocale(locale);
 
   const currentPath = '/emotional-guide-selling-divorce';
+  const emotionalFaqs = [
+    {
+      question: 'Is it normal to feel grief when selling a marital home in divorce?',
+      answer:
+        'Yes. Many Clark County homeowners grieve memories tied to the property. Dr. Jan Duffy keeps communication neutral and practical so emotions do not derail MLS timelines or negotiations.',
+    },
+    {
+      question: 'How can we reduce conflict during showings and move-out?',
+      answer:
+        'Agree on showing windows, lockbox rules, and personal property removal in writing with counsel. A divorce-focused realtor coordinates schedules so neither spouse is surprised by market activity.',
+    },
+  ];
   const articleSchema = generateArticleSchema(
     'Emotional Guide to Selling Your Home in Divorce',
     'Emotional support and guidance for selling your home during divorce. Navigate the emotional challenges with compassion and expertise.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(emotionalFaqs);
   const serviceSchema = generateServiceSchema(
     'Emotional Support Services',
     'Emotional support and guidance for selling your home during divorce. Navigate the emotional challenges with compassion and expertise.',
@@ -49,15 +63,34 @@ export default async function EmotionalGuide(props: IEmotionalGuideProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Emotional Guide to Selling Your Home in Divorce"
         heroSubhead="Navigating the Emotional Journey"
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
+        showHomeValue
+        showCondoListings
+        showFamilyHomes
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>Emotional realities of selling a Nevada marital home</h2>
+          <p>
+            Listing in Las Vegas or Henderson can surface grief, anger, and fatigue on top of court deadlines. Pair emotional planning with
+            {' '}
+            <Link href="/selling-home-during-divorce" className="text-blue-600 underline hover:text-blue-700">
+              selling during divorce basics
+            </Link>
+            {' '}
+            or call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">
+              {SITE_PHONE_DISPLAY}
+            </a>
+            {' '}
+            for compassionate, neutral listing support.
+          </p>
           <h2>Understanding the Emotional Journey</h2>
           <p>
             Selling your home during divorce is more than a financial transaction—it's an emotional journey. Your home represents memories, family life, and a chapter that's closing. Understanding and navigating these emotions is essential for moving forward. Dr. Jan Duffy provides compassionate guidance that acknowledges the emotional challenges while helping you make practical decisions.
@@ -124,8 +157,6 @@ export default async function EmotionalGuide(props: IEmotionalGuideProps) {
           </p>
         </div>
       </DivorcePageTemplate>
-      <RealScoutCondoListings />
-      <RealScoutFamilyHomes />
     </>
   );
 }

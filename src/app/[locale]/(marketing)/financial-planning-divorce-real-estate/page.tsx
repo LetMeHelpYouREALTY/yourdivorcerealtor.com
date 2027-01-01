@@ -1,17 +1,16 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { RealScoutCondoListings } from '@/components/widgets/RealScoutCondoListings';
-import { RealScoutFamilyHomes } from '@/components/widgets/RealScoutFamilyHomes';
-import { RealScoutHomeValue } from '@/components/widgets/RealScoutHomeValue';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
-
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type IFinancialPlanningProps = {
   params: Promise<{ locale: string }>;
@@ -24,7 +23,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Financial Planning for Divorce Real Estate | Dr. Jan Duffy',
-    description: 'Expert financial planning guidance for divorce real estate. Understand financial implications and plan for your future.',
+    description:
+      'Plan Las Vegas divorce real estate costs, net proceeds, and tax timing before you list or buy out. Call Dr. Jan Duffy for valuation-backed financial guidance.',
     keywords: 'financial planning divorce, divorce real estate finances, property division finances',
     alternates: { canonical, languages },
   };
@@ -35,13 +35,26 @@ export default async function FinancialPlanning(props: IFinancialPlanningProps) 
   setRequestLocale(locale);
 
   const currentPath = '/financial-planning-divorce-real-estate';
+  const financialFaqs = [
+    {
+      question: 'What costs should I budget before selling a home in divorce?',
+      answer:
+        'Include commissions, Clark County closing costs, repairs, staging, and mortgage payoff when estimating net proceeds. Dr. Jan Duffy provides net sheets spouses and attorneys can use in negotiation.',
+    },
+    {
+      question: 'How does keeping the marital home affect post-divorce cash flow?',
+      answer:
+        'Retaining the home means mortgage, taxes, insurance, and maintenance on one income. Compare buyout math and rental alternatives with a neutral valuation before you sign settlement terms.',
+    },
+  ];
   const articleSchema = generateArticleSchema(
     'Financial Planning for Divorce Real Estate',
     'Expert financial planning guidance for divorce real estate. Understand financial implications and plan for your future.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(financialFaqs);
   const serviceSchema = generateServiceSchema(
     'Financial Planning Services',
     'Expert financial planning guidance for divorce real estate. Understand financial implications and plan for your future.',
@@ -50,15 +63,39 @@ export default async function FinancialPlanning(props: IFinancialPlanningProps) 
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Financial Planning for Divorce Real Estate"
         heroSubhead="Plan for Your Financial Future"
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
+        showHomeValue
+        showCondoListings
+        showFamilyHomes
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>Financial planning for Nevada divorce home decisions</h2>
+          <p>
+            Clark County sales hinge on net proceeds, not list price alone—factor payoff, closing costs, and tax timing before you choose sell or buyout. Pair this overview with
+            {' '}
+            <Link href="/divorce-net-proceeds-calculator" className="text-blue-600 underline hover:text-blue-700">
+              net proceeds planning
+            </Link>
+            {' '}
+            and
+            {' '}
+            <Link href="/divorce-home-sale-taxes-nevada" className="text-blue-600 underline hover:text-blue-700">
+              Nevada sale tax basics
+            </Link>
+            , or call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">
+              {SITE_PHONE_DISPLAY}
+            </a>
+            {' '}
+            for a confidential valuation.
+          </p>
           <h2>Financial Planning for Divorce Real Estate</h2>
           <p>
             Divorce real estate decisions have significant financial implications that affect your future. Understanding these implications and planning accordingly is essential for protecting your financial well-being. Dr. Jan Duffy provides financial planning guidance that helps you understand costs, plan for expenses, and make decisions that support your long-term financial health.
@@ -120,9 +157,6 @@ export default async function FinancialPlanning(props: IFinancialPlanningProps) 
           </p>
         </div>
       </DivorcePageTemplate>
-      <RealScoutHomeValue />
-      <RealScoutCondoListings />
-      <RealScoutFamilyHomes />
     </>
   );
 }
