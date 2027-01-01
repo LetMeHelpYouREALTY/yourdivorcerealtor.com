@@ -1,7 +1,7 @@
 # SEO / AEO status — yourdivorcerealtor.com
 
 **Updated:** 2027-01-02 (PT)  
-**Production checks:** `origin/main` **`4404a87`** (pass 27). **www** promoted to **`3923510`** (pass 25) on 2027-01-02 PT — `/api/build-info` live; **`check:seo-all` fails** only on `/divorce-property-division` `(2027)` title until pass 27 deploy **`5968b66`** promotes. See `docs/gsc-operations-checklist.md` §0.
+**Production checks:** `npm run check:seo-all` — **green on www** (2027-01-02 PT). Live `/api/build-info` **`0f4be8c`** (`dpl_6knoo2`); `origin/main` **`585aef9`** (docs-only lag OK). Pass 27 CTR `(2027)` gate on all 13 GSC paths + homepage.
 
 ## AEO rubric (9 criteria)
 
