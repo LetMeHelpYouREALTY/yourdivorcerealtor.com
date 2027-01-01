@@ -1,0 +1,23 @@
+
+> gsc:indexing-batch
+> bash scripts/print-gsc-indexing-batch.sh
+
+# GSC indexing batch — https://www.yourdivorcerealtor.com
+# 2027-01-01T11:18Z UTC
+
+- [ ] https://www.yourdivorcerealtor.com/can-i-sell-my-house-during-divorce (live HTTP 200)
+- [ ] https://www.yourdivorcerealtor.com/how-to-sell-house-during-divorce (live HTTP 200)
+- [ ] https://www.yourdivorcerealtor.com/divorce-home-valuation (live HTTP 200)
+- [ ] https://www.yourdivorcerealtor.com/certified-divorce-real-estate-expert (live HTTP 200)
+- [ ] https://www.yourdivorcerealtor.com/community-property-divorce-house (live HTTP 200)
+- [ ] https://www.yourdivorcerealtor.com/selling-home-during-divorce (live HTTP 200)
+- [ ] https://www.yourdivorcerealtor.com/divorce-settlement-options (live HTTP 200)
+- [ ] https://www.yourdivorcerealtor.com/divorce-buyout-options (live HTTP 200)
+- [ ] https://www.yourdivorcerealtor.com/what-to-do-with-house-in-divorce (live HTTP 200)
+- [ ] https://www.yourdivorcerealtor.com/selling-house-during-divorce-nevada-guide (live HTTP 200)
+- [ ] https://www.yourdivorcerealtor.com/divorce-real-estate-guide (live HTTP 200)
+- [ ] https://www.yourdivorcerealtor.com/divorce-appraisal-services (live HTTP 200)
+- [ ] https://www.yourdivorcerealtor.com/divorce-property-division (live HTTP 200)
+- [ ] https://www.yourdivorcerealtor.com/divorce-real-estate-agent-las-vegas (live HTTP 200)
+
+Search Console → URL Inspection → paste each URL → Request indexing if eligible.
