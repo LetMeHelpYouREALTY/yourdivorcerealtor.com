@@ -46,6 +46,7 @@
     "report:sitemap-health": "bash scripts/report-sitemap-health.sh",
     "probe:gsc-drilldown": "bash scripts/probe-gsc-drilldown-urls.sh",
     "gsc:indexing-batch": "bash scripts/print-gsc-indexing-batch.sh",
+    "gsc:handoff": "bash scripts/print-gsc-handoff.sh",
     "seo:manual-checklist": "bash scripts/print-seo-manual-checklist.sh",
     "commit": "commit",
     "test": "vitest run",

@@ -29,7 +29,7 @@
 
 ## Manual-only checklist (do these; no agent passes left)
 
-Run: **`npm run seo:manual-checklist`**
+Run: **`npm run seo:manual-checklist`** · GSC paste list: **`npm run gsc:handoff`**
 
 1. **Vercel** — `npm run seo:manual-checklist` (deploy OK when production SHA is **ancestor** of `origin/main` — docs-only tips do not require redeploy).
 2. **GBP + listings** — Execute every box in `docs/gbp-entity-audit-checklist.md` (fixes wrong numbers in AI Overviews).
