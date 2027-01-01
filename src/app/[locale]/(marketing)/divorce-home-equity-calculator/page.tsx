@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -23,8 +23,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Home Equity Calculator Las Vegas | Dr. Jan Duffy',
-    description: 'Estimate marital equity: value minus mortgage and liens, then split per Nevada rules. Call Dr. Jan Duffy in Las Vegas for a verified valuation before mediation.',
+    title: 'Divorce Home Equity Calculator | Las Vegas (2027)',
+    description: 'Estimate marital equity: value minus mortgage and liens, then split per Nevada rules. Call (702) 500-1955 for a verified valuation before mediation.',
     keywords: 'divorce home equity calculator, home equity calculator divorce, calculate equity divorce',
     alternates: { canonical, languages },
   };
@@ -50,7 +50,7 @@ export default async function HomeEquityCalculator(props: IEquityCalculatorProps
     'Calculate your home equity for divorce property division. Understand your equity position with expert Las Vegas guidance.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(equityFaqs);
   const serviceSchema = generateServiceSchema(
@@ -68,7 +68,7 @@ export default async function HomeEquityCalculator(props: IEquityCalculatorProps
         heroSubhead="Know Your Equity Position"
         showHomeValue
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>How do you calculate home equity in a Las Vegas divorce?</h2>

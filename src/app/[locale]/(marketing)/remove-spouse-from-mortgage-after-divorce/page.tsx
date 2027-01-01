@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -21,8 +21,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Remove Spouse from Mortgage After Divorce | Refinancing Guide | Dr. Jan Duffy',
-    description: 'A quitclaim deed does not remove mortgage liability—you need a refinance or sale. Call Dr. Jan Duffy in Las Vegas to coordinate timing with your Nevada decree.',
+    title: 'Remove Spouse from Mortgage | Nevada Divorce (2027)',
+    description: 'A quitclaim deed does not remove mortgage liability—you need a refinance or sale. Call (702) 500-1955 to coordinate timing with your Nevada decree.',
     keywords: 'remove spouse from mortgage after divorce, refinance house after divorce, remove name from mortgage divorce, divorce mortgage refinancing',
     alternates: { canonical, languages },
   };
@@ -48,7 +48,7 @@ export default async function RemoveSpouseFromMortgageAfterDivorce(props: PagePr
     'Complete guide to removing spouse from mortgage after divorce. Refinancing process, lender requirements, quitclaim deeds, and credit protection.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(mortgageFaqs);
   const serviceSchema = generateServiceSchema(
@@ -66,7 +66,7 @@ export default async function RemoveSpouseFromMortgageAfterDivorce(props: PagePr
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>How do you remove a spouse from the mortgage after divorce?</h2>

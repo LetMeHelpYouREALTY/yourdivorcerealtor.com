@@ -4,24 +4,12 @@ set -euo pipefail
 
 BASE="${1:-https://www.yourdivorcerealtor.com}"
 
-PATHS=(
-  /can-i-sell-my-house-during-divorce
-  /how-to-sell-house-during-divorce
-  /divorce-home-valuation
-  /certified-divorce-real-estate-expert
-  /community-property-divorce-house
-  /selling-home-during-divorce
-  /divorce-settlement-options
-  /divorce-buyout-options
-  /what-to-do-with-house-in-divorce
-  /selling-house-during-divorce-nevada-guide
-  /divorce-real-estate-guide
-  /divorce-appraisal-services
-  /divorce-property-division
-)
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck source=gsc-priority-paths.sh
+source "$ROOT/scripts/gsc-priority-paths.sh"
 
 fail=0
-for path in "${PATHS[@]}"; do
+for path in "${GSC_PRIORITY_PATHS[@]}"; do
   c=$(curl -s -o /dev/null -w "%{http_code}" "${BASE}${path}")
   echo "${c} ${path}"
   if [ "$c" != "200" ]; then

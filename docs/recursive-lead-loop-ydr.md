@@ -19,7 +19,7 @@
 | `check:marketing-nap` | No hardcoded street in pages |
 | `check:gsc-priority-meta` | Phone in meta description on 13 priority URLs |
 | `check:seo-aeo` | robots, llms, junk 410, sitemap 200 |
-| `probe-*` | Canonicals, legacy paths, indexing URLs |
+| `probe-*` | Canonicals, legacy paths, indexing URLs, **live** phone on priority HTML |
 
 ## Rubric
 

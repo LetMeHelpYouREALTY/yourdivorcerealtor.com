@@ -4,7 +4,7 @@
  */
 /** Only URLs with a verified editorial change get lastmod (Google / Vercel guidance). */
 const PATH_LASTMOD: Record<string, string> = {
-  '/': '2027-01-01',
+  '/': '2027-01-02',
   '/divorce-home-valuation': '2027-01-02',
   '/can-i-sell-my-house-during-divorce': '2027-01-02',
   '/how-to-sell-house-during-divorce': '2027-01-02',
@@ -18,10 +18,10 @@ const PATH_LASTMOD: Record<string, string> = {
   '/divorce-home-sale-taxes-nevada': '2027-01-01',
   '/divorce-appraisal-services': '2027-01-02',
   '/one-spouse-wont-sell-house-divorce': '2027-01-02',
-  '/divorce-home-equity-calculator': '2027-01-01',
-  '/divorce-net-proceeds-calculator': '2027-01-01',
+  '/divorce-home-equity-calculator': '2027-01-02',
+  '/divorce-net-proceeds-calculator': '2027-01-02',
   '/splitting-house-proceeds-divorce': '2027-01-02',
-  '/remove-spouse-from-mortgage-after-divorce': '2027-01-01',
+  '/remove-spouse-from-mortgage-after-divorce': '2027-01-02',
   '/divorce-real-estate-expert-witness': '2027-01-01',
   '/what-to-do-with-house-in-divorce': '2027-01-02',
   '/buying-home-after-divorce': '2027-01-01',
@@ -30,8 +30,8 @@ const PATH_LASTMOD: Record<string, string> = {
   '/divorce-property-division': '2027-01-02',
   '/divorce-home-equity-split': '2027-01-02',
   '/capital-gains-tax-divorce-home-sale': '2027-01-01',
-  '/divorce-and-mortgage': '2027-01-01',
-  '/refinancing-after-divorce': '2027-01-01',
+  '/divorce-and-mortgage': '2027-01-02',
+  '/refinancing-after-divorce': '2027-01-02',
   '/divorce-realtor-summerlin': '2027-01-01',
   '/divorce-realtor-henderson': '2027-01-01',
   '/divorce-realtor-centennial-hills': '2027-01-01',

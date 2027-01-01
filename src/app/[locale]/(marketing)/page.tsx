@@ -120,7 +120,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
     alternates: { canonical, languages },
     openGraph: {
       title: 'Luxury Divorce Real Estate Agent Las Vegas | Dr. Jan Duffy',
-      description: 'Confidential guidance for high-value Las Vegas homes when divorce requires a clean, discreet real estate path.',
+      description:
+        'Las Vegas divorce real estate: sales, buyouts, valuations. Call (702) 500-1955 for a confidential consult.',
       type: 'website',
       url: canonical,
       siteName,
@@ -129,7 +130,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
     twitter: {
       card: 'summary_large_image',
       title: 'Luxury Divorce Real Estate Agent Las Vegas | Dr. Jan Duffy',
-      description: 'Confidential guidance for high-value Las Vegas homes when divorce requires a clean, discreet real estate path.',
+      description:
+        'Las Vegas divorce real estate: sales, buyouts, valuations. Call (702) 500-1955 for a confidential consult.',
     },
   };
 }
