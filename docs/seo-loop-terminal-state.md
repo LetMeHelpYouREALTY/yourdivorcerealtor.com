@@ -1,6 +1,6 @@
 # SEO / GEO / AEO loop — terminal state (repo exhausted)
 
-**Updated:** 2027-01-01 (PT) · **`main`:** `787f538` · **Prod verified:** `c46d402` — `npm run check:seo-all` **green** (all 14 GSC extractable + agent landing + llms pass-36)
+**Updated:** 2027-01-01 (PT) · **`main`:** `008603d` · **Production:** `787f538` — `npm run check:seo-all` **green** (14 GSC extractables, agent landing, llms pass-36, 81-url sitemap **0×5xx**)
 
 ## Verdict
 
