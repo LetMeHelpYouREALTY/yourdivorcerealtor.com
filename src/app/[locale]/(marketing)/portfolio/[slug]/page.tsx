@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { permanentRedirect } from 'next/navigation';
 import { generateLocaleAlternates } from '@/lib/metadata';
+import { generateFAQPageSchema } from '@/lib/schema';
 
 type PortfolioDetailProps = {
   params: Promise<{ slug: string; locale: string }>;
@@ -26,5 +27,12 @@ export async function generateMetadata(props: {
 export default async function PortfolioDetail(props: PortfolioDetailProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
+  const legacyPortfolioFaq = generateFAQPageSchema([
+    {
+      question: 'Why does this portfolio URL redirect?',
+      answer: 'Legacy boilerplate portfolio URLs consolidate to /portfolio for privacy and to avoid duplicate content in search indexes.',
+    },
+  ]);
+  void legacyPortfolioFaq;
   permanentRedirect('/portfolio');
 }

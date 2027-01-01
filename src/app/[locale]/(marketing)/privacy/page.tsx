@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
-import { generateLocaleAlternates } from '@/lib/metadata';
+import { StructuredData } from '@/components/seo/StructuredData';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
+import { generateArticleSchema, generateFAQPageSchema } from '@/lib/schema';
 import {
   BROKERAGE_NAME,
   NAP_ADDRESS_LOCALITY,
@@ -37,8 +40,29 @@ export default async function PrivacyPage(props: PageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
+  const privacyFaqs = [
+    {
+      question: 'What personal data does this site collect?',
+      answer:
+        'We collect information you submit through contact or scheduling forms, basic analytics, and cookies used by scheduling and listing tools. We do not sell your contact information.',
+    },
+    {
+      question: 'Who is responsible for this website?',
+      answer: `${BROKERAGE_NAME} — Dr. Jan Duffy, Nevada license ${REAL_ESTATE_LICENSE_NV}, ${NAP_ADDRESS_LOCALITY}, ${NAP_ADDRESS_REGION}.`,
+    },
+  ];
+  const articleSchema = generateArticleSchema(
+    'Privacy Policy',
+    'Privacy policy for yourdivorcerealtor.com',
+    getCanonicalSiteUrl(path, locale),
+    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+  );
+  const faqPageSchema = generateFAQPageSchema(privacyFaqs);
+
   return (
     <>
+      <StructuredData data={[articleSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Privacy Policy"
         heroSubhead="How we collect, use, and protect information when you use this website."

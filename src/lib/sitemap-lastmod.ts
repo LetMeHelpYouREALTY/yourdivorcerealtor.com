@@ -62,6 +62,13 @@ const PATH_LASTMOD: Record<string, string> = {
   '/divorce-home-staging': '2027-01-01',
   '/emotional-guide-selling-divorce': '2027-01-01',
   '/divorce-mediator-resources': '2027-01-01',
+  '/about': '2027-01-01',
+  '/sitemap': '2027-01-01',
+  '/privacy': '2027-01-01',
+  '/terms': '2027-01-01',
+  '/sell': '2027-01-01',
+  '/homes': '2027-01-01',
+  '/portfolio': '2027-01-01',
 };
 
 /**

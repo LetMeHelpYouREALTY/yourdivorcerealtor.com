@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
+import { StructuredData } from '@/components/seo/StructuredData';
 import { VisibleNapBlock } from '@/components/seo/VisibleNapBlock';
 import { generateLocaleAlternates } from '@/lib/metadata';
+import { generateFAQPageSchema, generateServiceSchema } from '@/lib/schema';
 import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type SellPageProps = {
@@ -27,10 +29,41 @@ export default async function SellPage(props: SellPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
+  const sellFaqs = [
+    {
+      question: 'Does Dr. Jan Duffy offer instant cash offers for divorce sales?',
+      answer:
+        'No—listings follow MLS marketing with neutral guidance for both spouses, not iBuyer-style instant offers that skip valuation and attorney review.',
+    },
+    {
+      question: 'How do I start selling during divorce in Las Vegas?',
+      answer: `Schedule a confidential consult online or call ${SITE_PHONE_DISPLAY} to review equity, court timelines, and listing options.`,
+    },
+  ];
+  const faqPageSchema = generateFAQPageSchema(sellFaqs);
+  const serviceSchema = generateServiceSchema(
+    'Sell During Divorce',
+    'Listing support for divorcing homeowners in Las Vegas and Henderson.',
+    ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
+  );
+
   return (
     <>
+      <StructuredData data={[serviceSchema, faqPageSchema]} />
       <div className="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl">
+          <h2 className="mb-3 text-lg font-semibold text-gray-900">
+            How do I list a home during divorce in Las Vegas?
+          </h2>
+          <p className="mb-6 text-gray-700">
+            Start with a neutral valuation, confirm who must sign, and align MLS dates with your decree. Dr. Jan Duffy is not an iBuyer—call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="font-semibold text-blue-600 hover:underline">
+              {SITE_PHONE_DISPLAY}
+            </a>
+            {' '}
+            before you pick a list price.
+          </p>
           <h1 className="mb-6 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
             Sell Your Home During Divorce
           </h1>

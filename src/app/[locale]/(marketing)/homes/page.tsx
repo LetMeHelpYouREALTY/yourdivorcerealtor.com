@@ -3,8 +3,10 @@ import type { PageProps } from '@/types';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
+import { StructuredData } from '@/components/seo/StructuredData';
 import { VisibleNapBlock } from '@/components/seo/VisibleNapBlock';
 import { generateLocaleAlternates } from '@/lib/metadata';
+import { generateFAQPageSchema, generateServiceSchema } from '@/lib/schema';
 import {
   BROKERAGE_NAME,
   REAL_ESTATE_LICENSE_NV,
@@ -29,10 +31,41 @@ export default async function HomesPage(props: PageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
+  const homesFaqs = [
+    {
+      question: 'Where are the live MLS search widgets?',
+      answer:
+        'Interactive RealScout search and valuation tools are on the homepage. This hub links divorce-specific inventory guides by city.',
+    },
+    {
+      question: 'Can Dr. Jan Duffy set up a divorce-timed home search?',
+      answer: `Yes—call ${SITE_PHONE_DISPLAY} to align MLS alerts with settlement dates, budget after equity split, and lender pre-approval.`,
+    },
+  ];
+  const faqPageSchema = generateFAQPageSchema(homesFaqs);
+  const serviceSchema = generateServiceSchema(
+    'Homes Search During Divorce',
+    'Divorce-focused home search resources for Las Vegas Valley clients.',
+    ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
+  );
+
   return (
     <>
+      <StructuredData data={[serviceSchema, faqPageSchema]} />
       <div className="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl">
+          <h2 className="mb-3 text-lg font-semibold text-gray-900">
+            Where do I search homes during a Las Vegas divorce?
+          </h2>
+          <p className="mb-6 text-gray-700">
+            Use the homepage widgets for live MLS data, then these city guides for divorce timing and equity context—or call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="font-semibold text-blue-600 hover:underline">
+              {SITE_PHONE_DISPLAY}
+            </a>
+            {' '}
+            for a curated search.
+          </p>
           <h1 className="mb-4 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
             Homes for Sale — Las Vegas Area
           </h1>

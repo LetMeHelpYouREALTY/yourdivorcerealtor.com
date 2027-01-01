@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
-import { generateLocaleAlternates, siteUrl } from '@/lib/metadata';
+import { StructuredData } from '@/components/seo/StructuredData';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { generateLocaleAlternates, getCanonicalSiteUrl, siteUrl } from '@/lib/metadata';
+import { generateArticleSchema, generateFAQPageSchema } from '@/lib/schema';
 import {
   BROKERAGE_NAME,
   NAP_ADDRESS_LOCALITY,
@@ -105,9 +108,28 @@ export default async function SitemapHtmlPage(props: PageProps) {
   setRequestLocale(locale);
 
   const xmlUrl = `${siteUrl}/sitemap.xml`;
+  const sitemapFaqs = [
+    {
+      question: 'Where is the XML sitemap for this site?',
+      answer: `Search engines should use ${xmlUrl}. This HTML page is a human-readable index of core divorce real estate topics and community pages.`,
+    },
+    {
+      question: 'How do I contact Dr. Jan Duffy from this sitemap?',
+      answer: `Call ${SITE_PHONE_DISPLAY} or use the contact page for a confidential Las Vegas divorce real estate consultation.`,
+    },
+  ];
+  const articleSchema = generateArticleSchema(
+    'HTML Sitemap',
+    'Human-readable sitemap for yourdivorcerealtor.com',
+    getCanonicalSiteUrl(path, locale),
+    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+  );
+  const faqPageSchema = generateFAQPageSchema(sitemapFaqs);
 
   return (
     <>
+      <StructuredData data={[articleSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Site map"
         heroSubhead="Quick links to key pages on this site. For search engines, use the XML sitemap."
@@ -116,6 +138,16 @@ export default async function SitemapHtmlPage(props: PageProps) {
         showRelatedLinks={false}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>How do I browse divorce real estate pages on this site?</h2>
+          <p>
+            Use the core links and community lists below for Las Vegas Valley divorce listing help, or open the XML sitemap for crawlers. Call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">
+              {SITE_PHONE_DISPLAY}
+            </a>
+            {' '}
+            if you need a page you do not see here.
+          </p>
           <p>
             <strong>XML sitemap (for Google and other crawlers):</strong>
             {' '}

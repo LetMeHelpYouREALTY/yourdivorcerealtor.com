@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
-import { generateLocaleAlternates } from '@/lib/metadata';
+import { StructuredData } from '@/components/seo/StructuredData';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
+import { generateArticleSchema, generateFAQPageSchema } from '@/lib/schema';
 import {
   BROKERAGE_NAME,
   NAP_ADDRESS_LOCALITY,
@@ -37,8 +40,30 @@ export default async function TermsPage(props: PageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
+  const termsFaqs = [
+    {
+      question: 'Is information on this site legal advice?',
+      answer:
+        'No—content is educational. Consult a Nevada family law attorney for legal advice; Dr. Jan Duffy provides real estate services, not legal representation.',
+    },
+    {
+      question: 'How are MLS listings displayed?',
+      answer:
+        'Listing data is provided by participating MLSs and may not be reproduced without permission. This site displays required disclaimers and attribution on search widgets.',
+    },
+  ];
+  const articleSchema = generateArticleSchema(
+    'Terms of Use',
+    'Terms of use for yourdivorcerealtor.com',
+    getCanonicalSiteUrl(path, locale),
+    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+  );
+  const faqPageSchema = generateFAQPageSchema(termsFaqs);
+
   return (
     <>
+      <StructuredData data={[articleSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Terms of Use"
         heroSubhead="Rules and disclaimers for using this website and working with our team."
