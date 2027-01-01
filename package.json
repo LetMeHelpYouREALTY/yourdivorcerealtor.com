@@ -35,7 +35,7 @@
     "check:marketing-nap": "bash scripts/check-marketing-hardcoded-nap.sh",
     "check:gsc-priority-meta": "bash scripts/check-gsc-priority-meta.sh",
     "check:marketing-meta-phone": "bash scripts/check-marketing-meta-phone.sh",
-    "check:seo-all": "npm run check:marketing-faq && npm run check:marketing-phone && npm run check:marketing-nap && npm run check:gsc-priority-meta && npm run check:marketing-meta-phone && npm run check:seo-aeo && bash scripts/probe-sitemap-canonicals.sh && bash scripts/probe-canonical-variants.sh && bash scripts/probe-legacy-gsc-paths.sh && bash scripts/probe-gsc-indexing-urls.sh && bash scripts/probe-gsc-priority-live-meta.sh && bash scripts/probe-gsc-priority-titles.sh && bash scripts/probe-marketing-live-meta-sample.sh && bash scripts/probe-ctr-hub-titles.sh",
+    "check:seo-all": "bash scripts/probe-production-sha.sh && npm run check:marketing-faq && npm run check:marketing-phone && npm run check:marketing-nap && npm run check:gsc-priority-meta && npm run check:marketing-meta-phone && npm run check:seo-aeo && bash scripts/probe-sitemap-canonicals.sh && bash scripts/probe-canonical-variants.sh && bash scripts/probe-legacy-gsc-paths.sh && bash scripts/probe-gsc-indexing-urls.sh && bash scripts/probe-gsc-priority-live-meta.sh && bash scripts/probe-gsc-priority-titles.sh && bash scripts/probe-marketing-live-meta-sample.sh && bash scripts/probe-ctr-hub-titles.sh",
     "report:sitemap-health": "bash scripts/report-sitemap-health.sh",
     "commit": "commit",
     "test": "vitest run",
