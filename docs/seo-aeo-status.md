@@ -19,6 +19,13 @@
 
 **Effective score:** 8/9 + documented waiver on #7.
 
+## Goal completion blockers (cannot close loop without)
+
+1. **GSC Performance export** after ~14 days on `main` ≥ `e1fe815` — prove CTR/clicks moved off 0.07% baseline.
+2. **Coverage drilldown spreadsheets** for Server error (5xx) and Duplicate canonical — URL-level fixes or Validate fix confirmation.
+3. **Manual indexing** — see project doc `gsc-indexing-request-list.md`.
+4. **AEO #7** — AggregateRating omitted by policy (Google self-serving review markup); effective **8/9** unless GBP-verified third-party rating is added without fabrication.
+
 ## GSC (export 2027-01-01)
 
 - CTR baseline **0.07%**; top impressions on sell-during-divorce URLs — title/meta passes 4–7 on `main`.
