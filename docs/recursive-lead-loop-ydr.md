@@ -15,7 +15,7 @@
 | 27b | `0f4be8c` | Pin Node **22.x** (Vercel + `package.json`); deploy recovery docs |
 | 28 | `90a1506` | `ExtractableAnswerBlock` + `extractableLead` on all 13 GSC paths; `check:gsc-priority-extractable-lead` |
 | 29 | `7da9c39` | Extractable lead on all **DivorcePageTemplate** marketing routes (~72); `check:marketing-extractable-lead` |
-| 30 | (ship) | Homepage + `/communities` `ExtractableAnswerBlock`; `check:hub-extractable-lead` |
+| 30 | `4649967` | Homepage + `/communities` `ExtractableAnswerBlock`; `check:hub-extractable-lead` |
 
 ## Each pass on `main`
 
