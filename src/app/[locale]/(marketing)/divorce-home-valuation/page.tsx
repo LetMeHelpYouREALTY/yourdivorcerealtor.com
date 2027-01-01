@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -25,7 +25,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Divorce Appraisal Las Vegas | Home Valuation (2027)',
-    description: 'Divorce appraisal Las Vegas: neutral home value, equity math, and court-ready notes for division. Free estimate on this page or call (702) 500-1955.',
+    description: 'Divorce appraisal Las Vegas: neutral home value, equity math, and court-ready notes for property division. Free estimate on this page or call (702) 500-1955.',
     keywords: 'divorce appraisal las vegas, divorce home valuation Las Vegas, divorce home valuation, home valuation divorce, las vegas divorce home value, divorce home equity calculator',
     alternates: { canonical, languages },
   };
@@ -56,7 +56,7 @@ export default async function HomeValuation(props: IValuationProps) {
     'Divorce appraisal in Las Vegas: neutral home valuation, equity calculation, and court-ready reports for property division.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(valuationFaqs);
   const serviceSchema = generateServiceSchema(
@@ -74,7 +74,7 @@ export default async function HomeValuation(props: IValuationProps) {
         currentPath={currentPath}
         showHomeValue
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>Divorce appraisal in Las Vegas: what you need first</h2>

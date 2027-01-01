@@ -28,7 +28,7 @@
 
 ## GSC (export 2027-01-01)
 
-- CTR baseline **0.07%**; pass 8 (2027-01-02 PT) retargets top queries on `/can-i-sell-*` and `/how-to-sell-*` titles + `lastmod`; re-export Performance ~14 days after deploy.
+- CTR baseline **0.07%**; passes 8–9 (2027-01-02 PT) retarget top GSC URLs (sell/how-to, valuation, CDRE, community property, settlement) + `lastmod`; re-export Performance ~14 days after deploy.
 - **32×5xx:** live sitemap + probe **0** 5xx (2027-01-01 curl). URL-level GSC list still needed to validate remediation.
 - **12 duplicate canonical / 29 robots blocked:** need drilldown export; intentional blocks documented in project `gsc-blockers-ydr-2027-01-01.md`.
 
