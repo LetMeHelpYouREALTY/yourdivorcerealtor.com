@@ -3,6 +3,8 @@
 **Use when:** Coverage shows *Crawled – currently not indexed* or after a CTR/metadata pass on `main`.  
 **How:** Search Console → **URL Inspection** → enter each URL → **Request indexing** (English `www` only).
 
+**Live status checklist:** `npm run gsc:indexing-batch` (prints each URL with current HTTP code).
+
 | # | URL | Why |
 |---|-----|-----|
 | 1 | https://www.yourdivorcerealtor.com/can-i-sell-my-house-during-divorce | Top GSC impressions (0-click) |

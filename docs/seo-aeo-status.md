@@ -1,7 +1,7 @@
 # SEO / AEO status — yourdivorcerealtor.com
 
 **Updated:** 2027-01-05 (PT)  
-**Production checks:** `npm run check:seo-all` on **`origin/main`** — run after deploy. Target SHA **`3d81e70`** (passes 31–32: live extractable probe all 13 GSC URLs, priority canonical probe, optional drilldown CSV gate). Pass **30** hub / **29** template / **28** GSC lead blocks.
+**Production checks:** `npm run check:seo-all` — **green on www** (2027-01-05 PT). Live `/api/build-info` **`43d6ed1`** (`origin/main`). Passes 31–32: live extractable + GSC canonical probes; pass 33: `gsc:indexing-batch`.
 
 ## AEO rubric (9 criteria)
 

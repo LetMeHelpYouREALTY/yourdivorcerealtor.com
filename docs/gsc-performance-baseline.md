@@ -14,7 +14,7 @@
 
 After CTR/metadata passes on `main` stabilize (~**14 days** from last pass), export Search results again and compare CTR and clicks to this table.
 
-**Suggested re-export:** no earlier than **2027-01-16 (PT)** — after passes 22–32 (CTR titles, meta phone, extractable leads 28–30) have been on production for two weeks. Log results in a new row below this baseline (do not overwrite 0.07%).
+**Suggested re-export:** no earlier than **2027-01-16 (PT)** — after passes 22–33 on production ≥14 days. Log the next row in `gsc-performance-log.md` (do not overwrite 0.07% here).
 
 ## Top impression URLs (0-click at baseline)
 
