@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -23,9 +23,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Summerlin Divorce Realtor | Divorce Realtor Summerlin | Dr. Jan Duffy',
+    title: 'Summerlin Divorce Realtor | Las Vegas (2027)',
     description:
-      'Summerlin divorce realtor for valuations, buyouts, and MLS listings. Neutral process, court-order timelines—call Dr. Jan Duffy in Las Vegas to plan your sale.',
+      'Summerlin neutral divorce listing and buyout help—village comps, MLS timing, and equity clarity. Dr. Jan Duffy: (702) 500-1955.',
     keywords: 'divorce realtor Summerlin, Summerlin divorce realtor, Summerlin divorce home sale, divorce real estate Summerlin, divorce realtor Summerlin Las Vegas',
     alternates: { canonical, languages },
   };
@@ -58,7 +58,7 @@ export default async function Summerlin(props: ISummerlinProps) {
     'Divorce realtor services for Summerlin homeowners: valuation, MLS listing, and buyouts during Nevada property division.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(summerlinFaqs);
   return (
@@ -72,7 +72,7 @@ export default async function Summerlin(props: ISummerlinProps) {
         showFamilyHomes
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>Who helps with divorce home sales in Summerlin?</h2>

@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -23,9 +23,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'North Las Vegas Divorce Realtor | Divorce Home Sale North Las Vegas | Dr. Jan Duffy',
+    title: 'North Las Vegas Divorce Realtor | Las Vegas (2027)',
     description:
-      'North Las Vegas divorce realtor for valuations, MLS listings, and buyouts. Call Dr. Jan Duffy to align sale dates with your Nevada property split.',
+      'North Las Vegas neutral divorce listing and buyout help—local comps, MLS timing, and equity clarity. Dr. Jan Duffy: (702) 500-1955.',
     keywords: 'divorce home sale North Las Vegas, North Las Vegas divorce realtor, divorce realtor North Las Vegas, North Las Vegas divorce real estate, divorce real estate agent North Las Vegas',
     alternates: { canonical, languages },
   };
@@ -58,7 +58,7 @@ export default async function NorthLasVegas(props: INorthLasVegasProps) {
     'Divorce real estate services for North Las Vegas homeowners.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(northLasVegasFaqs);
   return (
@@ -71,7 +71,7 @@ export default async function NorthLasVegas(props: INorthLasVegasProps) {
         showFamilyHomes
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>Who handles divorce home sales in North Las Vegas?</h2>
