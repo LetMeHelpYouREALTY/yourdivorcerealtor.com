@@ -44,7 +44,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   return {
     title: 'Specialized Services for Divorcing Homeowners | Dr. Jan Duffy — Las Vegas',
     description:
-      'Comprehensive divorce real estate services in Las Vegas: valuation, equity analysis, neutral listing process, buyout and refinancing help, court-related support, and collaboration with attorneys and mediators.',
+      'Las Vegas divorce real estate services: valuation, neutral listings, buyouts, court-order sales. Call (702) 500-1955 for a confidential consult.',
     keywords:
       'divorce real estate services, divorce property services, las vegas divorce realtor services, divorce home valuation, buyout assistance',
     alternates: { canonical, languages },

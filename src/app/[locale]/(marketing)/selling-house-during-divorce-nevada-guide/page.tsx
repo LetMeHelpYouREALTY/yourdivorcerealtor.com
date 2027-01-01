@@ -20,9 +20,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Selling House During Divorce Nevada | Ultimate Guide | Dr. Jan Duffy',
+    title: 'Selling House During Divorce Nevada | 2027 Guide',
     description:
-      'Nevada community property, court-ordered sales, and MLS timing for divorce home sales. Call Dr. Jan Duffy in Las Vegas to plan your listing before mediation.',
+      'Nevada divorce home sales: community property, court orders, MLS timing in Las Vegas. Plan before mediation—call (702) 500-1955.',
     keywords: 'selling house during divorce Nevada, Nevada divorce home sale, divorce property division Nevada, Nevada community property divorce',
     alternates: { canonical, languages },
   };

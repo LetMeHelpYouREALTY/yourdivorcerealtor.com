@@ -12,6 +12,7 @@ import {
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type ISellingProps = {
   params: Promise<{ locale: string }>;
@@ -23,8 +24,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Selling House During Divorce | Las Vegas Specialist | Dr. Jan Duffy',
-    description: 'Selling house during divorce in Las Vegas: neutral listing, court-order compliance, and equity split. Free value tools + step-by-step help from Dr. Jan Duffy.',
+    title: 'Selling House During Divorce Las Vegas | Neutral Listing',
+    description: 'Selling house during divorce in Las Vegas: court-order compliance, neutral MLS marketing, equity split. Free value widget or call (702) 500-1955.',
     keywords: 'selling house during divorce Las Vegas, selling house during divorce, how to sell house during divorce, divorce home sale, las vegas divorce home sale, selling marital home divorce',
     alternates: { canonical, languages },
   };
@@ -93,6 +94,9 @@ export default async function SellingDuringDivorce(props: ISellingProps) {
             and
             {' '}
             <Link href="/how-to-sell-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">how to sell step by step</Link>
+            —or call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
             .
           </p>
 

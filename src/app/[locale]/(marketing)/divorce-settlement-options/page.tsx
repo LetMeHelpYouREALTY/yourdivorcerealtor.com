@@ -23,8 +23,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce House Settlement Options | Las Vegas | Dr. Jan Duffy',
-    description: 'Divorce house settlement options in Las Vegas: sell and split, buyout, co-own, or refinance. Compare paths with Dr. Jan Duffy before you sign.',
+    title: 'Divorce House Settlement Options Las Vegas | Compare Paths',
+    description: 'Divorce house settlement: sell and split, buyout, co-own, or refinance in Las Vegas. Neutral comparison—schedule or call (702) 500-1955.',
     keywords: 'divorce settlement options, divorce real estate options, property settlement divorce',
     alternates: { canonical, languages },
   };
