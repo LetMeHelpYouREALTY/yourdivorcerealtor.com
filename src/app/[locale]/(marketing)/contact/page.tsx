@@ -51,8 +51,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Schedule Your Divorce Real Estate Consultation | Contact Dr. Jan Duffy',
-    description: 'Schedule a confidential consultation with Dr. Jan Duffy, your Las Vegas divorce real estate specialist. It\'s never too early to discuss your options.',
+    title: 'Contact Divorce Realtor Las Vegas | Confidential Consult',
+    description: 'Schedule a confidential divorce real estate consult in Las Vegas—home valuation, sell vs. buyout, court-ordered sales. Call (702) 500-1955 or book online.',
     keywords: 'divorce realtor consultation, contact divorce realtor las vegas, schedule divorce real estate consultation',
     alternates: { canonical, languages },
   };
