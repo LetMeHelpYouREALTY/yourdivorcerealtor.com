@@ -22,7 +22,7 @@
 | Duplicate without user-selected canonical | 12 | Coverage → drilldown spreadsheet |
 | Blocked by robots.txt | 29 | Drilldown (confirm intentional) |
 
-Upload new spreadsheets to Project uploads for agent URL-level fixes.
+Upload drilldown CSVs to `docs/seo-evidence/` as `gsc-drilldown-5xx-*.csv` / `gsc-drilldown-duplicate-canonical-*.csv` (see `UPLOAD-GSC-DRILLDOWN.md`), then `npm run probe:gsc-drilldown`.
 
 ## Intentional non-index URLs
 

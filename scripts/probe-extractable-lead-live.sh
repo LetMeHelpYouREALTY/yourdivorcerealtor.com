@@ -32,8 +32,7 @@ check_page() {
 check_page "/" "What does a Las Vegas divorce real estate specialist do?"
 check_page "/communities" "Does Dr. Jan Duffy serve all Las Vegas Valley communities"
 
-# Sample GSC priority pages (full set covered by source gates).
-for path in "${GSC_PRIORITY_PATHS[@]:0:3}"; do
+for path in "${GSC_PRIORITY_PATHS[@]}"; do
   curl -sL "${BASE}${path}" -o "$tmp"
   if ! grep -q 'not-prose mb-10' "$tmp"; then
     echo "FAIL missing extractable wrapper on ${path}" >&2
