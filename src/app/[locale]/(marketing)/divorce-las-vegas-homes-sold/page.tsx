@@ -100,6 +100,13 @@ export default async function DivorceLasVegasHomesSoldPage(props: PageProps) {
             secondaryLabel="Start with a private valuation"
           />
 
+          <p>
+            Recent closed sales near your address set realistic list prices for settlement talks—not national averages. Dr. Jan Duffy prepares comps and net sheets in Las Vegas; start by calling
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">{SITE_PHONE_DISPLAY}</a>
+            .
+          </p>
+
           <h2>What a divorce-ready sold package includes</h2>
           <p>
             Request closed-sale comps from Dr. Jan Duffy (S.0197614.LLC), Berkshire Hathaway HomeServices Nevada Properties, at 601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155. Call

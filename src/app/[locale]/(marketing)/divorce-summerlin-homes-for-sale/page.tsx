@@ -115,6 +115,9 @@ export default async function DivorceSummerlinHomesForSalePage(props: PageProps)
             and
             {' '}
             <Link href="/selling-home-during-divorce" className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">selling a home during divorce</Link>
+            —or call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">{SITE_PHONE_DISPLAY}</a>
             .
           </p>
 

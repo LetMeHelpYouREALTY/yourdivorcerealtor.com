@@ -86,6 +86,14 @@ export default async function DivorceRecordsLasVegasPage(props: PageProps) {
             often mix public curiosity with closing requirements. Dr. Jan Duffy is a real estate agent, not a court clerk or attorney. Official records requests go through Clark County court channels and/or your lawyer.
           </p>
 
+          <h2>What title needs vs. court divorce records</h2>
+          <p>
+            Escrow usually needs decree pages or settlement excerpts that control signatures and proceeds—not a full public case browse. Dr. Jan Duffy coordinates the listing and closing side in Las Vegas; your attorney supplies court documents. For real estate help (not record retrieval), call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            .
+          </p>
+
           <h2>Official places to start (not this website)</h2>
           <p>
             Once you have decree pages that control the house, Dr. Jan Duffy (S.0197614.LLC) handles the real estate side—not court filings. Berkshire Hathaway HomeServices Nevada Properties, 601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155. Call
