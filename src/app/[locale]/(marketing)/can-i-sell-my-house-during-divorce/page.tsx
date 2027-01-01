@@ -21,8 +21,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Can I Sell My House During Divorce? | Nevada Guide | Dr. Jan Duffy',
-    description: 'Yes—in most Nevada divorces you can sell the marital home with both spouses’ agreement or court approval. Timing, title, and proceeds explained for Las Vegas homeowners.',
+    title: 'Can I Sell My House During Divorce? Nevada Rules (2027)',
+    description: 'Yes—most Nevada divorces allow selling the marital home with agreement or court approval. Las Vegas steps for title, timing, proceeds, and when to call (702) 500-1955.',
     keywords: 'can I sell my house during divorce, selling house during divorce, selling house during divorce legal, divorce home sale requirements, sell house before divorce final',
     alternates: { canonical, languages },
   };
