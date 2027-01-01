@@ -16,7 +16,7 @@ import { PainPoints } from '@/components/divorce/PainPoints';
 import { WhySpecialist } from '@/components/divorce/WhySpecialist';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { LazyWhenVisible } from '@/components/shared/LazyWhenVisible';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -113,13 +113,13 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates('/', locale);
   return {
-    title: 'Luxury Divorce Real Estate Agent Las Vegas | Dr. Jan Duffy',
+    title: 'Luxury Divorce Real Estate Agent Las Vegas (2027) | Dr. Jan Duffy',
     description:
       'Las Vegas divorce real estate: home sales, buyouts, and Nevada property division. Confidential valuations and neutral MLS work—call (702) 500-1955.',
     keywords: 'luxury divorce real estate Las Vegas, divorce realtor Summerlin, high net worth divorce home sale, divorce realtor near me, Dr. Jan Duffy, property division divorce Henderson',
     alternates: { canonical, languages },
     openGraph: {
-      title: 'Luxury Divorce Real Estate Agent Las Vegas | Dr. Jan Duffy',
+      title: 'Luxury Divorce Real Estate Agent Las Vegas (2027) | Dr. Jan Duffy',
       description:
         'Las Vegas divorce real estate: sales, buyouts, valuations. Call (702) 500-1955 for a confidential consult.',
       type: 'website',
@@ -129,7 +129,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Luxury Divorce Real Estate Agent Las Vegas | Dr. Jan Duffy',
+      title: 'Luxury Divorce Real Estate Agent Las Vegas (2027) | Dr. Jan Duffy',
       description:
         'Las Vegas divorce real estate: sales, buyouts, valuations. Call (702) 500-1955 for a confidential consult.',
     },
@@ -166,7 +166,7 @@ export default async function Index(props: PageProps) {
     'Confidential divorce real estate for Las Vegas and Henderson—home sales, buyouts, and Nevada property division.',
     getCanonicalSiteUrl('/', locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(homeFaqs);
 

@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl, siteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -23,7 +23,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Real Estate Guide Las Vegas | Sell, Buyout, Split',
+    title: 'Divorce Real Estate Guide Las Vegas (2027) | Sell, Buyout, Split',
     description: 'Las Vegas divorce real estate hub: valuation, selling during divorce, buyouts, and Nevada property division. Start here or call (702) 500-1955.',
     keywords: 'divorce real estate guide, complete guide divorce property, las vegas divorce guide',
     alternates: { canonical, languages },
@@ -40,7 +40,7 @@ export default async function CompleteGuide(props: IGuideProps) {
     'Comprehensive guide to divorce real estate in Las Vegas. Everything you need to know about property division, home sales, and fresh starts.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const guideFaqs = [
     {
@@ -79,7 +79,7 @@ export default async function CompleteGuide(props: IGuideProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>Divorce real estate guide for Las Vegas homeowners</h2>
