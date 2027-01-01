@@ -5,11 +5,15 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { generateLocaleAlternates } from '@/lib/metadata';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
+  generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-home-sale-timeline';
 
@@ -18,7 +22,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'How Long to Sell House in Divorce | Divorce Home Sale Timeline | Dr. Jan Duffy',
-    description: 'Complete timeline guide: How long to sell house in divorce. Average timeframes, factors affecting timeline, and what to expect at each stage. Expert guidance from Las Vegas.',
+    description: 'Las Vegas divorce listings often need 60–120 days on market plus escrow. Call Dr. Jan Duffy to map prep, DOM, and court deadlines.',
     keywords: 'how long to sell house in divorce, divorce home sale timeline, selling house divorce timeline, how long does it take to sell house divorce',
     alternates: { canonical, languages },
   };
@@ -29,6 +33,24 @@ export default async function DivorceHomeSaleTimeline(props: PageProps) {
   setRequestLocale(locale);
 
   const currentPath = '/divorce-home-sale-timeline';
+  const homeSaleTimelineFaqs = [
+    {
+      question: 'How long does it take to sell a house during divorce in Las Vegas?',
+      answer: 'Prep can take a few weeks, marketing often runs 30–60 days depending on price and condition, and escrow adds roughly 30–45 days unless cash or court pressure shortens it.',
+    },
+    {
+      question: 'Do court orders change the sale timeline?',
+      answer: 'Yes—judges may set list-by dates, automatic price reductions, and days-on-market caps that override a typical seasonal market pace.',
+    },
+  ];
+  const articleSchema = generateArticleSchema(
+    'How Long to Sell House in Divorce: Complete Timeline Guide',
+    'Complete timeline guide for selling a house during divorce in Las Vegas.',
+    getCanonicalSiteUrl(currentPath, locale),
+    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+  );
+  const faqPageSchema = generateFAQPageSchema(homeSaleTimelineFaqs);
   const serviceSchema = generateServiceSchema(
     'Divorce Home Sale Timeline Services',
     'Complete timeline guide: How long to sell house in divorce. Average timeframes, factors affecting timeline, and what to expect at each stage.',
@@ -37,14 +59,29 @@ export default async function DivorceHomeSaleTimeline(props: PageProps) {
 
   return (
     <>
-      <StructuredData data={[serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="How Long to Sell House in Divorce: Complete Timeline Guide"
         heroSubhead="Know What to Expect and When"
         showHomeValue
         currentPath={currentPath}
+        datePublished={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>How long does a divorce home sale take in Las Vegas?</h2>
+          <p>
+            Expect weeks for prep, one to two months of marketing for well-priced homes, then roughly 30–45 days in escrow unless your decree sets faster deadlines. Read
+            {' '}
+            <Link href="/divorce-real-estate-timeline" className="text-blue-600 underline hover:text-blue-700">overall divorce real estate timing</Link>
+            {' '}
+            and call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            for a schedule with Dr. Jan Duffy.
+          </p>
+
           <h2>Understanding the Divorce Home Sale Timeline</h2>
           <p>
             One of the most common questions about selling a house during divorce is "How long will it take?" The timeline varies based on market conditions, property specifics, court orders, and other factors. This guide helps you understand typical timeframes and what affects your specific timeline.

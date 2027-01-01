@@ -3,13 +3,15 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-listing-process';
 
@@ -22,7 +24,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'The Divorce Listing Process Explained | Dr. Jan Duffy',
-    description: 'Understand the specialized divorce listing process. Customized for divorce listings so problems are prevented.',
+    description: 'Dual-signature listings, neutral marketing, and decree-ready closing in Clark County. Call Dr. Jan Duffy to start your Las Vegas divorce sale.',
     keywords: 'divorce listing process, selling home divorce process, divorce real estate process',
     alternates: { canonical, languages },
   };
@@ -33,13 +35,24 @@ export default async function ListingProcess(props: IListingProcessProps) {
   setRequestLocale(locale);
 
   const currentPath = '/divorce-listing-process';
+  const listingFaqs = [
+    {
+      question: 'How is a divorce listing different in Las Vegas?',
+      answer: 'Both spouses or counsel must authorize marketing, disclosures, and offers. The broker documents communication, sets neutral showing rules, and aligns escrow instructions with the decree before going live.',
+    },
+    {
+      question: 'When do we pick the list price?',
+      answer: 'After a shared valuation or appraisal and a review of court-ordered price bands. Dr. Jan Duffy recommends pricing to measurable comps, not unresolved negotiation numbers.',
+    },
+  ];
   const articleSchema = generateArticleSchema(
     'The Divorce Listing Process Explained',
     'Understand the specialized divorce listing process. Customized for divorce listings so problems are prevented.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(listingFaqs);
   const serviceSchema = generateServiceSchema(
     'Divorce Listing Process Services',
     'Specialized divorce listing process customized for divorce transactions. Prevents problems and ensures smooth execution.',
@@ -48,16 +61,29 @@ export default async function ListingProcess(props: IListingProcessProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="The Divorce Listing Process Explained"
         heroSubhead="Customized for Divorce Listings"
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>What is the divorce listing process in Las Vegas?</h2>
+          <p>
+            Counsel clears authority to list, both parties approve pricing and signatures, then marketing runs on a neutral schedule until escrow matches the decree. See
+            {' '}
+            <Link href="/how-to-sell-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">how to sell during divorce</Link>
+            {' '}
+            and call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            to open your Clark County listing with Dr. Jan Duffy.
+          </p>
+
           <h2>Why Divorce Listing Process is Different</h2>
           <p>
             Traditional real estate listing processes don't work for divorce transactions. Divorce involves emotional dynamics, legal considerations, and coordination requirements that standard processes don't address. Dr. Jan Duffy's divorce listing process is customized specifically for divorce situations, preventing problems before they arise and ensuring smooth execution.

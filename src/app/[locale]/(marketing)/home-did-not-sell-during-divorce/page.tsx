@@ -5,13 +5,15 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/home-did-not-sell-during-divorce';
 
@@ -33,13 +35,24 @@ export default async function HomeDidNotSellDuringDivorce(props: PageProps) {
   setRequestLocale(locale);
 
   const currentPath = '/home-did-not-sell-during-divorce';
+  const relistFaqs = [
+    {
+      question: 'Why do divorce listings expire in Las Vegas?',
+      answer: 'Common causes are price set for negotiation not buyers, poor communication between spouses, limited showing access, and marketing that hides condition issues buyers discover in person.',
+    },
+    {
+      question: 'Can a court force a relist after an expired listing?',
+      answer: 'Family courts may order a new list price, broker, or timeline if the decree deadline is at risk. Document showing activity and feedback for your attorney.',
+    },
+  ];
   const articleSchema = generateArticleSchema(
     'What to Do When Your Home Didn’t Sell During Divorce',
     'Relist your Las Vegas divorce property with a pricing, marketing, and negotiation plan that keeps the decree on track.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(relistFaqs);
   const serviceSchema = generateServiceSchema(
     'Divorce Expired Listing Rescue',
     'Expert relaunch strategy for divorce listings that failed to sell the first time.',
@@ -48,16 +61,29 @@ export default async function HomeDidNotSellDuringDivorce(props: PageProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Home Didn’t Sell During Divorce? Relaunch With Confidence"
         heroSubhead="Specialized strategy for expired or withdrawn divorce listings"
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>What if the marital home did not sell during divorce?</h2>
+          <p>
+            Audit price, photos, showing feedback, and decree deadlines, then relaunch with neutral communication and comp-based pricing. Review
+            {' '}
+            <Link href="/divorce-listing-process" className="text-blue-600 underline hover:text-blue-700">the divorce listing relaunch process</Link>
+            {' '}
+            and call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            so Dr. Jan Duffy resets your Las Vegas marketing plan.
+          </p>
+
           <h2>Why Divorce Listings Fail the First Time</h2>
           <p>
             Divorce listings fail for different reasons than traditional sales. Pricing is often set

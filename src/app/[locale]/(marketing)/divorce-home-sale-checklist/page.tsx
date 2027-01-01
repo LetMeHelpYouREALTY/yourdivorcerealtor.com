@@ -5,11 +5,15 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { generateLocaleAlternates } from '@/lib/metadata';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
+  generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-home-sale-checklist';
 
@@ -18,7 +22,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Divorce Home Sale Checklist | Complete Step-by-Step Checklist | Dr. Jan Duffy',
-    description: 'Complete divorce home sale checklist. Step-by-step checklist for selling your home during divorce. Downloadable PDF option. Everything you need to know.',
+    description: 'Phase-by-phase Las Vegas divorce sale checklist from decision through closing. Call Dr. Jan Duffy to keep decree deadlines on track.',
     keywords: 'divorce home sale checklist, selling home divorce checklist, divorce property sale checklist, home sale during divorce checklist',
     alternates: { canonical, languages },
   };
@@ -29,6 +33,24 @@ export default async function DivorceHomeSaleChecklist(props: PageProps) {
   setRequestLocale(locale);
 
   const currentPath = '/divorce-home-sale-checklist';
+  const saleChecklistFaqs = [
+    {
+      question: 'What phases are in a divorce home sale checklist?',
+      answer: 'Planning and court clearance, preparation and marketing, contract negotiation with both spouses informed, then closing with decree-compliant disbursements.',
+    },
+    {
+      question: 'Do both spouses need to sign the listing agreement?',
+      answer: 'In Clark County both titled owners usually sign unless counsel provides alternate authority. Missing signatures delay MLS entry.',
+    },
+  ];
+  const articleSchema = generateArticleSchema(
+    'Divorce Home Sale Checklist: Complete Step-by-Step Guide',
+    'Complete divorce home sale checklist for Las Vegas. Step-by-step checklist for selling your home during divorce.',
+    getCanonicalSiteUrl(currentPath, locale),
+    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+  );
+  const faqPageSchema = generateFAQPageSchema(saleChecklistFaqs);
   const serviceSchema = generateServiceSchema(
     'Divorce Home Sale Checklist Services',
     'Complete divorce home sale checklist. Step-by-step checklist for selling your home during divorce. Downloadable PDF option. Everything you need to know.',
@@ -37,13 +59,29 @@ export default async function DivorceHomeSaleChecklist(props: PageProps) {
 
   return (
     <>
-      <StructuredData data={[serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Divorce Home Sale Checklist: Complete Step-by-Step Guide"
         heroSubhead="Stay Organized Throughout the Process"
+        showHomeValue
         currentPath={currentPath}
+        datePublished={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>What steps are on a divorce home sale checklist?</h2>
+          <p>
+            Clear authority to sell, prep and price the home, negotiate offers with counsel, then close with written disbursement instructions. Pair this list with the
+            {' '}
+            <Link href="/divorce-listing-process" className="text-blue-600 underline hover:text-blue-700">divorce listing process</Link>
+            {' '}
+            and call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            so Dr. Jan Duffy keeps your Las Vegas timeline on track.
+          </p>
+
           <h2>Your Complete Divorce Home Sale Checklist</h2>
           <p>
             Selling your home during divorce involves many steps. This comprehensive checklist helps you stay organized and ensures nothing is missed. Print this page or download it as a reference throughout your sale process.
