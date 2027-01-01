@@ -26,12 +26,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/sitemap', changeFrequency: 'monthly', priority: 0.3 },
   ];
 
-  const corePages = corePageDefs.map(({ path, changeFrequency, priority }) => ({
-    url: `${baseUrl}${path}`,
-    lastModified: lastModifiedForPath(path),
-    changeFrequency,
-    priority,
-  }));
+  const withOptionalLastMod = (
+    path: string,
+    entry: { changeFrequency: Freq; priority: number },
+  ) => {
+    const lastModified = lastModifiedForPath(path);
+    return {
+      url: `${baseUrl}${path}`,
+      ...entry,
+      ...(lastModified ? { lastModified } : {}),
+    };
+  };
+
+  const corePages = corePageDefs.map(({ path, changeFrequency, priority }) =>
+    withOptionalLastMod(path, { changeFrequency, priority }),
+  );
 
   // Process pages (high priority)
   const processPages = [
@@ -128,12 +137,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: number,
     changeFrequency: Freq = 'weekly',
   ) =>
-    paths.map(path => ({
-      url: `${baseUrl}${path}`,
-      lastModified: lastModifiedForPath(path),
-      changeFrequency,
-      priority,
-    }));
+    paths.map(path => withOptionalLastMod(path, { changeFrequency, priority }));
 
   return [
     ...corePages,

@@ -1,18 +1,22 @@
-import { CONTENT_LAST_UPDATED } from '@/lib/content-dates';
-
 /**
  * Per-path sitemap lastmod (YYYY-MM-DD). Falls back to CONTENT_LAST_UPDATED.
  * Update when a route gets a meaningful SEO/content pass.
  */
+/** Only URLs with a verified editorial change get lastmod (Google / Vercel guidance). */
 const PATH_LASTMOD: Record<string, string> = {
-  '/': CONTENT_LAST_UPDATED,
   '/divorce-home-valuation': '2027-01-01',
   '/can-i-sell-my-house-during-divorce': '2027-01-01',
   '/how-to-sell-house-during-divorce': '2027-01-01',
 };
 
-/** Resolve lastmod for sitemap entries — avoids uniform frozen dates across all URLs. */
-export function lastModifiedForPath(path: string): Date {
-  const dateOnly = PATH_LASTMOD[path] ?? CONTENT_LAST_UPDATED;
+/**
+ * Resolve lastmod when we have a content date; otherwise omit (better than a site-wide stamp).
+ * @see https://vercel.com/kb/fde/correct-lastmod-nextjs-sitemap
+ */
+export function lastModifiedForPath(path: string): Date | undefined {
+  const dateOnly = PATH_LASTMOD[path];
+  if (!dateOnly) {
+    return undefined;
+  }
   return new Date(`${dateOnly}T12:00:00.000Z`);
 }
