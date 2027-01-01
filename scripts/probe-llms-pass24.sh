@@ -15,4 +15,9 @@ fi
 for needle in about divorce-real-estate-checklist; do
   echo "$llms_body" | grep -q "$needle" || { echo "FAIL llms.txt missing $needle"; exit 1; }
 done
+if echo "$llms_body" | grep -q 'divorce-real-estate-agent-las-vegas'; then
+  echo "OK: llms.txt pass-36 agent landing citation line"
+else
+  echo "WARN: llms.txt missing divorce-real-estate-agent-las-vegas (deploy pass 36+)" >&2
+fi
 echo "OK: llms.txt pass-24 hub lines"
