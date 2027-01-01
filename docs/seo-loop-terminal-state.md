@@ -1,6 +1,8 @@
 # SEO / GEO / AEO loop — terminal state (repo exhausted)
 
-**Updated:** 2027-01-01 (PT) · **`main`:** `008603d` · **Production:** `787f538` — `npm run check:seo-all` **green** (14 GSC extractables, agent landing, llms pass-36, 81-url sitemap **0×5xx**)
+**Updated:** 2027-01-09 (PT) · **`main`:** `759894e`+ (pass **38** on branch; prod may lag) · **Production alias:** re-check `/api/build-info` vs `origin/main`
+
+**Vercel:** Ignored Build Step skips deploys when the latest commit changes only `**/*.md` — ship a non-doc commit (e.g. `content-dates`) after doc-only merges so pass 38 reaches www.
 
 ## Verdict
 
