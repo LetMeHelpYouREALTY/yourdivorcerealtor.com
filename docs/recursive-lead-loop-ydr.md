@@ -2,6 +2,13 @@
 
 **NAP:** `(702) 500-1955` — must match GBP (`src/lib/site-contact.ts`).
 
+## Recent passes
+
+| Pass | `main` | Notes |
+|------|--------|--------|
+| 22 | `9438910` | 28 routes meta phone + `check:marketing-meta-phone`; homepage/guide CTR |
+| 23 | `66c0fbe` | GSC Validate fix CSV `sitemap-health-2027-01-02-post-pass22.csv` |
+
 ## Each pass on `main`
 
 1. **Ship** — CTR title/description, extractable H2 answers, internal links, `lastmod` when content changes.
