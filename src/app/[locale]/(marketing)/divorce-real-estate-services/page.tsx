@@ -8,6 +8,7 @@ import {
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type IServicesProps = {
   params: Promise<{ locale: string }>;
@@ -76,7 +77,10 @@ export default async function Services(props: IServicesProps) {
         <article className="prose prose-lg prose-gray prose-headings:scroll-mt-24 prose-headings:font-bold prose-headings:text-gray-900 prose-h2:mt-12 prose-h2:text-balance prose-h2:text-2xl prose-h2:sm:text-3xl prose-h3:mt-8 prose-h3:text-xl prose-p:leading-relaxed max-w-none">
           <h2>Why Specialized Services Matter</h2>
           <p>
-            Traditional real estate processes don&apos;t work for divorce transactions. Divorce involves emotional dynamics, legal considerations, financial complexities, and often court involvement. Dr. Jan Duffy&apos;s specialized services address these unique challenges, ensuring smoother transactions and better outcomes for all parties involved.
+            Traditional real estate processes don&apos;t work for divorce transactions. Divorce involves emotional dynamics, legal considerations, financial complexities, and often court involvement. Dr. Jan Duffy&apos;s specialized services address these unique challenges, ensuring smoother transactions and better outcomes for all parties involved. Berkshire Hathaway HomeServices Nevada Properties, 601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155 —
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            .
           </p>
 
           <h2>Home Valuation and Equity Analysis</h2>

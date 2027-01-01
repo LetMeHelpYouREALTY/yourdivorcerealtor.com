@@ -10,6 +10,7 @@ import {
   generateFAQPageSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type IFAQProps = {
   params: Promise<{ locale: string }>;
@@ -106,7 +107,11 @@ export default async function FAQ(props: IFAQProps) {
           <div className="prose prose-lg mb-12">
             <h2>Common Questions About Divorce Real Estate</h2>
             <p>
-              Navigating divorce real estate raises many questions. Here are answers to the most common questions Dr. Jan Duffy receives from divorcing homeowners in Las Vegas. If you don't see your question here, schedule a consultation for personalized guidance.
+              Navigating divorce real estate raises many questions. Here are answers to the most common questions Dr. Jan Duffy receives from divorcing homeowners in Las Vegas. If you don't see your question here, call Dr. Jan Duffy at Berkshire Hathaway HomeServices Nevada Properties, 601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155 —
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              {' '}
+              — or schedule a consultation for personalized guidance.
             </p>
           </div>
 

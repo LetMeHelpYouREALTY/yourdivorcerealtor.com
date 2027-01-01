@@ -12,6 +12,7 @@ import {
   generateFAQPageSchema,
   generateServiceSchema,
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-henderson-homes-for-sale';
 const PAGE_UPDATED = '2026-12-01';
@@ -99,6 +100,13 @@ export default async function DivorceHendersonHomesForSalePage(props: PageProps)
           />
 
           <h2>Selling a Henderson home during divorce</h2>
+          <p>
+            Dr. Jan Duffy (S.0197614.LLC), Berkshire Hathaway HomeServices Nevada Properties, serves Henderson and Las Vegas from 601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155. Call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            for listing dates, comps, and escrow steps that match your decree.
+          </p>
           <p>
             Dual signatures, showing access, and escrow holdbacks matter as much as list price. Work through
             {' '}

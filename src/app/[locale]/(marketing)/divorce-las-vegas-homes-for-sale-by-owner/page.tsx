@@ -12,6 +12,7 @@ import {
   generateFAQPageSchema,
   generateServiceSchema,
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-las-vegas-homes-for-sale-by-owner';
 const PAGE_UPDATED = '2026-12-01';
@@ -100,6 +101,13 @@ export default async function DivorceLasVegasHomesFsboPage(props: PageProps) {
           />
 
           <h2>FSBO checklist for divorce sellers</h2>
+          <p>
+            Before you go FSBO, compare net proceeds with Dr. Jan Duffy at Berkshire Hathaway HomeServices Nevada Properties, 601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155 (license S.0197614.LLC). Reach her at
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            for a confidential FSBO-versus-MLS net sheet.
+          </p>
           <ol>
             <li>Written agreement (or order) on list price, repairs, and who pays what</li>
             <li>Both titled owners available to sign listing, disclosures, and closing docs</li>

@@ -12,6 +12,7 @@ import {
   generateFAQPageSchema,
   generateServiceSchema,
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-summerlin-homes-for-sale';
 const PAGE_UPDATED = '2026-12-01';
@@ -99,6 +100,13 @@ export default async function DivorceSummerlinHomesForSalePage(props: PageProps)
           />
 
           <h2>Selling a Summerlin home during divorce</h2>
+          <p>
+            Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties, lists Summerlin divorce sellers from 601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155. Call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            for village comps and listing dates aligned with your decree.
+          </p>
           <p>
             Both titled owners typically must sign listing and closing documents unless a court order says otherwise. A divorce-focused Summerlin listing covers village-level comps, showing rules that reduce conflict, and escrow instructions that match your decree. See
             {' '}

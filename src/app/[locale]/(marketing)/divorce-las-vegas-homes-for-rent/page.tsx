@@ -12,6 +12,7 @@ import {
   generateFAQPageSchema,
   generateServiceSchema,
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-las-vegas-homes-for-rent';
 const PAGE_UPDATED = '2026-12-01';
@@ -100,6 +101,13 @@ export default async function DivorceLasVegasHomesForRentPage(props: PageProps) 
           />
 
           <h2>When renting helps a divorce real estate plan</h2>
+          <p>
+            Dr. Jan Duffy (S.0197614.LLC), Berkshire Hathaway HomeServices Nevada Properties, helps align rental months with listing and purchase timelines in Las Vegas and Henderson. Office: 601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155. Call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-ink underline decoration-brass/50 underline-offset-2 hover:decoration-brass">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            to map rent versus sell before you sign a lease.
+          </p>
           <ul>
             <li>The marital home is listed and vacant homes show better or sell faster</li>
             <li>A buyout needs time for refinance approval</li>

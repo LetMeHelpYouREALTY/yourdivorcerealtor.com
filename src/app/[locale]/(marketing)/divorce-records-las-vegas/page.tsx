@@ -12,6 +12,7 @@ import {
   generateFAQPageSchema,
   generateServiceSchema,
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-records-las-vegas';
 const PAGE_UPDATED = '2026-12-01';
@@ -86,6 +87,13 @@ export default async function DivorceRecordsLasVegasPage(props: PageProps) {
           </p>
 
           <h2>Official places to start (not this website)</h2>
+          <p>
+            Once you have decree pages that control the house, Dr. Jan Duffy (S.0197614.LLC) handles the real estate side—not court filings. Berkshire Hathaway HomeServices Nevada Properties, 601 N. Pecos, Family Courts and Services Center, Las Vegas, NV 89155. Call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            for valuation or listing coordination.
+          </p>
           <ul>
             <li>
               <a href="https://www.clarkcountycourts.us/" className="text-blue-600 underline hover:text-blue-700" target="_blank" rel="noopener noreferrer">Clark County Courts</a>
