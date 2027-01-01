@@ -6,7 +6,13 @@ import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+import {
+  CONTENT_LAST_UPDATED,
+  CONTENT_SEO_PASS_2027_01_CTR,
+  CONTENT_SEO_PASS_2027_01_LEAD,
+  latestPassDate,
+  toSchemaDateTime,
+} from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -49,12 +55,14 @@ export default async function HowToSellHouseDuringDivorce(props: PageProps) {
     },
   ];
 
+  const dateModified = latestPassDate(CONTENT_SEO_PASS_2027_01_CTR, CONTENT_SEO_PASS_2027_01_LEAD);
+
   const articleSchema = generateArticleSchema(
     'How to Sell a House During Divorce | Las Vegas Guide',
     'How to sell a house during divorce in Las Vegas: valuation, court orders, listing, and proceeds.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_LEAD),
+    toSchemaDateTime(dateModified),
   );
   const faqPageSchema = generateFAQPageSchema(howToSellFaqs);
   const serviceSchema = generateServiceSchema(
@@ -70,7 +78,7 @@ export default async function HowToSellHouseDuringDivorce(props: PageProps) {
         h1="How to Sell a House During Divorce — Las Vegas"
         heroSubhead="Step-by-step from valuation to closing"
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_LEAD}
+        dateModified={dateModified}
         showHomeValue
         currentPath={currentPath}
         extractableLead={(

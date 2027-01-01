@@ -6,7 +6,7 @@ import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock'
 import { GoogleReviewsCta } from '@/components/seo/GoogleReviewsCta';
 import { StructuredData } from '@/components/seo/StructuredData';
 
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_AEO_REVIEWS, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -55,7 +55,7 @@ export default async function Testimonials(props: ITestimonialsProps) {
     'Success stories from Las Vegas families who worked with Dr. Jan Duffy for divorce real estate.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_AEO_REVIEWS),
   );
   const faqPageSchema = generateFAQPageSchema(testimonialsFaqs);
 
@@ -67,7 +67,7 @@ export default async function Testimonials(props: ITestimonialsProps) {
         heroSubhead="Real Stories from Real Families"
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        dateModified={CONTENT_SEO_PASS_2027_01_AEO_REVIEWS}
         extractableLead={(
           <ExtractableAnswerBlock heading="Are these divorce real estate testimonials from Las Vegas clients?">
             <p>

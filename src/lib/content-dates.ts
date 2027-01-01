@@ -49,3 +49,8 @@ export function formatBylineDate(iso: string): string {
 export function toSchemaDateTime(dateOnly: string): string {
   return `${dateOnly}T12:00:00-08:00`;
 }
+
+/** Use the newest YYYY-MM-DD stamp when a page was touched in multiple SEO passes. */
+export function latestPassDate(...dateOnlyStamps: string[]): string {
+  return [...dateOnlyStamps].sort().at(-1)!;
+}

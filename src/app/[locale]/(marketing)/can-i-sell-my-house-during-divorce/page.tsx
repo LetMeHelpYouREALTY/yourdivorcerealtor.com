@@ -6,7 +6,13 @@ import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+import {
+  CONTENT_LAST_UPDATED,
+  CONTENT_SEO_PASS_2027_01_CTR,
+  CONTENT_SEO_PASS_2027_01_LEAD,
+  latestPassDate,
+  toSchemaDateTime,
+} from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -50,12 +56,14 @@ export default async function CanISellMyHouseDuringDivorce(props: PageProps) {
     },
   ];
 
+  const dateModified = latestPassDate(CONTENT_SEO_PASS_2027_01_CTR, CONTENT_SEO_PASS_2027_01_LEAD);
+
   const articleSchema = generateArticleSchema(
     'Can I Sell My House During Divorce? Nevada Guide',
     'Yes—in most Nevada divorces you can sell the marital home with agreement or court approval. Learn requirements and next steps for Las Vegas homeowners.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_LEAD),
+    toSchemaDateTime(dateModified),
   );
   const faqPageSchema = generateFAQPageSchema(canSellFaqs);
   const serviceSchema = generateServiceSchema(
@@ -73,7 +81,7 @@ export default async function CanISellMyHouseDuringDivorce(props: PageProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_LEAD}
+        dateModified={dateModified}
         extractableLead={(
           <ExtractableAnswerBlock heading="Can I sell my house during divorce?">
             <p>

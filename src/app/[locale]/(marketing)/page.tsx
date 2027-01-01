@@ -20,6 +20,8 @@ import { LazyWhenVisible } from '@/components/shared/LazyWhenVisible';
 import {
   CONTENT_LAST_UPDATED,
   CONTENT_SEO_PASS_2027_01_CDRE_QUERY,
+  CONTENT_SEO_PASS_2027_01_CTR,
+  latestPassDate,
   toSchemaDateTime,
 } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
@@ -171,7 +173,7 @@ export default async function Index(props: PageProps) {
     'Confidential divorce real estate for Las Vegas and Henderson—home sales, buyouts, and Nevada property division.',
     getCanonicalSiteUrl('/', locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CDRE_QUERY),
+    toSchemaDateTime(latestPassDate(CONTENT_SEO_PASS_2027_01_CTR, CONTENT_SEO_PASS_2027_01_CDRE_QUERY)),
   );
   const faqPageSchema = generateFAQPageSchema(homeFaqs);
 

@@ -25,7 +25,7 @@ while IFS= read -r -d '' f; do
     echo "FAIL missing extractableLead: $f" >&2
     fail=1
   fi
-  if ! grep -qE 'CONTENT_SEO_PASS_2027_01_(LEAD|MARKETING_LEAD|CDRE_QUERY|AGENT_LANDING)' "$f"; then
+  if ! grep -qE 'CONTENT_SEO_PASS_2027_01_(LEAD|MARKETING_LEAD|CDRE_QUERY|AGENT_LANDING|AEO_REVIEWS)' "$f"; then
     echo "FAIL missing pass lead date constant: $f" >&2
     fail=1
   fi
