@@ -21,7 +21,7 @@
 | AEO rubric | **8/9** effective (#7 AggregateRating policy skip — `docs/seo-aeo-status.md`) |
 | Query / SERP ABC | `/divorce-real-estate-agent-las-vegas`, CDRE hub refresh, homepage CDRE copy, `llms.txt`, `docs/gbp-entity-audit-checklist.md` |
 | Live crawl | Prod sitemap **80** URLs, **0×5xx** — `docs/seo-evidence/sitemap-health-2027-01-01-post-pass36-prod.csv` (re-run after deploy catches `main`) |
-| Automation | `npm run check:seo-all` (local + production probes when deploy current) |
+| Automation | `npm run smoke:seo` (fast www + subset) · `npm run check:seo-all` (full) · `npm run seo:improve-loop` — see `docs/seo-recursive-improvement-loop.md` |
 
 **NAP note:** Thread goals may cite **702-222-1964**; site + schema use **500-1955** per GBP — do not change code without GBP alignment.
 

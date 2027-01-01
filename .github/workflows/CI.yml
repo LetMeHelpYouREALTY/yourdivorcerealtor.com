@@ -46,6 +46,26 @@ jobs:
             .next
           key: nextjs-build-${{ matrix.node-version }}-${{ github.sha }}
 
+  seo-smoke:
+    name: SEO smoke (production www)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js environment
+        uses: ./.github/actions/setup-project
+        with:
+          node-version: 22.x
+
+      - name: npm run smoke:seo
+        run: npm run smoke:seo
+        env:
+          BASE: https://www.yourdivorcerealtor.com
+
   static:
     strategy:
       matrix:
