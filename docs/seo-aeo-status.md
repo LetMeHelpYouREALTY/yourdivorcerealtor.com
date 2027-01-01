@@ -1,7 +1,7 @@
 # SEO / AEO status — yourdivorcerealtor.com
 
 **Updated:** 2027-01-02 (PT)  
-**Production checks:** `npm run check:seo-all` — **green on www** as of 2027-01-02 (PT) at Vercel `dpl_3voVpq8` (`148f5f7`); `main` may be ahead until pass 25 build promotes (`/api/build-info`).
+**Production checks:** `npm run check:seo-all` — **green on www** (2027-01-02 PT). Live alias at `/api/build-info` **`3923510`** (pass 25 `build-info`); `origin/main` **`6337296`** (pass 26: hardened `probe-production-sha.sh` rejects branch rollback / pre–pass-24 SHAs). Promote latest **main** production only (`docs/gsc-operations-checklist.md` §0).
 
 ## AEO rubric (9 criteria)
 

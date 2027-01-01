@@ -10,6 +10,7 @@
 | 23 | `66c0fbe` | GSC Validate fix CSV `sitemap-health-2027-01-02-post-pass22.csv` |
 | 24 | `148f5f7` | `llms.txt` about/checklist links; live probes for marketing phone + hub `(2027)` titles |
 | 25 | `3923510` | `/api/build-info` + `probe-production-sha.sh` (starts `check:seo-all`) |
+| 26 | `6337296` | SHA probe FAIL if prod is branch redeploy or older than pass 24; checklist §0 main-only promote |
 
 ## Each pass on `main`
 
