@@ -115,7 +115,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   return {
     title: 'Luxury Divorce Real Estate Agent Las Vegas | Dr. Jan Duffy',
     description:
-      'Las Vegas divorce real estate specialist for home sales, buyouts, and Nevada property division. Confidential valuations and neutral MLS coordination—call Dr. Jan Duffy to plan your next step.',
+      'Las Vegas divorce real estate: home sales, buyouts, and Nevada property division. Confidential valuations and neutral MLS work—call (702) 500-1955.',
     keywords: 'luxury divorce real estate Las Vegas, divorce realtor Summerlin, high net worth divorce home sale, divorce realtor near me, Dr. Jan Duffy, property division divorce Henderson',
     alternates: { canonical, languages },
     openGraph: {

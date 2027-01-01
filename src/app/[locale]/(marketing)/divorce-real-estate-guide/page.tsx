@@ -4,12 +4,12 @@ import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
-import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
+import { generateLocaleAlternates, getCanonicalSiteUrl, siteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
   generateFAQPageSchema,
   generateServiceSchema,
-
+  generateUrlItemListSchema,
 } from '@/lib/schema';
 import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
@@ -53,6 +53,13 @@ export default async function CompleteGuide(props: IGuideProps) {
     },
   ];
   const faqPageSchema = generateFAQPageSchema(guideFaqs);
+  const topGuidesListSchema = generateUrlItemListSchema('Top Las Vegas divorce real estate guides', [
+    { name: 'Can I sell my house during divorce?', url: `${siteUrl}/can-i-sell-my-house-during-divorce` },
+    { name: 'How to sell a house during divorce', url: `${siteUrl}/how-to-sell-house-during-divorce` },
+    { name: 'Divorce home valuation', url: `${siteUrl}/divorce-home-valuation` },
+    { name: 'Divorce buyout options', url: `${siteUrl}/divorce-buyout-options` },
+    { name: 'Nevada community property and the marital home', url: `${siteUrl}/community-property-divorce-house` },
+  ]);
   const serviceSchema = generateServiceSchema(
     'Divorce Real Estate Guide Services',
     'Comprehensive guide to divorce real estate in Las Vegas. Everything you need to know about property division, home sales, and fresh starts.',
@@ -61,7 +68,7 @@ export default async function CompleteGuide(props: IGuideProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema, topGuidesListSchema]} />
       <DivorcePageTemplate
         h1="Complete Guide to Divorce Real Estate Las Vegas"
         heroSubhead="Everything You Need to Know"

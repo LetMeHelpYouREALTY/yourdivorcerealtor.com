@@ -31,6 +31,7 @@
     "check:seo-aeo": "bash scripts/verify-seo-aeo.sh",
     "check:marketing-faq": "bash scripts/check-marketing-faq.sh",
     "check:aeo-local": "bash scripts/check-aeo-local.sh",
+    "check:seo-all": "npm run check:marketing-faq && npm run check:seo-aeo && bash scripts/probe-legacy-gsc-paths.sh",
     "commit": "commit",
     "test": "vitest run",
     "test:e2e": "playwright test",

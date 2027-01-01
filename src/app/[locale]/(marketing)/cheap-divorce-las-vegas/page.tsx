@@ -12,6 +12,7 @@ import {
   generateFAQPageSchema,
   generateServiceSchema,
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/cheap-divorce-las-vegas';
 const PAGE_UPDATED = '2026-12-01';
@@ -35,9 +36,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Cheap Divorce Las Vegas | Control Housing Costs | Dr. Jan Duffy',
+    title: 'Cheap Divorce Las Vegas Housing Costs | Real Estate',
     description:
-      'Searching cheap divorce Las Vegas options? Control housing costs with clear valuations, faster sales, and net sheets—guidance from Dr. Jan Duffy (not legal advice).',
+      'Cheap divorce Las Vegas: cut housing waste with right pricing, faster sales, and net sheets—not legal shortcuts. Real estate guidance; call (702) 500-1955.',
     keywords:
       'cheap divorce las vegas, low cost divorce las vegas house, affordable divorce real estate las vegas',
     alternates: { canonical, languages },
@@ -89,6 +90,15 @@ export default async function CheapDivorceLasVegasPage(props: PageProps) {
           </p>
 
           <h2>Housing costs that inflate a “simple” divorce</h2>
+          <p>
+            The fastest way to shrink total divorce cost is usually to stop paying for two households or an overpriced listing: price from a
+            {' '}
+            <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">divorce home valuation</Link>
+            , clear showing access early, and close without repeated price cuts. For a neutral timeline, call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            .
+          </p>
           <ul>
             <li>Months of mortgage + HOA while overpriced on MLS</li>
             <li>Two rents or a rent plus a mortgage during a stalled sale</li>

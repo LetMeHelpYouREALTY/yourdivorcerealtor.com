@@ -563,6 +563,36 @@ export function generateBreadcrumbListSchema(items: Array<{ name: string; url: s
   };
 }
 
+export type UrlItemListSchema = {
+  '@context': 'https://schema.org';
+  '@type': 'ItemList';
+  'name': string;
+  'itemListElement': Array<{
+    '@type': 'ListItem';
+    'position': number;
+    'name': string;
+    'url': string;
+  }>;
+};
+
+/** ItemList of guide URLs (hub pages for SEO / AEO navigation). */
+export function generateUrlItemListSchema(
+  name: string,
+  items: Array<{ name: string; url: string }>,
+): UrlItemListSchema {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    'itemListElement': items.map((item, index) => ({
+      '@type': 'ListItem',
+      'position': index + 1,
+      'name': item.name,
+      'url': item.url,
+    })),
+  };
+}
+
 /** Input for carousel list item (LocalBusiness in ItemList) */
 export type CarouselCommunityItem = {
   name: string;

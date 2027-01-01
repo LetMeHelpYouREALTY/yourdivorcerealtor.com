@@ -1,7 +1,7 @@
 # SEO / AEO status — yourdivorcerealtor.com
 
 **Updated:** 2027-01-01 (PT)  
-**Production checks:** `npm run check:seo-aeo` · `npm run check:marketing-faq` · `bash scripts/probe-legacy-gsc-paths.sh`
+**Production checks:** `npm run check:seo-all` (FAQ gate + prod curl + legacy path probe)
 
 ## AEO rubric (9 criteria)
 
