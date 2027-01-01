@@ -18,6 +18,7 @@
 | `check:marketing-phone` | GBP phone in page body |
 | `check:marketing-nap` | No hardcoded street in pages |
 | `check:gsc-priority-meta` | Phone in meta description on 13 priority URLs |
+| `check:marketing-meta-phone` | Phone in meta on all marketing routes (excl. legal/utility) — **pass 22** |
 | `check:seo-aeo` | robots, llms, junk 410, sitemap 200 |
 | `probe-*` | Canonicals, legacy paths, indexing URLs, **live** phone on priority HTML |
 
