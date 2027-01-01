@@ -35,6 +35,15 @@ const baseConfig: NextConfig = {
     /** Smaller client chunks where Clerk is imported (dashboard / auth). */
     optimizePackageImports: ['@clerk/nextjs'],
   },
+  /** Encoded GSC junk hits rewrite when proxy matcher misses (e.g. /%24). */
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/%24', destination: '/api/seo-junk-gone' },
+        { source: '/%26', destination: '/api/seo-junk-gone' },
+      ],
+    };
+  },
   // Non-www → www 301 so GSC indexes canonical (www) and reports "Page with redirect" as intended
   async redirects() {
     return [

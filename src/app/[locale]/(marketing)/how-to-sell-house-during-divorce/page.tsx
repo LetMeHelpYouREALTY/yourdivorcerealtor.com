@@ -21,8 +21,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'How to Sell a House During Divorce | Las Vegas Guide | Dr. Jan Duffy',
-    description: 'How to sell a house during divorce in Las Vegas: choose sell vs. buyout, get a neutral valuation, meet court orders, list, and split proceeds. Checklist + specialist help.',
+    title: 'How to Sell a House During Divorce — Las Vegas Steps',
+    description: 'Sell during divorce in Las Vegas: valuation, court orders, listing, and splitting proceeds. Neutral realtor checklist—schedule or call (702) 500-1955.',
     keywords: 'how to sell house during divorce, how to sell a house during a divorce, selling house during divorce, divorce home sale process, selling marital home divorce',
     alternates: { canonical, languages },
   };

@@ -24,8 +24,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Appraisal Las Vegas | Divorce Home Valuation | Dr. Jan Duffy',
-    description: 'Divorce appraisal in Las Vegas: neutral home valuation, equity calculation, and court-ready reports for property division. Free online estimate or call Dr. Jan Duffy.',
+    title: 'Divorce Appraisal Las Vegas | Home Valuation (2027)',
+    description: 'Divorce appraisal Las Vegas: neutral home value, equity math, and court-ready notes for division. Free estimate on this page or call (702) 500-1955.',
     keywords: 'divorce appraisal las vegas, divorce home valuation Las Vegas, divorce home valuation, home valuation divorce, las vegas divorce home value, divorce home equity calculator',
     alternates: { canonical, languages },
   };
