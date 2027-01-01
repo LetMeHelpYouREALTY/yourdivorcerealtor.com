@@ -1,37 +1,45 @@
 # SEO / AEO status — yourdivorcerealtor.com
 
-**Updated:** 2027-01-05 (PT)  
-**Production checks:** `npm run check:seo-all` — **green on www** (2027-01-05 PT). Live `/api/build-info` **`43d6ed1`** (`origin/main`). Passes 31–32: live extractable + GSC canonical probes; pass 33: `gsc:indexing-batch`.
+**Updated:** 2027-01-01 (PT)  
+**Production `build-info`:** check live — was **behind** `origin/main` after passes 35–36 (`e30281d`); promote latest **main** on Vercel then re-run `npm run check:seo-all`.
 
 ## AEO rubric (9 criteria)
 
 | # | Criterion | Status | Notes |
 |---|-----------|--------|-------|
 | 1 | Server JSON-LD + `@id` | Pass | `src/lib/schema.ts`, layout `StructuredData` |
-| 2 | `dateModified` on articles | Pass | Pass stamps `LEAD` / `MARKETING_LEAD` / `HUB_LEAD` (2027-01-03–05) |
-| 3 | FAQPage where FAQs exist | Pass | `check:marketing-faq` — 79 routes |
+| 2 | `dateModified` on articles | Pass | Pass stamps through `CONTENT_SEO_PASS_2027_01_*` (incl. `CDRE_QUERY`, `AGENT_LANDING`, `INVENTORY_LEAD`) |
+| 3 | FAQPage where FAQs exist | Pass | `check:marketing-faq` — 79+ routes |
 | 4 | robots AI allowlist (≥18 UAs) | Pass | 20 UAs + `Disallow: /_next/` |
-| 5 | `llms.txt` live | Pass | `/llms.txt` → 200 |
-| 6 | Entity `#website` / `#localbusiness` etc. | Pass | `SCHEME_IDS` |
-| 7 | AggregateRating in schema | **Policy skip** | No self-serving review stars (`Testimonials.tsx`). Path to 9/9: cite verified third-party/Google ratings in visible copy only (no fabricated JSON-LD), or keep waiver documented here. |
+| 5 | `llms.txt` live | Pass | CDRE-first + agent landing citation (pass 36+) |
+| 6 | Entity `#website` / `#localbusiness` etc. | Pass | `SCHEMA_IDS` |
+| 7 | AggregateRating in schema | **Policy skip** | No fabricated stars (`Testimonials.tsx`). Effective **8/9** until GBP-verified third-party rating without JSON-LD fabrication. |
 | 8 | Sitemap `lastmod` varied | Pass | `PATH_LASTMOD` in `sitemap-lastmod.ts` |
-| 9 | Extractable answers + CTA/NAP | Pass | Passes 28–30 lead blocks + `probe-extractable-lead-live.sh`; NAP/meta gates |
+| 9 | Extractable answers + CTA/NAP | Pass | Passes 28–36: GSC priority (14 URLs), marketing template, hub/inventory standalone pages; `probe-extractable-lead-live.sh` |
 
 **Effective score:** 8/9 + documented waiver on #7.
 
+## Recent passes (on `main`)
+
+| Pass | Focus |
+|------|--------|
+| 34 | `/homes`, `/sell` extractable leads |
+| 35–36 | SERP ABC: GBP audit doc, `/divorce-real-estate-agent-las-vegas`, CDRE/homepage extractables, `llms.txt` entity |
+| 37 | GSC priority **14 URLs** (agent landing in `gsc-priority-paths.sh`); meta check uses shared path list |
+
 ## Goal completion blockers (cannot close loop without)
 
-1. **GSC Performance export** after ~14 days on `main` — prove CTR/clicks moved off **0.07%** baseline (`docs/gsc-performance-baseline.md`).
-2. **Coverage drilldown spreadsheets** for Server error (5xx) and Duplicate canonical — URL-level fixes or Validate fix confirmation.
-3. **Manual indexing** — see `docs/gsc-indexing-request-list.md`.
-4. **AEO #7** — AggregateRating omitted by policy (Google self-serving review markup); effective **8/9** unless GBP-verified third-party rating is added without fabrication.
+1. **GSC Performance export** after deploy + ~14 days — prove CTR/clicks off **0.07%** (`docs/gsc-performance-baseline.md`, log in `docs/gsc-performance-log.md`).
+2. **Coverage drilldown CSVs** for historical **32×5xx** and **12 duplicate canonical** — attach under `docs/seo-evidence/` per `UPLOAD-GSC-DRILLDOWN.md`.
+3. **Manual indexing** — **14** URLs: `npm run gsc:indexing-batch` + `docs/gsc-indexing-request-list.md`.
+4. **Pass A execution** — `docs/gbp-entity-audit-checklist.md` on GBP and listings (fix wrong AI phone drift).
+5. **AEO #7** — policy waiver unless verified third-party rating strategy is approved.
 
-## GSC (export 2027-01-01)
+## Live crawl evidence
 
-- CTR baseline **0.07%**; passes 8–22 on `main` (`9438910`): GSC priority URLs + **28-route marketing meta phone** gate (`check:marketing-meta-phone`) (sell/how-to, valuation, CDRE, community property, settlement) + `lastmod`; re-export Performance ~14 days after deploy.
-- **32×5xx:** live sitemap + latest `docs/seo-evidence/sitemap-health-*-post-pass30.csv` (regenerate after pass 30+); **0×5xx** on crawl. GSC historical drilldown still needed; attach CSV for Validate fix.
-- **12 duplicate canonical / 29 robots blocked:** need drilldown export; intentional blocks in `docs/gsc-blockers-ydr-2027-01-01.md`.
+- Latest prod sitemap CSV: `docs/seo-evidence/sitemap-health-2027-01-01-post-pass36-prod.csv` (regenerate after each major deploy).
+- Historical GSC 5xx row count != live crawl 5xx; use drilldown + Validate fix for historical reconciliation.
 
 ## NAP
 
-Visible and schema phone: **(702) 500-1955** — align with GBP (`src/lib/site-contact.ts`). Do not change without GBP update.
+Visible and schema phone: **(702) 500-1955** — align with GBP (`src/lib/site-contact.ts`). Thread goal text may cite **702-222-1964**; **do not change site/GBP without an explicit GBP update.**

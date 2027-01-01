@@ -14,4 +14,5 @@ GSC_PRIORITY_PATHS=(
   /divorce-real-estate-guide
   /divorce-appraisal-services
   /divorce-property-division
+  /divorce-real-estate-agent-las-vegas
 )

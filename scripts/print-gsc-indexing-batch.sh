@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Printable batch for manual URL Inspection → Request indexing (13 GSC priority URLs).
+# Printable batch for manual URL Inspection → Request indexing (GSC priority URLs — sync gsc-priority-paths.sh).
 set -euo pipefail
 
 BASE="${1:-https://www.yourdivorcerealtor.com}"

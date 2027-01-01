@@ -22,6 +22,7 @@
 | 34 | `55ae7df` | `/homes` + `/sell` extractable leads; hub gate covers 4 standalone layouts |
 | 35 | `3f2134a` | CDRE query extractable + homepage CDRE copy (pass C on-site) |
 | 36 | `c46d402` | Pass A GBP audit doc + llms entity; Pass B agent landing; llms probe |
+| 37 | (ship) | GSC priority **14** URLs; shared meta gate; post-pass36 prod sitemap CSV |
 
 ## Each pass on `main`
 

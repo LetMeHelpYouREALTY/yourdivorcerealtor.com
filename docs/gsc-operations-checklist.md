@@ -8,7 +8,7 @@
 
 0. **Production deploy** — confirm www via `curl -s https://www.yourdivorcerealtor.com/api/build-info` matches `origin/main` (or warns only on docs-only lag). **Never** promote production from `cursor/*` branch redeploys. If www lags after many pushes, **one** recovery path: (a) cancel stuck `BUILDING` production jobs in Vercel, (b) trigger a single **main** production deploy at `origin/main`, (c) when state is `READY`, promote that deployment to `www` (not an older rollback). Then `npm run check:seo-all`. Avoid back-to-back `main` commits until production alias catches up.
 1. **Performance** — wait ~14 days, export Search results (3 months), compare CTR/clicks to **0.07%** baseline.
-2. **Indexing requests** — URL Inspection → Request indexing for the **13** URLs in `docs/gsc-indexing-request-list.md` (also probed by `probe-gsc-indexing-urls.sh`).
+2. **Indexing requests** — URL Inspection → Request indexing for the **14** URLs in `docs/gsc-indexing-request-list.md` (also probed by `probe-gsc-indexing-urls.sh` / `npm run gsc:indexing-batch`).
 3. **Validate fix** (when live checks are green):
    - **Not found (404)** — junk `/$`, `/&`, stale `_next` assets; live paths return **410** or are disallowed.
    - **Server error (5xx)** — after drilldown export + fixes; live sitemap + `probe-legacy-gsc-paths.sh` show **0×5xx**.
