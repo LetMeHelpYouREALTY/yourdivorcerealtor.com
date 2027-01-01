@@ -781,8 +781,9 @@ export function generateServiceSchema(
 }
 
 /**
- * Generate Review schema for testimonials.
- * Google requires: author (@type + name), itemReviewed (@type + name + url).
+ * @deprecated Do not emit for yourdivorcerealtor.com — Google treats Review where
+ * `itemReviewed` is your own LocalBusiness/RealEstateAgent as self-serving (no organic stars).
+ * Use visible GoogleReviewsCta + SITE_GBP_MAPS_URL instead (check-aeo-review-policy.sh).
  */
 export function generateReviewSchema(
   authorName: string,
@@ -815,30 +816,6 @@ export function generateReviewSchema(
     };
   }
   return schema;
-}
-
-/** Shared Review schemas for use across marketing pages (e.g. layout, homepage) */
-export function getSharedReviewSchemas(): ReviewSchema[] {
-  return [
-    generateReviewSchema(
-      'Sarah M.',
-      'Dr. Jan Duffy made selling our home during divorce so much easier than I expected. She was neutral, professional, and kept both of us informed every step of the way. The process was smooth, and we got a great price. I can\'t recommend her enough.',
-      5,
-      '2024-06-15',
-    ),
-    generateReviewSchema(
-      'Michael R.',
-      'I needed to buy out my ex-wife and keep the house. Dr. Jan Duffy helped me understand the process, coordinated with my lender for refinancing, and made sure everything was done correctly. Her expertise saved me time and money.',
-      5,
-      '2024-07-22',
-    ),
-    generateReviewSchema(
-      'Jennifer L.',
-      'Going through a divorce with kids is hard enough. Dr. Jan Duffy understood our situation and helped us sell our home quickly so we could both move on. She was compassionate, professional, and got results. We\'re both in our new homes now, and the kids are adjusting well.',
-      5,
-      '2024-08-10',
-    ),
-  ];
 }
 
 /**

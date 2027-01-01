@@ -3,14 +3,14 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
+import { GoogleReviewsCta } from '@/components/seo/GoogleReviewsCta';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
 
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
   generateFAQPageSchema,
-  generateReviewSchema,
 } from '@/lib/schema';
 import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
@@ -38,7 +38,6 @@ export default async function Testimonials(props: ITestimonialsProps) {
 
   const currentPath = '/testimonials';
 
-  // Generate Review schemas for each testimonial
   const testimonialsFaqs = [
     {
       question: 'Are these divorce real estate testimonials from Las Vegas clients?',
@@ -59,42 +58,10 @@ export default async function Testimonials(props: ITestimonialsProps) {
     toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(testimonialsFaqs);
-  const reviewSchemas = [
-    generateReviewSchema(
-      'Sarah M.',
-      'Dr. Jan Duffy made selling our home during divorce so much easier than I expected. She was neutral, professional, and kept both of us informed every step of the way. The process was smooth, and we got a great price. I can\'t recommend her enough.',
-      5,
-      new Date().toISOString(),
-    ),
-    generateReviewSchema(
-      'Michael R.',
-      'I needed to buy out my ex-wife and keep the house. Dr. Jan Duffy helped me understand the process, coordinated with my lender for refinancing, and made sure everything was done correctly. Her expertise saved me time and money.',
-      5,
-      new Date().toISOString(),
-    ),
-    generateReviewSchema(
-      'Jennifer L.',
-      'Going through a divorce with kids is hard enough. Dr. Jan Duffy understood our situation and helped us sell our home quickly so we could both move on. She was compassionate, professional, and got results. We\'re both in our new homes now, and the kids are adjusting well.',
-      5,
-      new Date().toISOString(),
-    ),
-    generateReviewSchema(
-      'Attorney David Chen',
-      'I\'ve worked with Dr. Jan Duffy on multiple divorce cases, and she\'s always professional, knowledgeable, and efficient. Her expertise in divorce real estate makes my job easier, and my clients consistently get better outcomes. I recommend her to all my clients dealing with property division.',
-      5,
-      new Date().toISOString(),
-    ),
-    generateReviewSchema(
-      'Robert T.',
-      'The court ordered us to sell our home, and I was worried about the process. Dr. Jan Duffy handled everything perfectly. She followed the court order exactly, kept everyone informed, and we closed on time. I couldn\'t have asked for better service.',
-      5,
-      new Date().toISOString(),
-    ),
-  ];
 
   return (
     <>
-      <StructuredData data={[articleSchema, faqPageSchema, ...reviewSchemas]} />
+      <StructuredData data={[articleSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Divorce Real Estate Success Stories Las Vegas"
         heroSubhead="Real Stories from Real Families"
@@ -132,6 +99,7 @@ export default async function Testimonials(props: ITestimonialsProps) {
               {' '}
               to discuss your property confidentially.
             </p>
+            <GoogleReviewsCta className="not-prose my-4 text-base" />
             <h2>Why Our Clients Choose Dr. Jan Duffy</h2>
             <p>
               Divorce real estate is about more than just property—it's about helping families navigate one of life's most challenging transitions. Dr. Jan Duffy's clients consistently praise her expertise, compassion, and ability to make difficult situations manageable. Here are their stories.
