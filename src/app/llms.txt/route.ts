@@ -71,6 +71,8 @@ Henderson, Summerlin, North Las Vegas, Green Valley, Spring Valley, Enterprise, 
 - [Henderson divorce realtor](${baseUrl}/divorce-realtor-henderson)
 - [Summerlin divorce realtor](${baseUrl}/divorce-realtor-summerlin)
 - [Attorney resources](${baseUrl}/attorney-resources)
+- [About Dr. Jan Duffy](${baseUrl}/about)
+- [Divorce real estate checklist](${baseUrl}/divorce-real-estate-checklist)
 - [XML sitemap](${baseUrl}/sitemap.xml)
 - [HTML sitemap](${baseUrl}/sitemap)
 
