@@ -23,14 +23,14 @@
 
 1. **GSC Performance export** after ~14 days on `main` ≥ `e1fe815` — prove CTR/clicks moved off 0.07% baseline.
 2. **Coverage drilldown spreadsheets** for Server error (5xx) and Duplicate canonical — URL-level fixes or Validate fix confirmation.
-3. **Manual indexing** — see project doc `gsc-indexing-request-list.md`.
+3. **Manual indexing** — see `docs/gsc-indexing-request-list.md`.
 4. **AEO #7** — AggregateRating omitted by policy (Google self-serving review markup); effective **8/9** unless GBP-verified third-party rating is added without fabrication.
 
 ## GSC (export 2027-01-01)
 
 - CTR baseline **0.07%**; passes 8–9 (2027-01-02 PT) retarget top GSC URLs (sell/how-to, valuation, CDRE, community property, settlement) + `lastmod`; re-export Performance ~14 days after deploy.
 - **32×5xx:** live sitemap + `docs/seo-evidence/sitemap-health-2027-01-02.csv` → **80** URLs, **0×5xx**; `probe-canonical-variants` includes apex → www. URL-level GSC list still needed for historical rows; use Validate fix with attached CSV.
-- **12 duplicate canonical / 29 robots blocked:** need drilldown export; intentional blocks documented in project `gsc-blockers-ydr-2027-01-01.md`.
+- **12 duplicate canonical / 29 robots blocked:** need drilldown export; intentional blocks in `docs/gsc-blockers-ydr-2027-01-01.md`.
 
 ## NAP
 

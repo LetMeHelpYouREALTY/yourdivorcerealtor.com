@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { MarkdownContent } from '@/components/content/MarkdownContent';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -52,7 +52,7 @@ export default async function WhatToDoWithHouseInDivorce(props: PageProps) {
     'What to do with house in divorce? Complete guide to your options: sell, buyout, co-own, refinance. Understand each option and make informed decisions.',
     getCanonicalSiteUrl(pagePath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(houseOptionsFaqs);
   const serviceSchema = generateServiceSchema(
@@ -68,7 +68,7 @@ export default async function WhatToDoWithHouseInDivorce(props: PageProps) {
         h1="What to Do with House in Divorce: Your Complete Options Guide"
         heroSubhead="Understand All Your Options and Make Informed Decisions"
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
         showHomeValue
         currentPath={pagePath}
       >

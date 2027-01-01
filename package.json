@@ -33,7 +33,7 @@
     "check:aeo-local": "bash scripts/check-aeo-local.sh",
     "check:marketing-phone": "bash scripts/check-marketing-phone-body.sh",
     "check:marketing-nap": "bash scripts/check-marketing-hardcoded-nap.sh",
-    "check:seo-all": "npm run check:marketing-faq && npm run check:marketing-phone && npm run check:marketing-nap && npm run check:seo-aeo && bash scripts/probe-sitemap-canonicals.sh && bash scripts/probe-canonical-variants.sh && bash scripts/probe-legacy-gsc-paths.sh",
+    "check:seo-all": "npm run check:marketing-faq && npm run check:marketing-phone && npm run check:marketing-nap && npm run check:seo-aeo && bash scripts/probe-sitemap-canonicals.sh && bash scripts/probe-canonical-variants.sh && bash scripts/probe-legacy-gsc-paths.sh && bash scripts/probe-gsc-indexing-urls.sh",
     "report:sitemap-health": "bash scripts/report-sitemap-health.sh",
     "commit": "commit",
     "test": "vitest run",

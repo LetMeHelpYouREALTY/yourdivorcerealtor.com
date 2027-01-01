@@ -16,7 +16,7 @@ llms_body=$(curl -sL "$BASE/llms.txt")
 code=$(curl -s -o /dev/null -w "%{http_code}" "$BASE/llms.txt")
 echo "HTTP $code"
 test "$code" = "200"
-for needle in can-i-sell-my-house-during-divorce divorce-home-valuation community-property-divorce-house; do
+for needle in can-i-sell-my-house-during-divorce divorce-home-valuation community-property-divorce-house what-to-do-with-house-in-divorce divorce-buyout-options divorce-appraisal-services; do
   echo "$llms_body" | grep -q "$needle" || { echo "FAIL llms.txt missing $needle"; exit 1; }
 done
 echo "llms.txt includes top GSC citation URLs"

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -21,8 +21,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Selling House Before or After Divorce | Timing Guide | Dr. Jan Duffy',
-    description: 'Selling before vs after divorce changes tax exclusions and who signs the listing. Call Dr. Jan Duffy in Las Vegas to time your Clark County sale with your decree.',
+    title: 'Sell Before or After Divorce? | Las Vegas Timing (2027)',
+    description: 'Selling before vs after divorce changes tax exclusions and who signs the listing. Call (702) 500-1955 to time your Clark County sale with your decree.',
     keywords: 'selling house before or after divorce, when to sell house divorce, divorce home sale timing, sell house before divorce final',
     alternates: { canonical, languages },
   };
@@ -48,7 +48,7 @@ export default async function SellingHouseBeforeOrAfterDivorce(props: PageProps)
     'Should you sell house before or after divorce? Pros and cons, tax implications, timeline considerations, and financial impact.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(timingFaqs);
   const serviceSchema = generateServiceSchema(
@@ -66,7 +66,7 @@ export default async function SellingHouseBeforeOrAfterDivorce(props: PageProps)
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>Should you sell before or after divorce in Nevada?</h2>

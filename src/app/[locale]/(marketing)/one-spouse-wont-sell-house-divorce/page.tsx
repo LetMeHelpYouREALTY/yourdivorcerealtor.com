@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -21,8 +21,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'One Spouse Won\'t Sell House Divorce | Forced Sale Divorce Nevada | Dr. Jan Duffy',
-    description: 'Stuck when your ex won\'t list? Nevada court-ordered sales, mediation, and buyout paths explained. Call Dr. Jan Duffy in Las Vegas for a neutral sale plan.',
+    title: 'One Spouse Won\'t Sell the House | Nevada Options (2027)',
+    description: 'When your ex won\'t list: Nevada court-ordered sales, mediation, and buyout paths in plain English. Call (702) 500-1955 for a neutral Las Vegas sale plan.',
     keywords: 'one spouse won\'t sell house divorce, forced sale divorce Nevada, court ordered home sale divorce, spouse refusing to sell house',
     alternates: { canonical, languages },
   };
@@ -48,7 +48,7 @@ export default async function OneSpouseWontSellHouseDivorce(props: PageProps) {
     'What to do when one spouse won\'t sell house during divorce. Legal options, forced sale divorce Nevada, court-ordered sales, and mediation strategies.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(wontSellFaqs);
   const serviceSchema = generateServiceSchema(
@@ -66,7 +66,7 @@ export default async function OneSpouseWontSellHouseDivorce(props: PageProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>What can you do if your spouse won&apos;t sell the house?</h2>
