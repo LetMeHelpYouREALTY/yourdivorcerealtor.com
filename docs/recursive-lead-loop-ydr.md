@@ -12,6 +12,7 @@
 | 25 | `3923510` | `/api/build-info` + `probe-production-sha.sh` (starts `check:seo-all`) |
 | 26 | `6337296` | SHA probe FAIL if prod is branch redeploy or older than pass 24; checklist §0 main-only promote |
 | 27 | `5968b66` | `(2027)` in `<title>` on `/` + all 13 GSC paths; `check:gsc-priority-title-year` + expanded `probe-ctr-hub-titles.sh` |
+| 27b | `0f4be8c` | Pin Node **22.x** (Vercel + `package.json`); deploy recovery docs |
 
 ## Each pass on `main`
 
