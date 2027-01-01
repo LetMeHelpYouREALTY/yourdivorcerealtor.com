@@ -8,19 +8,25 @@ test.describe('Sanity', () => {
       await page.goto(`${baseURL}/`);
 
       await expect(
-        page.getByRole('heading', { name: 'Luxury Real Estate for Divorce Transitions' }),
+        page.getByRole('heading', { level: 1, name: 'Luxury Real Estate for Divorce Transitions' }),
       ).toBeVisible();
     });
 
     test('should navigate to About Dr. Jan', async ({ page, baseURL }) => {
       await page.goto(`${baseURL}/`);
 
-      await page.getByRole('link', { name: 'About Dr. Jan' }).click();
+      await page
+        .getByRole('navigation', { name: 'Main navigation' })
+        .getByRole('link', { name: 'About Dr. Jan' })
+        .click();
 
       await expect(page).toHaveURL(/\/about\/?$/);
 
       await expect(
-        page.getByRole('heading', { name: /Dr\. Jan Duffy/i }),
+        page.locator('main').getByRole('heading', {
+          level: 1,
+          name: 'Dr. Jan Duffy - Your Las Vegas Divorce Real Estate Expert',
+        }),
       ).toBeVisible();
     });
 
@@ -28,7 +34,10 @@ test.describe('Sanity', () => {
       await page.goto(`${baseURL}/can-i-sell-my-house-during-divorce`);
 
       await expect(
-        page.getByRole('heading', { name: /Can I Sell My House During Divorce/i }),
+        page.locator('main').getByRole('heading', {
+          level: 1,
+          name: 'Can I Sell My House During Divorce in Nevada?',
+        }),
       ).toBeVisible();
     });
   });

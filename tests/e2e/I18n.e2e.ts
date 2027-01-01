@@ -6,7 +6,7 @@ test.describe('I18n', () => {
     await page.goto('/fr');
 
     await expect(
-      page.getByRole('heading', { name: 'Luxury Real Estate for Divorce Transitions' }),
+      page.getByRole('heading', { level: 1, name: 'Luxury Real Estate for Divorce Transitions' }),
     ).toBeVisible();
   });
 });
