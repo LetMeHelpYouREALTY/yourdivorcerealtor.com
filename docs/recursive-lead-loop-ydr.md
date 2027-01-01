@@ -19,7 +19,7 @@
 | 31 | `667a161` | `probe-extractable-lead-live.sh` + post-pass30 sitemap-health CSV for GSC Validate |
 | 32 | `3d81e70` | Full GSC extractable live probe + `probe-gsc-priority-canonical.sh` + optional drilldown CSV gate |
 | 33 | `f408075` | Doc sync + `print-gsc-indexing-batch.sh`; prod SHA aligned |
-| 34 | (ship) | `/homes` + `/sell` extractable leads; hub gate covers 4 standalone layouts |
+| 34 | `55ae7df` | `/homes` + `/sell` extractable leads; hub gate covers 4 standalone layouts |
 
 ## Each pass on `main`
 
