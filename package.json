@@ -2,7 +2,7 @@
   "name": "yourdivorcerealtor-com",
   "author": "Dr. Jan Duffy — yourdivorcerealtor.com",
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "browserslist": [
     "Chrome >= 111",

@@ -1,7 +1,7 @@
 # SEO / AEO status — yourdivorcerealtor.com
 
 **Updated:** 2027-01-02 (PT)  
-**Production checks:** `npm run check:seo-all` — **green on www** (2027-01-02 PT). Live alias at `/api/build-info` **`3923510`** (pass 25 `build-info`); `origin/main` **`6337296`** (pass 26: hardened `probe-production-sha.sh` rejects branch rollback / pre–pass-24 SHAs). Promote latest **main** production only (`docs/gsc-operations-checklist.md` §0).
+**Production checks:** `origin/main` **`4404a87`** (pass 27). **www** promoted to **`3923510`** (pass 25) on 2027-01-02 PT — `/api/build-info` live; **`check:seo-all` fails** only on `/divorce-property-division` `(2027)` title until pass 27 deploy **`5968b66`** promotes. See `docs/gsc-operations-checklist.md` §0.
 
 ## AEO rubric (9 criteria)
 
