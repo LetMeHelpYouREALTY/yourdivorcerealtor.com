@@ -4,8 +4,10 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import { AGENT_LICENSE_INLINE, GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
@@ -55,7 +57,7 @@ export default async function DivorceLasVegasHomesSoldPage(props: PageProps) {
     'How recent sold comps support divorce valuations and list pricing in Las Vegas.',
     getCanonicalSiteUrl(path, locale),
     toSchemaDateTime(PAGE_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const serviceSchema = generateServiceSchema(
     'Divorce Home Sold Comp Analysis',
@@ -82,6 +84,19 @@ export default async function DivorceLasVegasHomesSoldPage(props: PageProps) {
         currentPath={path}
         datePublished={PAGE_UPDATED}
         dateModified={PAGE_UPDATED}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Why look at divorce Las Vegas homes sold before listing?">
+            <p>
+              Sold comps set a defendable list price for property division. Using asking prices alone overstates equity. Dr. Jan Duffy pulls recent closed sales by square footage, lot size, and community so both sides negotiate from the same data.
+              {' '}
+              Call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              .
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <p>

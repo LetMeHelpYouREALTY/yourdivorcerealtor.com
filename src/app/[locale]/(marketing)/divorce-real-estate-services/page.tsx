@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD } from '@/lib/content-dates';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import { GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
@@ -72,6 +74,21 @@ export default async function Services(props: IServicesProps) {
         heroSubhead="Divorce real estate requires specialized expertise that goes far beyond traditional real estate transactions. Dr. Jan Duffy provides comprehensive services designed specifically for divorcing homeowners in Las Vegas. Each service is customized to your unique situation, ensuring your property transaction supports your overall divorce resolution."
         showHomeValue
         currentPath="/divorce-real-estate-services"
+        datePublished={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Why do divorcing homeowners need specialized real estate services?">
+            <p>
+              Divorce involves emotional dynamics, legal considerations, financial complexities, and often court involvement. Traditional real estate processes are not built for that context. Dr. Jan Duffy&apos;s services are designed for divorce transactions so property decisions align with your resolution.
+              {' '}
+              Call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              .
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         {/* Tailwind v4 + typography plugin modifiers; eslint cannot resolve prose-* variants */}
         {/* eslint-disable-next-line tailwindcss/no-custom-classname -- prose-headings/h2/h3 from @tailwindcss/typography */}

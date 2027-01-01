@@ -4,8 +4,10 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -48,7 +50,7 @@ export default async function RemoveSpouseFromMortgageAfterDivorce(props: PagePr
     'Complete guide to removing spouse from mortgage after divorce. Refinancing process, lender requirements, quitclaim deeds, and credit protection.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(mortgageFaqs);
   const serviceSchema = generateServiceSchema(
@@ -66,21 +68,25 @@ export default async function RemoveSpouseFromMortgageAfterDivorce(props: PagePr
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="How do you remove a spouse from the mortgage after divorce?">
+            <p>
+              The keeping spouse must qualify for a new loan or sell, because signing a quitclaim alone leaves the ex on the note. Review
+              {' '}
+              <Link href="/refinancing-after-divorce" className="text-blue-600 underline hover:text-blue-700">refinancing after divorce</Link>
+              {' '}
+              and call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              {' '}
+              so Dr. Jan Duffy times your Las Vegas sale or buyout with lender requirements.
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>How do you remove a spouse from the mortgage after divorce?</h2>
-          <p>
-            The keeping spouse must qualify for a new loan or sell, because signing a quitclaim alone leaves the ex on the note. Review
-            {' '}
-            <Link href="/refinancing-after-divorce" className="text-blue-600 underline hover:text-blue-700">refinancing after divorce</Link>
-            {' '}
-            and call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
-            {' '}
-            so Dr. Jan Duffy times your Las Vegas sale or buyout with lender requirements.
-          </p>
 
           <h2>Why Remove Spouse from Mortgage?</h2>
           <p>

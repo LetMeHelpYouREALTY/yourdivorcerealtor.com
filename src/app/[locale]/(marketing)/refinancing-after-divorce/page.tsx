@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { RealScoutCondoListings } from '@/components/widgets/RealScoutCondoListings';
 import { RealScoutFamilyHomes } from '@/components/widgets/RealScoutFamilyHomes';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -52,7 +54,7 @@ export default async function RefinancingAfterDivorce(props: IRefinancingProps) 
     'Expert guidance for refinancing your home after divorce. Remove your ex from the mortgage and protect your credit.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(refinanceFaqs);
   const serviceSchema = generateServiceSchema(
@@ -70,21 +72,25 @@ export default async function RefinancingAfterDivorce(props: IRefinancingProps) 
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Why refinance after divorce in Las Vegas?">
+            <p>
+              A new loan in one name pays off the marital mortgage and releases your ex from liability—critical even when the decree assigns the payment. Review
+              {' '}
+              <Link href="/quitclaim-deed-divorce" className="text-blue-600 underline hover:text-blue-700">quitclaim deeds in divorce</Link>
+              {' '}
+              with counsel and call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              {' '}
+              so Dr. Jan Duffy syncs appraisal and listing plans with your refinance date.
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>Why refinance after divorce in Las Vegas?</h2>
-          <p>
-            A new loan in one name pays off the marital mortgage and releases your ex from liability—critical even when the decree assigns the payment. Review
-            {' '}
-            <Link href="/quitclaim-deed-divorce" className="text-blue-600 underline hover:text-blue-700">quitclaim deeds in divorce</Link>
-            {' '}
-            with counsel and call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
-            {' '}
-            so Dr. Jan Duffy syncs appraisal and listing plans with your refinance date.
-          </p>
 
           <h2>Why Refinancing After Divorce Matters</h2>
           <p>

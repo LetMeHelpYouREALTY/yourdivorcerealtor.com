@@ -5,7 +5,9 @@ import { CalendlyInline } from '@/components/calendly/CalendlyInline';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { WhatWeDoAndDontDo } from '@/components/divorce/WhatWeDoAndDontDo';
 import { FAQAccordion } from '@/components/faq/FAQAccordion';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD } from '@/lib/content-dates';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import {
   generateFAQPageSchema,
@@ -77,6 +79,21 @@ export default async function Contact(props: IContactProps) {
         heroSubhead="It's Never Too Early to Discuss Your Options"
         showHomeValue
         currentPath="/contact"
+        datePublished={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Confidential Discussion">
+            <p>
+              Your consultation is completely confidential. Dr. Jan Duffy will listen to your situation, answer your questions, and provide expert guidance without judgment. She understands the emotional challenges of divorce and provides compassionate, professional service.
+              {' '}
+              Call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              .
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="mx-auto max-w-5xl">
           {/* Primary action: Schedule or call — above the fold */}

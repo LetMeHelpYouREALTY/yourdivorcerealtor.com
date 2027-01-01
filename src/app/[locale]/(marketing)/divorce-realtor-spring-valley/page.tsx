@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -58,7 +60,7 @@ export default async function SpringValley(props: ISpringValleyProps) {
     'Divorce real estate services for Spring Valley homeowners.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(springValleyFaqs);
   return (
@@ -70,24 +72,29 @@ export default async function SpringValley(props: ISpringValleyProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Who is the divorce realtor for Spring Valley?">
+            <p>
+              Spring Valley sellers need tract-level comps and net sheets before they pick sell, buyout, or defer. Dr. Jan Duffy maps MLS timing with your mediation dates—see
+              {' '}
+              <Link href="/divorce-las-vegas-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">
+                Las Vegas homes for sale during divorce
+              </Link>
+              {' '}
+              or call
+              {' '}
+              <a href={`tel:${SITE_PHONE_TEL}`} className="text-blue-600 underline hover:text-blue-700">
+                {SITE_PHONE_DISPLAY}
+              </a>
+              .
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>Who is the divorce realtor for Spring Valley?</h2>
-          <p>
-            Spring Valley sellers need tract-level comps and net sheets before they pick sell, buyout, or defer. Dr. Jan Duffy maps MLS timing with your mediation dates—see
-            {' '}
-            <Link href="/divorce-las-vegas-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">
-              Las Vegas homes for sale during divorce
-            </Link>
-            {' '}
-            or call
-            {' '}
-            <a href={`tel:${SITE_PHONE_TEL}`} className="text-blue-600 underline hover:text-blue-700">
-              {SITE_PHONE_DISPLAY}
-            </a>
-            .
-          </p>
+
           <h2>Spring Valley Divorce Real Estate Expertise</h2>
           <p>
             Spring Valley offers diverse housing options and convenient location within Las Vegas. When going through divorce in Spring Valley, you need specialized real estate expertise. Dr. Jan Duffy provides comprehensive divorce real estate services for Spring Valley homeowners, ensuring your property transaction supports your overall divorce resolution.

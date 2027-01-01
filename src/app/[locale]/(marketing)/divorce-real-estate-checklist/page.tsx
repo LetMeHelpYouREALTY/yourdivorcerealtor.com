@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -50,7 +52,7 @@ export default async function RealEstateChecklist(props: IChecklistProps) {
     'Comprehensive checklist for divorce real estate in Las Vegas. Know what to do and when during your divorce property transaction.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(checklistFaqs);
   const serviceSchema = generateServiceSchema(
@@ -68,21 +70,25 @@ export default async function RealEstateChecklist(props: IChecklistProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="What belongs on a Las Vegas divorce real estate checklist?">
+            <p>
+              Order valuation, document payoffs, secure listing authority, prep the home, then close with decree-aligned disbursements. Cross-check
+              {' '}
+              <Link href="/divorce-real-estate-documents" className="text-blue-600 underline hover:text-blue-700">required documents</Link>
+              {' '}
+              and call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              {' '}
+              to walk the list with Dr. Jan Duffy.
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>What belongs on a Las Vegas divorce real estate checklist?</h2>
-          <p>
-            Order valuation, document payoffs, secure listing authority, prep the home, then close with decree-aligned disbursements. Cross-check
-            {' '}
-            <Link href="/divorce-real-estate-documents" className="text-blue-600 underline hover:text-blue-700">required documents</Link>
-            {' '}
-            and call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
-            {' '}
-            to walk the list with Dr. Jan Duffy.
-          </p>
 
           <h2>Your Divorce Real Estate Checklist</h2>
           <p>

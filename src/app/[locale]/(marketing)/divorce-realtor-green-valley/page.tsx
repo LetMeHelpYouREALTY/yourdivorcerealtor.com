@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -58,7 +60,7 @@ export default async function GreenValley(props: IGreenValleyProps) {
     'Divorce real estate services for Green Valley homeowners.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(greenValleyFaqs);
   return (
@@ -72,24 +74,29 @@ export default async function GreenValley(props: IGreenValleyProps) {
         showFamilyHomes
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Who helps sell a house during divorce in Green Valley?">
+            <p>
+              Green Valley sellers need Henderson comps with pool and lot adjustments—not generic valley medians. Dr. Jan Duffy lines up net sheets with your decree timeline; explore
+              {' '}
+              <Link href="/divorce-henderson-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">
+                divorce Henderson homes for sale
+              </Link>
+              {' '}
+              or call
+              {' '}
+              <a href={`tel:${SITE_PHONE_TEL}`} className="text-blue-600 underline hover:text-blue-700">
+                {SITE_PHONE_DISPLAY}
+              </a>
+              .
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>Who helps sell a house during divorce in Green Valley?</h2>
-          <p>
-            Green Valley sellers need Henderson comps with pool and lot adjustments—not generic valley medians. Dr. Jan Duffy lines up net sheets with your decree timeline; explore
-            {' '}
-            <Link href="/divorce-henderson-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">
-              divorce Henderson homes for sale
-            </Link>
-            {' '}
-            or call
-            {' '}
-            <a href={`tel:${SITE_PHONE_TEL}`} className="text-blue-600 underline hover:text-blue-700">
-              {SITE_PHONE_DISPLAY}
-            </a>
-            .
-          </p>
+
           <h2>Green Valley Divorce Real Estate Expertise</h2>
           <p>
             Green Valley is one of Henderson&apos;s most established and desirable communities, known for nearby schools, master-planned neighborhoods, and strong property values. When you&apos;re going through a divorce in Green Valley, you need specialized real estate expertise that understands both the local market and divorce transaction complexities. Dr. Jan Duffy brings this expertise to Green Valley divorcing homeowners.

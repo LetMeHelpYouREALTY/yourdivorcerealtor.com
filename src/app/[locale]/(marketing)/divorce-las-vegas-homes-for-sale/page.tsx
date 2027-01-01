@@ -4,8 +4,10 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { HomesInventoryCta } from '@/components/divorce/HomesInventoryCta';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import { GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
@@ -55,7 +57,7 @@ export default async function DivorceLasVegasHomesForSalePage(props: PageProps) 
     'Search and list divorce Las Vegas homes for sale with guidance on timing, spouse consent, and Nevada community property.',
     getCanonicalSiteUrl(path, locale),
     toSchemaDateTime(PAGE_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const serviceSchema = generateServiceSchema(
     'Divorce Las Vegas Homes for Sale',
@@ -82,6 +84,19 @@ export default async function DivorceLasVegasHomesForSalePage(props: PageProps) 
         currentPath={path}
         datePublished={PAGE_UPDATED}
         dateModified={PAGE_UPDATED}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Can I list divorce Las Vegas homes for sale before the decree is final?">
+            <p>
+              Yes, when both spouses agree or a court order allows it. Nevada community-property rules usually require both titled owners to sign. Dr. Jan Duffy coordinates listing terms with your attorney so the sale matches your settlement plan.
+              {' '}
+              Call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              .
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <p>

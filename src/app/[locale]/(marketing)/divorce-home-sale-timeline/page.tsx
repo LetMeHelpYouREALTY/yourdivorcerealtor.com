@@ -4,8 +4,10 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -48,7 +50,7 @@ export default async function DivorceHomeSaleTimeline(props: PageProps) {
     'Complete timeline guide for selling a house during divorce in Las Vegas.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(homeSaleTimelineFaqs);
   const serviceSchema = generateServiceSchema(
@@ -66,21 +68,25 @@ export default async function DivorceHomeSaleTimeline(props: PageProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="How long does a divorce home sale take in Las Vegas?">
+            <p>
+              Expect weeks for prep, one to two months of marketing for well-priced homes, then roughly 30–45 days in escrow unless your decree sets faster deadlines. Read
+              {' '}
+              <Link href="/divorce-real-estate-timeline" className="text-blue-600 underline hover:text-blue-700">overall divorce real estate timing</Link>
+              {' '}
+              and call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              {' '}
+              for a schedule with Dr. Jan Duffy.
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>How long does a divorce home sale take in Las Vegas?</h2>
-          <p>
-            Expect weeks for prep, one to two months of marketing for well-priced homes, then roughly 30–45 days in escrow unless your decree sets faster deadlines. Read
-            {' '}
-            <Link href="/divorce-real-estate-timeline" className="text-blue-600 underline hover:text-blue-700">overall divorce real estate timing</Link>
-            {' '}
-            and call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
-            {' '}
-            for a schedule with Dr. Jan Duffy.
-          </p>
 
           <h2>Understanding the Divorce Home Sale Timeline</h2>
           <p>

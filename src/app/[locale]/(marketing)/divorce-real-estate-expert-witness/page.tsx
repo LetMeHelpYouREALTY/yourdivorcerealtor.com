@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -50,7 +52,7 @@ export default async function ExpertWitness(props: IExpertWitnessProps) {
     'Expert witness services for divorce cases involving real estate in Las Vegas. Professional testimony on property values and market conditions.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(witnessFaqs);
   const serviceSchema = generateServiceSchema(
@@ -67,21 +69,25 @@ export default async function ExpertWitness(props: IExpertWitnessProps) {
         heroSubhead="Professional Testimony for Your Case"
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Who provides real estate expert witness testimony in Las Vegas divorces?">
+            <p>
+              Licensed brokers with documented valuation methods can testify when property value is contested in Clark County. Coordinate with your attorney and review
+              {' '}
+              <Link href="/divorce-appraisal-services" className="text-blue-600 underline hover:text-blue-700">divorce appraisal coordination</Link>
+              {' '}
+              —then call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              {' '}
+              to brief Dr. Jan Duffy on your case timeline.
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>Who provides real estate expert witness testimony in Las Vegas divorces?</h2>
-          <p>
-            Licensed brokers with documented valuation methods can testify when property value is contested in Clark County. Coordinate with your attorney and review
-            {' '}
-            <Link href="/divorce-appraisal-services" className="text-blue-600 underline hover:text-blue-700">divorce appraisal coordination</Link>
-            {' '}
-            —then call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
-            {' '}
-            to brief Dr. Jan Duffy on your case timeline.
-          </p>
 
           <h2>Expert Witness Services for Divorce Cases</h2>
           <p>

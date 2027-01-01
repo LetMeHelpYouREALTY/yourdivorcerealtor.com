@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -50,7 +52,7 @@ export default async function HomeEquityCalculator(props: IEquityCalculatorProps
     'Calculate your home equity for divorce property division. Understand your equity position with expert Las Vegas guidance.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(equityFaqs);
   const serviceSchema = generateServiceSchema(
@@ -68,21 +70,25 @@ export default async function HomeEquityCalculator(props: IEquityCalculatorProps
         heroSubhead="Know Your Equity Position"
         showHomeValue
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="How do you calculate home equity in a Las Vegas divorce?">
+            <p>
+              Subtract verified loan payoffs and liens from a current market value, then apply Nevada community property rules or your decree for reimbursements. Use the
+              {' '}
+              <Link href="/divorce-home-equity-split" className="text-blue-600 underline hover:text-blue-700">equity split guide</Link>
+              {' '}
+              and call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              {' '}
+              so Dr. Jan Duffy validates the number before mediation or a buyout.
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>How do you calculate home equity in a Las Vegas divorce?</h2>
-          <p>
-            Subtract verified loan payoffs and liens from a current market value, then apply Nevada community property rules or your decree for reimbursements. Use the
-            {' '}
-            <Link href="/divorce-home-equity-split" className="text-blue-600 underline hover:text-blue-700">equity split guide</Link>
-            {' '}
-            and call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
-            {' '}
-            so Dr. Jan Duffy validates the number before mediation or a buyout.
-          </p>
 
           <h2>Understanding Home Equity in Divorce</h2>
           <p>

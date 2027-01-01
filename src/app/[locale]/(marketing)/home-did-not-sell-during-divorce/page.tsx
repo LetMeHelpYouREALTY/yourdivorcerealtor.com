@@ -4,8 +4,10 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -50,7 +52,7 @@ export default async function HomeDidNotSellDuringDivorce(props: PageProps) {
     'Relist your Las Vegas divorce property with a pricing, marketing, and negotiation plan that keeps the decree on track.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(relistFaqs);
   const serviceSchema = generateServiceSchema(
@@ -68,21 +70,25 @@ export default async function HomeDidNotSellDuringDivorce(props: PageProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="What if the marital home did not sell during divorce?">
+            <p>
+              Audit price, photos, showing feedback, and decree deadlines, then relaunch with neutral communication and comp-based pricing. Review
+              {' '}
+              <Link href="/divorce-listing-process" className="text-blue-600 underline hover:text-blue-700">the divorce listing relaunch process</Link>
+              {' '}
+              and call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              {' '}
+              so Dr. Jan Duffy resets your Las Vegas marketing plan.
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>What if the marital home did not sell during divorce?</h2>
-          <p>
-            Audit price, photos, showing feedback, and decree deadlines, then relaunch with neutral communication and comp-based pricing. Review
-            {' '}
-            <Link href="/divorce-listing-process" className="text-blue-600 underline hover:text-blue-700">the divorce listing relaunch process</Link>
-            {' '}
-            and call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
-            {' '}
-            so Dr. Jan Duffy resets your Las Vegas marketing plan.
-          </p>
 
           <h2>Why Divorce Listings Fail the First Time</h2>
           <p>

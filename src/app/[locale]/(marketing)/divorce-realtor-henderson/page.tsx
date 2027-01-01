@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -59,7 +61,7 @@ export default async function Henderson(props: IHendersonProps) {
     'Divorce realtor services for Henderson, Nevada homeowners during property division.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(hendersonFaqs);
   return (
@@ -73,25 +75,30 @@ export default async function Henderson(props: IHendersonProps) {
         showFamilyHomes
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Who helps sell a house during divorce in Henderson?">
+            <p>
+              A Henderson divorce realtor pairs village-level comps with net proceeds so sell-or-buyout decisions are numeric, not emotional. Dr. Jan Duffy serves Green Valley, Anthem, and Seven Hills—start with
+              {' '}
+              <Link href="/divorce-henderson-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">
+                divorce Henderson homes for sale
+              </Link>
+              {' '}
+              or call
+              {' '}
+              <a href={`tel:${SITE_PHONE_TEL}`} className="text-blue-600 underline hover:text-blue-700">
+                {SITE_PHONE_DISPLAY}
+              </a>
+              {' '}
+              for next steps.
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>Who helps sell a house during divorce in Henderson?</h2>
-          <p>
-            A Henderson divorce realtor pairs village-level comps with net proceeds so sell-or-buyout decisions are numeric, not emotional. Dr. Jan Duffy serves Green Valley, Anthem, and Seven Hills—start with
-            {' '}
-            <Link href="/divorce-henderson-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">
-              divorce Henderson homes for sale
-            </Link>
-            {' '}
-            or call
-            {' '}
-            <a href={`tel:${SITE_PHONE_TEL}`} className="text-blue-600 underline hover:text-blue-700">
-              {SITE_PHONE_DISPLAY}
-            </a>
-            {' '}
-            for next steps.
-          </p>
+
           <h2>Why Choose Dr. Jan Duffy for Henderson Divorce Real Estate?</h2>
           <p>
             Henderson, Nevada, is one of Las Vegas's most desirable communities, known for its nearby schools, master-planned neighborhoods, and strong real estate market. When you're going through a divorce in Henderson, you need a real estate professional who understands both the local market and the unique challenges of divorce transactions. Dr. Jan Duffy brings specialized expertise to Henderson divorcing homeowners, ensuring your property transaction supports your overall divorce resolution.

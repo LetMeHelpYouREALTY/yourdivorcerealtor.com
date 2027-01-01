@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -50,7 +52,7 @@ export default async function NetProceedsCalculator(props: INetProceedsProps) {
     'Calculate your net proceeds from selling your home during divorce. Understand what you\'ll actually receive after all costs.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(netProceedsFaqs);
   const serviceSchema = generateServiceSchema(
@@ -68,21 +70,25 @@ export default async function NetProceedsCalculator(props: INetProceedsProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="What are net proceeds in a Las Vegas divorce sale?">
+            <p>
+              Net proceeds are sale price minus payoffs, commissions, escrow charges, and negotiated credits—the cash your decree divides. Pair estimates with
+              {' '}
+              <Link href="/splitting-house-proceeds-divorce" className="text-blue-600 underline hover:text-blue-700">how proceeds are split</Link>
+              {' '}
+              and call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              {' '}
+              so Dr. Jan Duffy stress-tests your settlement against real closing costs.
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>What are net proceeds in a Las Vegas divorce sale?</h2>
-          <p>
-            Net proceeds are sale price minus payoffs, commissions, escrow charges, and negotiated credits—the cash your decree divides. Pair estimates with
-            {' '}
-            <Link href="/splitting-house-proceeds-divorce" className="text-blue-600 underline hover:text-blue-700">how proceeds are split</Link>
-            {' '}
-            and call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
-            {' '}
-            so Dr. Jan Duffy stress-tests your settlement against real closing costs.
-          </p>
 
           <h2>Understanding Net Proceeds in Divorce</h2>
           <p>

@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -50,7 +52,7 @@ export default async function RealEstateDocuments(props: IDocumentsProps) {
     'Essential documents for divorce real estate transactions in Las Vegas and Clark County. Know what documents you need and why.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(documentFaqs);
   const serviceSchema = generateServiceSchema(
@@ -67,21 +69,25 @@ export default async function RealEstateDocuments(props: IDocumentsProps) {
         heroSubhead="Know What Documents You Need and Why"
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="What divorce real estate documents does a Las Vegas sale need?">
+            <p>
+              A Clark County sale usually requires deed and title records, lender payoff statements, insurance and tax proof, HOA resale docs when applicable, and a decree or stipulation that permits listing and signing. Start with the
+              {' '}
+              <Link href="/divorce-real-estate-checklist" className="text-blue-600 underline hover:text-blue-700">divorce real estate checklist</Link>
+              {' '}
+              and call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              {' '}
+              so Dr. Jan Duffy lines up paperwork before your first showing.
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>What divorce real estate documents does a Las Vegas sale need?</h2>
-          <p>
-            A Clark County sale usually requires deed and title records, lender payoff statements, insurance and tax proof, HOA resale docs when applicable, and a decree or stipulation that permits listing and signing. Start with the
-            {' '}
-            <Link href="/divorce-real-estate-checklist" className="text-blue-600 underline hover:text-blue-700">divorce real estate checklist</Link>
-            {' '}
-            and call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
-            {' '}
-            so Dr. Jan Duffy lines up paperwork before your first showing.
-          </p>
 
           <h2>Essential Documents for Divorce Real Estate</h2>
           <p>

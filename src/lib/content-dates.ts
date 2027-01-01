@@ -13,6 +13,8 @@ export const CONTENT_SEO_PASS_2027_01 = '2027-01-01';
 export const CONTENT_SEO_PASS_2027_01_CTR = '2027-01-02';
 /** Pass 28 — GSC priority extractable lead-answer blocks. */
 export const CONTENT_SEO_PASS_2027_01_LEAD = '2027-01-03';
+/** Pass 29 — extractable lead blocks on remaining DivorcePageTemplate routes. */
+export const CONTENT_SEO_PASS_2027_01_MARKETING_LEAD = '2027-01-04';
 
 /**
  * Format an ISO date string for user-visible byline (e.g. "Feb 16, 2025").

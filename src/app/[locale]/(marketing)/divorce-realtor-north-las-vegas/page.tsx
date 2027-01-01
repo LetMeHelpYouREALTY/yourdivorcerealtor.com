@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -58,7 +60,7 @@ export default async function NorthLasVegas(props: INorthLasVegasProps) {
     'Divorce real estate services for North Las Vegas homeowners.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(northLasVegasFaqs);
   return (
@@ -71,24 +73,29 @@ export default async function NorthLasVegas(props: INorthLasVegasProps) {
         showFamilyHomes
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Who handles divorce home sales in North Las Vegas?">
+            <p>
+              North Las Vegas divorces need submarket comps—master plans and legacy neighborhoods do not price alike. Dr. Jan Duffy builds net sheets for buyout talks; see
+              {' '}
+              <Link href="/divorce-las-vegas-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">
+                Las Vegas homes for sale during divorce
+              </Link>
+              {' '}
+              or call
+              {' '}
+              <a href={`tel:${SITE_PHONE_TEL}`} className="text-blue-600 underline hover:text-blue-700">
+                {SITE_PHONE_DISPLAY}
+              </a>
+              .
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
-          <h2>Who handles divorce home sales in North Las Vegas?</h2>
-          <p>
-            North Las Vegas divorces need submarket comps—master plans and legacy neighborhoods do not price alike. Dr. Jan Duffy builds net sheets for buyout talks; see
-            {' '}
-            <Link href="/divorce-las-vegas-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">
-              Las Vegas homes for sale during divorce
-            </Link>
-            {' '}
-            or call
-            {' '}
-            <a href={`tel:${SITE_PHONE_TEL}`} className="text-blue-600 underline hover:text-blue-700">
-              {SITE_PHONE_DISPLAY}
-            </a>
-            .
-          </p>
+
           <h2>North Las Vegas Divorce Real Estate Expertise</h2>
           <p>
             North Las Vegas offers diverse neighborhoods and affordable housing options, making it an attractive area for many families. When you&apos;re going through a divorce in North Las Vegas, you need a real estate professional who understands both the local market and the unique challenges of divorce transactions. Dr. Jan Duffy brings specialized expertise to North Las Vegas divorcing homeowners, ensuring your property transaction supports your overall divorce resolution.

@@ -4,7 +4,9 @@ import { CalendlyInline } from '@/components/calendly/CalendlyInline';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { FAQAccordion } from '@/components/faq/FAQAccordion';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD } from '@/lib/content-dates';
 import { generateLocaleAlternates } from '@/lib/metadata';
 import { GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
@@ -103,6 +105,21 @@ export default async function FAQ(props: IFAQProps) {
         h1="Divorce Real Estate Questions Answered"
         heroSubhead="Your Questions, Expert Answers"
         currentPath={currentPath}
+        datePublished={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Do I need to sell my home during divorce?">
+            <p>
+              Not necessarily. You have several options: sell and split proceeds, one spouse buys out the other, co-own temporarily, or refinance to remove one spouse. The best option depends on your financial situation, emotional needs, and long-term goals. Dr. Jan Duffy can help you understand all your options and choose the path that makes the most sense for you.
+              {' '}
+              Call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              .
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="mx-auto max-w-4xl">
           <div className="prose prose-lg mb-12">

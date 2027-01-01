@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -52,7 +54,7 @@ export default async function FinancialPlanning(props: IFinancialPlanningProps) 
     'Expert financial planning guidance for divorce real estate. Understand financial implications and plan for your future.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(financialFaqs);
   const serviceSchema = generateServiceSchema(
@@ -69,10 +71,23 @@ export default async function FinancialPlanning(props: IFinancialPlanningProps) 
         heroSubhead="Plan for Your Financial Future"
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
         showHomeValue
         showCondoListings
         showFamilyHomes
+        extractableLead={(
+          <ExtractableAnswerBlock heading="What costs should I budget before selling a home in divorce?">
+            <p>
+              Include commissions, Clark County closing costs, repairs, staging, and mortgage payoff when estimating net proceeds. Dr. Jan Duffy provides net sheets spouses and attorneys can use in negotiation.
+              {' '}
+              Call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              .
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>Financial planning for Nevada divorce home decisions</h2>

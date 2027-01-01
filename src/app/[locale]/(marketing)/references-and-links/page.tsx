@@ -3,8 +3,10 @@ import type { ReferenceLink } from '@/lib/references-and-links';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   brochuresLinks,
@@ -122,7 +124,7 @@ export default async function ReferencesAndLinksPage(props: ReferencesAndLinksPr
     'Official resources, brochures, Clark County and Nevada state links for divorce and real estate.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(referencesFaqs);
 
@@ -134,7 +136,20 @@ export default async function ReferencesAndLinksPage(props: ReferencesAndLinksPr
         h1="References & Links"
         heroSubhead="Official resources for divorce and real estate in Clark County and Nevada"
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
+        extractableLead={(
+          <ExtractableAnswerBlock heading="Are these Nevada and Clark County links official government sources?">
+            <p>
+              Yes. This page curates court, state agency, law library, and brochure links that explain family law filings, property records, and self-help resources in Nevada.
+              {' '}
+              Call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              .
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="mx-auto max-w-5xl space-y-12">
           <div className="prose prose-lg max-w-none">

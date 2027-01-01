@@ -5,8 +5,10 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { MarkdownContent } from '@/components/content/MarkdownContent';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_MARKETING_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -57,7 +59,7 @@ export default async function DivorcingCouplesGuide(props: IGuideProps) {
     'Complete guide for divorcing couples in Las Vegas and Nevada. Property division, selling vs. keeping the home, privacy during marketing, and professional team advice.',
     getCanonicalSiteUrl(pagePath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_MARKETING_LEAD),
   );
   const faqPageSchema = generateFAQPageSchema(guideFaqs);
   const serviceSchema = generateServiceSchema(
@@ -74,10 +76,23 @@ export default async function DivorcingCouplesGuide(props: IGuideProps) {
         heroSubhead="Nevada Community Property, Your Options, and Protecting Your Privacy"
         currentPath={pagePath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
+        dateModified={CONTENT_SEO_PASS_2027_01_MARKETING_LEAD}
         showHomeValue
         showCondoListings
         showFamilyHomes
+        extractableLead={(
+          <ExtractableAnswerBlock heading="What real estate choices do Nevada divorcing couples face first?">
+            <p>
+              Most couples start by comparing sell, buyout, and co-ownership using a neutral home valuation and net proceeds worksheet. Dr. Jan Duffy documents comps for Clark County mediators and attorneys.
+              {' '}
+              Call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+              .
+            </p>
+          </ExtractableAnswerBlock>
+        )}
+
       >
         <div className="prose prose-lg mx-auto mb-8 max-w-4xl">
           <h2>Real estate choices for divorcing couples in Nevada</h2>
