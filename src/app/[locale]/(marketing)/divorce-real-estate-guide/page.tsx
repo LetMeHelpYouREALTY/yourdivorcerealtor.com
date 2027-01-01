@@ -3,16 +3,15 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { RealScoutCondoListings } from '@/components/widgets/RealScoutCondoListings';
-import { RealScoutFamilyHomes } from '@/components/widgets/RealScoutFamilyHomes';
-import { RealScoutHomeValue } from '@/components/widgets/RealScoutHomeValue';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-real-estate-guide';
 
@@ -41,8 +40,19 @@ export default async function CompleteGuide(props: IGuideProps) {
     'Comprehensive guide to divorce real estate in Las Vegas. Everything you need to know about property division, home sales, and fresh starts.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const guideFaqs = [
+    {
+      question: 'Where do I start with divorce real estate in Las Vegas?',
+      answer: 'Start with a confidential consult, a neutral home valuation, and clarity on whether you will sell, buy out, or co-own. Then align with your attorney on timing, signatures, and how proceeds or equity will be divided under Nevada law.',
+    },
+    {
+      question: 'Do I need a divorce real estate specialist?',
+      answer: 'Divorce transactions need dual approvals, court-order compliance, and neutral communication. A specialist like Dr. Jan Duffy reduces friction between spouses, lenders, and counsel while keeping the MLS process on track.',
+    },
+  ];
+  const faqPageSchema = generateFAQPageSchema(guideFaqs);
   const serviceSchema = generateServiceSchema(
     'Divorce Real Estate Guide Services',
     'Comprehensive guide to divorce real estate in Las Vegas. Everything you need to know about property division, home sales, and fresh starts.',
@@ -51,15 +61,33 @@ export default async function CompleteGuide(props: IGuideProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Complete Guide to Divorce Real Estate Las Vegas"
         heroSubhead="Everything You Need to Know"
+        showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>Divorce real estate guide for Las Vegas homeowners</h2>
+          <p>
+            This hub walks through valuation, listing, buyouts, and Nevada property division—linking to detailed pages on
+            {' '}
+            <Link href="/can-i-sell-my-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">selling during divorce</Link>
+            ,
+            {' '}
+            <Link href="/divorce-buyout-options" className="text-blue-600 underline hover:text-blue-700">buyouts</Link>
+            , and
+            {' '}
+            <Link href="/divorce-settlement-options" className="text-blue-600 underline hover:text-blue-700">settlement options</Link>
+            . Questions? Call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            .
+          </p>
+
           <h2>Your Comprehensive Divorce Real Estate Guide</h2>
           <p>
             Divorce real estate is complex, involving legal, financial, and emotional considerations. This comprehensive guide covers everything you need to know about handling real estate during divorce in Las Vegas. Whether you're just beginning to consider divorce or you're ready to move forward with a property transaction, this guide provides the information you need to make informed decisions.
@@ -201,9 +229,6 @@ export default async function CompleteGuide(props: IGuideProps) {
           </ul>
         </div>
       </DivorcePageTemplate>
-      <RealScoutHomeValue />
-      <RealScoutCondoListings />
-      <RealScoutFamilyHomes />
     </>
   );
 }

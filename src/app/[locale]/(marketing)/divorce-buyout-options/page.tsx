@@ -1,14 +1,17 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type IBuyoutProps = {
   params: Promise<{ locale: string }>;
@@ -21,7 +24,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Divorce Buyout Options for Las Vegas Homes | Dr. Jan Duffy',
-    description: 'Expert guidance for divorce buyout options. Keep your home if you can with professional buyout assistance.',
+    description: 'Divorce home buyout in Las Vegas: price the equity, refinance off your spouse, and close with neutral guidance. Call Dr. Jan Duffy for a confidential consult.',
     keywords: 'divorce buyout, home buyout divorce, las vegas divorce buyout',
     alternates: { canonical, languages },
   };
@@ -37,8 +40,19 @@ export default async function BuyoutOptions(props: IBuyoutProps) {
     'Expert guidance for divorce buyout options. Keep your home if you can with professional buyout assistance.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const buyoutFaqs = [
+    {
+      question: 'What is a divorce home buyout in Nevada?',
+      answer: 'A buyout is when one spouse keeps the marital home and pays the other their share of equity, usually after a neutral valuation and mortgage payoff. Dr. Jan Duffy helps Las Vegas couples model numbers and coordinate lenders and attorneys.',
+    },
+    {
+      question: 'How is buyout price calculated in divorce?',
+      answer: 'Start with fair market value, subtract mortgages and liens, then split remaining equity per your settlement or Nevada community property rules. Reimbursements for separate-property down payments may apply—confirm with your attorney.',
+    },
+  ];
+  const faqPageSchema = generateFAQPageSchema(buyoutFaqs);
   const serviceSchema = generateServiceSchema(
     'Divorce Buyout Services',
     'Expert guidance for divorce buyout options. Professional buyout assistance to help you keep your home.',
@@ -47,16 +61,29 @@ export default async function BuyoutOptions(props: IBuyoutProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Divorce Buyout Options for Las Vegas Homes"
         heroSubhead="Keep Your Home If You Can"
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>Divorce buyout options in Las Vegas</h2>
+          <p>
+            A divorce buyout lets one spouse keep the house by paying the other&apos;s equity share—after a
+            {' '}
+            <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">divorce home valuation</Link>
+            {' '}
+            and new loan approval. Dr. Jan Duffy coordinates neutral numbers, lenders, and signing timelines—call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            to compare buyout vs. selling.
+          </p>
+
           <h2>Understanding Divorce Buyout Options</h2>
           <p>
             If you want to keep your home during divorce, a buyout allows you to purchase your spouse's share and become the sole owner. This option works well when you have strong emotional or practical reasons to keep the home, such as children's stability, school districts, or personal attachment. Dr. Jan Duffy provides expert guidance through the entire buyout process, ensuring fair calculations and smooth execution.

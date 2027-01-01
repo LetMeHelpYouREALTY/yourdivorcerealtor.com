@@ -1,17 +1,17 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { RealScoutCondoListings } from '@/components/widgets/RealScoutCondoListings';
-import { RealScoutFamilyHomes } from '@/components/widgets/RealScoutFamilyHomes';
-import { RealScoutHomeValue } from '@/components/widgets/RealScoutHomeValue';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-settlement-options';
 
@@ -23,8 +23,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Settlement Real Estate Options | Dr. Jan Duffy',
-    description: 'Understand all your divorce settlement real estate options. Sell, buyout, co-own, or refinance - expert guidance for each option.',
+    title: 'Divorce House Settlement Options | Las Vegas | Dr. Jan Duffy',
+    description: 'Divorce house settlement options in Las Vegas: sell and split, buyout, co-own, or refinance. Compare paths with Dr. Jan Duffy before you sign.',
     keywords: 'divorce settlement options, divorce real estate options, property settlement divorce',
     alternates: { canonical, languages },
   };
@@ -40,8 +40,19 @@ export default async function SettlementOptions(props: ISettlementProps) {
     'Understand all your divorce settlement real estate options. Sell, buyout, co-own, or refinance - expert guidance for each option.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const settlementFaqs = [
+    {
+      question: 'What are divorce house settlement options?',
+      answer: 'Common options are selling and dividing proceeds, one spouse buying out the other, short-term co-ownership, or refinancing to remove a spouse from the loan. Nevada community property rules often start at a 50/50 equity split unless your decree says otherwise.',
+    },
+    {
+      question: 'Which settlement option is best in Las Vegas?',
+      answer: 'The best option depends on cash needs, who can qualify for a mortgage alone, and whether children need stability in the same home. Dr. Jan Duffy models each path with real valuations before you commit in mediation or court.',
+    },
+  ];
+  const faqPageSchema = generateFAQPageSchema(settlementFaqs);
   const serviceSchema = generateServiceSchema(
     'Divorce Settlement Options Services',
     'Understand all your divorce settlement real estate options. Expert guidance for each option.',
@@ -50,15 +61,29 @@ export default async function SettlementOptions(props: ISettlementProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
-        h1="Divorce Settlement Real Estate Options"
-        heroSubhead="Understand All Your Options"
+        h1="Divorce House Settlement Options — Las Vegas"
+        heroSubhead="Sell, buyout, co-own, or refinance"
+        showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>Divorce house settlement options (overview)</h2>
+          <p>
+            Your marital home can be sold and split, bought out, co-owned temporarily, or refinanced to release one spouse from the loan. In Las Vegas, start with
+            {' '}
+            <Link href="/community-property-divorce-house" className="text-blue-600 underline hover:text-blue-700">Nevada community property rules</Link>
+            {' '}
+            and a current valuation—then call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            to compare paths with Dr. Jan Duffy.
+          </p>
+
           <h2>Understanding Your Divorce Settlement Options</h2>
           <p>
             When it comes to real estate during divorce, you have several settlement options. Understanding all your options is essential for making informed decisions that support your financial future and overall divorce resolution. Dr. Jan Duffy helps you understand each option, its implications, and which path makes the most sense for your situation.
@@ -135,9 +160,6 @@ export default async function SettlementOptions(props: ISettlementProps) {
           </p>
         </div>
       </DivorcePageTemplate>
-      <RealScoutHomeValue />
-      <RealScoutCondoListings />
-      <RealScoutFamilyHomes />
     </>
   );
 }
