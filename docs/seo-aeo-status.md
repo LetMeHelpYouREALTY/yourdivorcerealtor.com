@@ -21,7 +21,7 @@
 
 ## Goal completion blockers (cannot close loop without)
 
-1. **GSC Performance export** after ~14 days on `main` ≥ `e1fe815` — prove CTR/clicks moved off 0.07% baseline.
+1. **GSC Performance export** after ~14 days on `main` — prove CTR/clicks moved off **0.07%** baseline (`docs/gsc-performance-baseline.md`).
 2. **Coverage drilldown spreadsheets** for Server error (5xx) and Duplicate canonical — URL-level fixes or Validate fix confirmation.
 3. **Manual indexing** — see `docs/gsc-indexing-request-list.md`.
 4. **AEO #7** — AggregateRating omitted by policy (Google self-serving review markup); effective **8/9** unless GBP-verified third-party rating is added without fabrication.

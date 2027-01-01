@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -21,8 +21,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Home Sale Taxes Nevada | Tax Guide | Dr. Jan Duffy',
-    description: 'Nevada has no state income tax, but federal capital gains still apply. See sale timing and exclusions—then call Dr. Jan Duffy in Las Vegas to plan your divorce listing.',
+    title: 'Divorce Home Sale Taxes Nevada | Federal Rules (2027)',
+    description: 'No Nevada state income tax, but federal capital gains still apply. See timing and exclusions—call (702) 500-1955 to plan your divorce listing.',
     keywords: 'divorce home sale taxes Nevada, Nevada divorce home sale tax, capital gains tax Nevada divorce, home sale tax divorce',
     alternates: { canonical, languages },
   };
@@ -48,7 +48,7 @@ export default async function DivorceHomeSaleTaxesNevada(props: PageProps) {
     'Complete guide to divorce home sale taxes in Nevada. Capital gains tax, exemptions, Nevada tax considerations, and strategies to minimize taxes.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(taxFaqs);
   const serviceSchema = generateServiceSchema(
@@ -65,7 +65,7 @@ export default async function DivorceHomeSaleTaxesNevada(props: PageProps) {
         heroSubhead="Understand Tax Implications and Minimize Your Tax Burden"
         showHomeValue
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
         currentPath={currentPath}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">

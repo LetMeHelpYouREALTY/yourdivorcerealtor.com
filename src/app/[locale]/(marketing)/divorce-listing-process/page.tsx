@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -23,8 +23,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'The Divorce Listing Process Explained | Dr. Jan Duffy',
-    description: 'Dual-signature listings, neutral marketing, and decree-ready closing in Clark County. Call Dr. Jan Duffy to start your Las Vegas divorce sale.',
+    title: 'Divorce Listing Process | Las Vegas MLS (2027)',
+    description: 'Dual-signature listings, neutral marketing, decree-ready closing in Clark County. Call (702) 500-1955 to start your Las Vegas divorce sale.',
     keywords: 'divorce listing process, selling home divorce process, divorce real estate process',
     alternates: { canonical, languages },
   };
@@ -50,7 +50,7 @@ export default async function ListingProcess(props: IListingProcessProps) {
     'Understand the specialized divorce listing process. Customized for divorce listings so problems are prevented.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(listingFaqs);
   const serviceSchema = generateServiceSchema(
@@ -68,7 +68,7 @@ export default async function ListingProcess(props: IListingProcessProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>What is the divorce listing process in Las Vegas?</h2>
