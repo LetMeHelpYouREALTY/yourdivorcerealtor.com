@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 import type { ReferenceLink } from '@/lib/references-and-links';
 import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
-import { generateLocaleAlternates } from '@/lib/metadata';
+import { StructuredData } from '@/components/seo/StructuredData';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   brochuresLinks,
   clarkCountyLinks,
@@ -11,6 +14,11 @@ import {
   stateOfNevadaLinks,
   videosLinks,
 } from '@/lib/references-and-links';
+import {
+  generateArticleSchema,
+  generateFAQPageSchema,
+} from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type ReferencesAndLinksProps = {
   params: Promise<{ locale: string }>;
@@ -97,15 +105,56 @@ export default async function ReferencesAndLinksPage(props: ReferencesAndLinksPr
   setRequestLocale(locale);
 
   const currentPath = path;
+  const referencesFaqs = [
+    {
+      question: 'Are these Nevada and Clark County links official government sources?',
+      answer:
+        'Yes. This page curates court, state agency, law library, and brochure links that explain family law filings, property records, and self-help resources in Nevada.',
+    },
+    {
+      question: 'Can Dr. Jan Duffy give legal advice about these resources?',
+      answer:
+        'Dr. Jan Duffy provides real estate guidance—not legal advice. Use these links with your attorney; call for help with valuations, listings, and buyouts during property division.',
+    },
+  ];
+  const articleSchema = generateArticleSchema(
+    'References & Links | Dr. Jan Duffy – Divorce Real Estate Expert',
+    'Official resources, brochures, Clark County and Nevada state links for divorce and real estate.',
+    getCanonicalSiteUrl(currentPath, locale),
+    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+  );
+  const faqPageSchema = generateFAQPageSchema(referencesFaqs);
 
   return (
     <>
+      <StructuredData data={[articleSchema, faqPageSchema]} />
       <DivorcePageTemplate
         currentPath={currentPath}
         h1="References & Links"
         heroSubhead="Official resources for divorce and real estate in Clark County and Nevada"
+        datePublished={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="mx-auto max-w-5xl space-y-12">
+          <div className="prose prose-lg max-w-none">
+            <h2>Official Nevada resources for divorce and real estate</h2>
+            <p>
+              Clark County courts and Nevada state agencies publish the forms, e-filing tools, and property records that shape divorce timelines. Start with verified links below, then pair them with
+              {' '}
+              <Link href="/divorce-real-estate-documents" className="text-blue-600 underline hover:text-blue-700">
+                divorce real estate documents
+              </Link>
+              {' '}
+              guidance or call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">
+                {SITE_PHONE_DISPLAY}
+              </a>
+              {' '}
+              for valuation and listing questions.
+            </p>
+          </div>
           <p className="text-lg text-gray-700">
             Below are authoritative links to government, court, and community
             resources that can help you with family law and real estate matters

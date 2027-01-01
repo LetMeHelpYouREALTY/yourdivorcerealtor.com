@@ -43,6 +43,7 @@ const PATH_LASTMOD: Record<string, string> = {
   '/divorce-home-sale-timeline': '2027-01-01',
   '/preparing-home-sale-divorce': '2027-01-01',
   '/home-did-not-sell-during-divorce': '2027-01-01',
+<<<<<<< HEAD
   '/divorce-realtor-spring-valley': '2027-01-01',
   '/divorce-realtor-aliante': '2027-01-01',
   '/divorce-realtor-mountains-edge': '2027-01-01',
@@ -51,6 +52,15 @@ const PATH_LASTMOD: Record<string, string> = {
   '/divorce-realtor-green-valley': '2027-01-01',
   '/divorce-realtor-north-las-vegas': '2027-01-01',
   '/selling-house-during-divorce-nevada-guide': '2027-01-01',
+=======
+  '/communities': '2027-01-01',
+  '/testimonials': '2027-01-01',
+  '/references-and-links': '2027-01-01',
+  '/attorney-resources': '2027-01-01',
+  '/divorce-realtor-aliante': '2027-01-01',
+  '/divorce-realtor-green-valley': '2027-01-01',
+  '/divorce-realtor-inspirada': '2027-01-01',
+>>>>>>> dba9dcc (fix(seo): faq schema and 2027 pass for communities and realtor hubs (1/3))
 };
 
 /**

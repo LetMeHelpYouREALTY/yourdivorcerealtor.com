@@ -3,6 +3,7 @@ import type { PageProps } from '@/types';
 import { setRequestLocale } from 'next-intl/server';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
+import Link from 'next/link';
 import { EngagementPhoneLink } from '@/components/analytics/EngagementPhoneLink';
 import { DivorceContentPathway } from '@/components/divorce/DivorceContentPathway';
 import { DivorceCTA } from '@/components/divorce/DivorceCTA';
@@ -15,12 +16,14 @@ import { PainPoints } from '@/components/divorce/PainPoints';
 import { WhySpecialist } from '@/components/divorce/WhySpecialist';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { LazyWhenVisible } from '@/components/shared/LazyWhenVisible';
-import { generateLocaleAlternates } from '@/lib/metadata';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
+  generateArticleSchema,
+  generateFAQPageSchema,
   generateOrganizationSchema,
   generateWebPageSchema,
   generateWebSiteSchema,
-
 } from '@/lib/schema';
 import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
@@ -111,7 +114,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates('/', locale);
   return {
     title: 'Luxury Divorce Real Estate Agent Las Vegas | Dr. Jan Duffy',
-    description: 'Dr. Jan Duffy provides confidential luxury real estate for divorce transitions in Las Vegas and Henderson — high-value home sales, buyouts, and equitable division. Call (702) 500-1955.',
+    description:
+      'Las Vegas divorce real estate specialist for home sales, buyouts, and Nevada property division. Confidential valuations and neutral MLS coordination—call Dr. Jan Duffy to plan your next step.',
     keywords: 'luxury divorce real estate Las Vegas, divorce realtor Summerlin, high net worth divorce home sale, divorce realtor near me, Dr. Jan Duffy, property division divorce Henderson',
     alternates: { canonical, languages },
     openGraph: {
@@ -134,6 +138,18 @@ export default async function Index(props: PageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
+  const homeFaqs = [
+    {
+      question: 'What does a Las Vegas divorce real estate specialist do?',
+      answer:
+        'Dr. Jan Duffy coordinates neutral valuations, MLS listings, buyouts, and court-ordered sales so Nevada homeowners can divide property with documented numbers and clear timelines.',
+    },
+    {
+      question: 'When should I call about my home during divorce?',
+      answer:
+        'Early planning helps—before listing, refinancing, or signing settlement terms. Request a confidential consult or home valuation to compare sell, buyout, and co-ownership paths.',
+    },
+  ];
   const webSiteSchema = generateWebSiteSchema();
   const organizationSchema = generateOrganizationSchema();
   const webPageSchema = generateWebPageSchema({
@@ -143,6 +159,14 @@ export default async function Index(props: PageProps) {
       'Confidential luxury real estate for divorce transitions in Las Vegas and Henderson — high-value home sales, buyouts, and equitable division.',
     imageUrl: 'https://www.yourdivorcerealtor.com/images/hero/luxury-divorce-hero.jpg',
   });
+  const articleSchema = generateArticleSchema(
+    'Luxury Divorce Real Estate Agent Las Vegas | Dr. Jan Duffy',
+    'Confidential divorce real estate for Las Vegas and Henderson—home sales, buyouts, and Nevada property division.',
+    getCanonicalSiteUrl('/', locale),
+    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+  );
+  const faqPageSchema = generateFAQPageSchema(homeFaqs);
 
   return (
     <>
@@ -151,8 +175,34 @@ export default async function Index(props: PageProps) {
           webSiteSchema,
           organizationSchema,
           webPageSchema,
+          articleSchema,
+          faqPageSchema,
         ]}
       />
+
+      <section className="border-b border-line bg-pearl/60">
+        <div className="container mx-auto px-4 py-10 sm:px-6">
+          <div className="prose prose-lg mx-auto max-w-3xl text-center">
+            <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">
+              Divorce real estate across Las Vegas and Henderson
+            </h2>
+            <p className="text-pretty text-gray-700">
+              Nevada community property rules shape when you can list, buy out, or refinance the marital home. Dr. Jan Duffy documents comps, net proceeds, and MLS steps for Clark County spouses—start with our
+              {' '}
+              <Link href="/divorce-real-estate-guide" className="text-blue-600 underline hover:text-blue-700">
+                divorce real estate guide
+              </Link>
+              {' '}
+              or call
+              {' '}
+              <EngagementPhoneLink href={SITE_PHONE_TEL} location="homepage_prose_intro" className="text-blue-600 underline hover:text-blue-700">
+                {SITE_PHONE_DISPLAY}
+              </EngagementPhoneLink>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
 
       <DivorceHero />
       <FourPillars />

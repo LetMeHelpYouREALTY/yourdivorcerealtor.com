@@ -1,13 +1,17 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { generateLocaleAlternates } from '@/lib/metadata';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
+  generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
-
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type IAttorneyResourcesProps = {
   params: Promise<{ locale: string }>;
@@ -20,7 +24,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Real Estate Expert Family Law | Divorce Attorney Real Estate Referral | Dr. Jan Duffy',
-    description: 'Real estate expert for family law attorneys. Divorce attorney real estate referral services. Property valuations, expert testimony, court-appointed real estate Nevada. B2B resources.',
+    description:
+      'Family law referral partner for Las Vegas divorce real estate—court-ready valuations, expert witness support, and neutral transaction coordination. Contact Dr. Jan Duffy for B2B collaboration.',
     keywords: 'real estate expert family law, divorce attorney real estate referral, family law real estate specialist, court appointed real estate Nevada, collaborative divorce real estate, real estate expert witness family law',
     alternates: { canonical, languages },
   };
@@ -31,21 +36,64 @@ export default async function AttorneyResources(props: IAttorneyResourcesProps) 
   setRequestLocale(locale);
 
   const currentPath = '/attorney-resources';
+  const attorneyFaqs = [
+    {
+      question: 'What divorce real estate services can family law attorneys refer?',
+      answer:
+        'Referrals include neutral valuations, market analyses, listing coordination, buyout support, court-ordered sales, and expert witness testimony for Clark County divorce cases involving real property.',
+    },
+    {
+      question: 'Does Dr. Jan Duffy work on court-appointed Nevada divorce sales?',
+      answer:
+        'Yes. She provides neutral representation, documents compliance with orders, and communicates with counsel and parties throughout mandated sale timelines.',
+    },
+  ];
   const serviceSchema = generateServiceSchema(
     'Attorney Collaboration Services',
     'Real estate expert for family law attorneys. Divorce attorney real estate referral services. Property valuations, expert testimony, court-appointed real estate Nevada.',
     ['Las Vegas', 'Henderson', 'Summerlin', 'North Las Vegas'],
   );
+  const articleSchema = generateArticleSchema(
+    'Attorney Resources for Divorce Real Estate',
+    'Real estate expert for family law attorneys: valuations, expert testimony, and court-appointed services in Nevada.',
+    getCanonicalSiteUrl(currentPath, locale),
+    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+  );
+  const faqPageSchema = generateFAQPageSchema(attorneyFaqs);
 
   return (
     <>
-      <StructuredData data={[serviceSchema]} />
+      <StructuredData data={[serviceSchema, articleSchema, faqPageSchema]} />
       <DivorcePageTemplate
         currentPath={currentPath}
         h1="Attorney Resources for Divorce Real Estate"
         heroSubhead="Working Together for Your Clients"
+        datePublished={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>Real estate expertise for Nevada family law practices</h2>
+          <p>
+            Clark County divorce dockets need defensible home values, MLS coordination, and neutral communication between counsel and parties. Partner with Dr. Jan Duffy for valuations and transactions—see
+            {' '}
+            <Link href="/family-law-attorney-collaboration" className="text-blue-600 underline hover:text-blue-700">
+              family law collaboration
+            </Link>
+            {' '}
+            and
+            {' '}
+            <Link href="/divorce-real-estate-expert-witness" className="text-blue-600 underline hover:text-blue-700">
+              expert witness services
+            </Link>
+            , or call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">
+              {SITE_PHONE_DISPLAY}
+            </a>
+            {' '}
+            to discuss a referral.
+          </p>
           <h2>Supporting Family Law Attorneys</h2>
           <p>
             Family law attorneys face complex challenges when divorce cases involve real estate. Property division, home sales, and buyouts all require specialized real estate expertise that complements legal representation. Dr. Jan Duffy provides comprehensive resources and support for family law attorneys, ensuring your clients receive the specialized real estate expertise they need during divorce.

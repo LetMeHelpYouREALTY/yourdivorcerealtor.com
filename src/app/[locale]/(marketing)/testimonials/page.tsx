@@ -1,10 +1,16 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { generateLocaleAlternates } from '@/lib/metadata';
-import { generateReviewSchema,
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
+import {
+  generateArticleSchema,
+  generateFAQPageSchema,
+  generateReviewSchema,
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type ITestimonialsProps = {
   params: Promise<{ locale: string }>;
@@ -17,7 +23,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Divorce Real Estate Success Stories Las Vegas | Testimonials',
-    description: 'Read success stories from Las Vegas families who worked with Dr. Jan Duffy for their divorce real estate needs. Real testimonials from satisfied clients.',
+    description:
+      'Las Vegas and Henderson clients share divorce real estate outcomes—neutral listings, buyouts, and court-ordered sales. Read verified stories; call Dr. Jan Duffy to discuss your home.',
     keywords: 'divorce realtor reviews, divorce real estate testimonials, las vegas divorce realtor success stories',
     alternates: { canonical, languages },
   };
@@ -30,6 +37,26 @@ export default async function Testimonials(props: ITestimonialsProps) {
   const currentPath = '/testimonials';
 
   // Generate Review schemas for each testimonial
+  const testimonialsFaqs = [
+    {
+      question: 'Are these divorce real estate testimonials from Las Vegas clients?',
+      answer:
+        'Yes. Reviews reflect Clark County divorce transactions including Henderson, Summerlin, North Las Vegas, and Greater Las Vegas, with neutral coordination between spouses and counsel.',
+    },
+    {
+      question: 'How do I schedule a consultation after reading client stories?',
+      answer:
+        'Use the contact page to book a confidential consult or call Dr. Jan Duffy directly. An initial conversation covers valuation, sell-versus-buyout options, and Nevada property division timing.',
+    },
+  ];
+  const articleSchema = generateArticleSchema(
+    'Divorce Real Estate Success Stories Las Vegas',
+    'Success stories from Las Vegas families who worked with Dr. Jan Duffy for divorce real estate.',
+    getCanonicalSiteUrl(currentPath, locale),
+    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+  );
+  const faqPageSchema = generateFAQPageSchema(testimonialsFaqs);
   const reviewSchemas = [
     generateReviewSchema(
       'Sarah M.',
@@ -65,14 +92,31 @@ export default async function Testimonials(props: ITestimonialsProps) {
 
   return (
     <>
-      <StructuredData data={[...reviewSchemas]} />
+      <StructuredData data={[articleSchema, faqPageSchema, ...reviewSchemas]} />
       <DivorcePageTemplate
         h1="Divorce Real Estate Success Stories Las Vegas"
         heroSubhead="Real Stories from Real Families"
         currentPath={currentPath}
+        datePublished={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="mx-auto max-w-4xl">
           <div className="prose prose-lg mb-12">
+            <h2>Divorce real estate results across Las Vegas and Henderson</h2>
+            <p>
+              Clark County homeowners cite neutral communication, documented valuations, and on-time closings when spouses divide real estate under Nevada law. Read verified stories here, explore
+              {' '}
+              <Link href="/contact" className="text-blue-600 underline hover:text-blue-700">
+                schedule a consultation
+              </Link>
+              , or call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">
+                {SITE_PHONE_DISPLAY}
+              </a>
+              {' '}
+              to discuss your property confidentially.
+            </p>
             <h2>Why Our Clients Choose Dr. Jan Duffy</h2>
             <p>
               Divorce real estate is about more than just property—it's about helping families navigate one of life's most challenging transitions. Dr. Jan Duffy's clients consistently praise her expertise, compassion, and ability to make difficult situations manageable. Here are their stories.
