@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -23,8 +23,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Buyout Options for Las Vegas Homes | Dr. Jan Duffy',
-    description: 'Divorce home buyout in Las Vegas: price the equity, refinance off your spouse, and close with neutral guidance. Call Dr. Jan Duffy for a confidential consult.',
+    title: 'Divorce Home Buyout Options | Las Vegas (2027)',
+    description: 'Divorce home buyout in Las Vegas: equity worksheet, refinance timing, and neutral closing help. Call (702) 500-1955 or book a confidential consult.',
     keywords: 'divorce buyout, home buyout divorce, las vegas divorce buyout',
     alternates: { canonical, languages },
   };
@@ -40,7 +40,7 @@ export default async function BuyoutOptions(props: IBuyoutProps) {
     'Expert guidance for divorce buyout options. Keep your home if you can with professional buyout assistance.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const buyoutFaqs = [
     {
@@ -68,7 +68,7 @@ export default async function BuyoutOptions(props: IBuyoutProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>Divorce buyout options in Las Vegas</h2>
