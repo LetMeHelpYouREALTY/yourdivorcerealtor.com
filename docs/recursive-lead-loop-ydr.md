@@ -11,7 +11,7 @@
 | 24 | `148f5f7` | `llms.txt` about/checklist links; live probes for marketing phone + hub `(2027)` titles |
 | 25 | `3923510` | `/api/build-info` + `probe-production-sha.sh` (starts `check:seo-all`) |
 | 26 | `6337296` | SHA probe FAIL if prod is branch redeploy or older than pass 24; checklist §0 main-only promote |
-| 27 | (ship) | `(2027)` in `<title>` on `/` + all 13 GSC paths; `check:gsc-priority-title-year` + expanded `probe-ctr-hub-titles.sh` |
+| 27 | `5968b66` | `(2027)` in `<title>` on `/` + all 13 GSC paths; `check:gsc-priority-title-year` + expanded `probe-ctr-hub-titles.sh` |
 
 ## Each pass on `main`
 
