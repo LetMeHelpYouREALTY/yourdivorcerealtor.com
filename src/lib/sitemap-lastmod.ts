@@ -46,7 +46,7 @@ const PATH_LASTMOD: Record<string, string> = {
   '/preparing-home-sale-divorce': '2027-01-01',
   '/home-did-not-sell-during-divorce': '2027-01-02',
   '/attorney-resources': '2027-01-01',
-  '/communities': '2027-01-01',
+  '/communities': '2027-01-02',
   '/divorce-realtor-aliante': '2027-01-02',
   '/divorce-realtor-green-valley': '2027-01-02',
   '/divorce-realtor-inspirada': '2027-01-02',

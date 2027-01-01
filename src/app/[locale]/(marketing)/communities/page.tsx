@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { communities } from '@/lib/communities';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl, siteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -22,9 +22,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Las Vegas Communities | Divorce Real Estate',
+    title: 'Las Vegas Divorce Realtor by Community | 2027',
     description:
-      'Las Vegas and Henderson communities served for divorce real estate—valuations, MLS sales, and buyouts. Find your area hub and call Dr. Jan Duffy for a confidential consult.',
+      'Summerlin, Henderson, Green Valley, and 9 more hubs—valuations, MLS sales, buyouts. Call (702) 500-1955 for a confidential consult.',
     alternates: { canonical, languages },
   };
 }
@@ -54,7 +54,7 @@ export default async function CommunitiesPage(props: CommunitiesPageProps) {
     'Divorce real estate help across Las Vegas, Henderson, Summerlin, North Las Vegas, and Nevada communities.',
     getCanonicalSiteUrl(path, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(communitiesFaqs);
 
