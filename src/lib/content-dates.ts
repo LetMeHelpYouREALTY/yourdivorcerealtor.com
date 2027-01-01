@@ -19,6 +19,8 @@ export const CONTENT_SEO_PASS_2027_01_MARKETING_LEAD = '2027-01-04';
 export const CONTENT_SEO_PASS_2027_01_HUB_LEAD = '2027-01-05';
 /** Pass 34 — /homes + /sell inventory hub extractable leads. */
 export const CONTENT_SEO_PASS_2027_01_INVENTORY_LEAD = '2027-01-06';
+/** Pass 35 — CDRE / “divorce real estate agent Las Vegas” query-shaped extractables. */
+export const CONTENT_SEO_PASS_2027_01_CDRE_QUERY = '2027-01-07';
 
 /**
  * Format an ISO date string for user-visible byline (e.g. "Feb 16, 2025").

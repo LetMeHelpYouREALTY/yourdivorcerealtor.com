@@ -23,8 +23,8 @@ for path in "${GSC_PRIORITY_PATHS[@]}"; do
     echo "FAIL missing ExtractableAnswerBlock: $f" >&2
     fail=1
   fi
-  if ! grep -q 'CONTENT_SEO_PASS_2027_01_LEAD' "$f"; then
-    echo "FAIL missing CONTENT_SEO_PASS_2027_01_LEAD: $f" >&2
+  if ! grep -q 'CONTENT_SEO_PASS_2027_01_' "$f"; then
+    echo "FAIL missing CONTENT_SEO_PASS_2027_01_* date stamp: $f" >&2
     fail=1
   fi
 done

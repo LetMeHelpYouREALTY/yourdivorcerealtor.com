@@ -20,7 +20,15 @@ check() {
 }
 
 fail=0
-check page.tsx CONTENT_SEO_PASS_2027_01_HUB_LEAD || fail=1
+home="$ROOT/src/app/[locale]/(marketing)/page.tsx"
+if ! grep -q 'ExtractableAnswerBlock' "$home"; then
+  echo "FAIL missing ExtractableAnswerBlock: $home" >&2
+  fail=1
+fi
+if ! grep -qE 'CONTENT_SEO_PASS_2027_01_(HUB_LEAD|CDRE_QUERY)' "$home"; then
+  echo "FAIL homepage missing HUB_LEAD or CDRE_QUERY date stamp" >&2
+  fail=1
+fi
 check communities/page.tsx CONTENT_SEO_PASS_2027_01_HUB_LEAD || fail=1
 check homes/page.tsx CONTENT_SEO_PASS_2027_01_INVENTORY_LEAD || fail=1
 check sell/page.tsx CONTENT_SEO_PASS_2027_01_INVENTORY_LEAD || fail=1

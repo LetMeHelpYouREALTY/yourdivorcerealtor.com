@@ -19,7 +19,7 @@ import { StructuredData } from '@/components/seo/StructuredData';
 import { LazyWhenVisible } from '@/components/shared/LazyWhenVisible';
 import {
   CONTENT_LAST_UPDATED,
-  CONTENT_SEO_PASS_2027_01_HUB_LEAD,
+  CONTENT_SEO_PASS_2027_01_CDRE_QUERY,
   toSchemaDateTime,
 } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
@@ -171,7 +171,7 @@ export default async function Index(props: PageProps) {
     'Confidential divorce real estate for Las Vegas and Henderson—home sales, buyouts, and Nevada property division.',
     getCanonicalSiteUrl('/', locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_HUB_LEAD),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CDRE_QUERY),
   );
   const faqPageSchema = generateFAQPageSchema(homeFaqs);
 
@@ -192,7 +192,12 @@ export default async function Index(props: PageProps) {
           <div className="mx-auto max-w-3xl">
             <ExtractableAnswerBlock heading="What does a Las Vegas divorce real estate specialist do?">
               <p>
-                Dr. Jan Duffy coordinates neutral valuations, MLS listings, buyouts, and court-ordered sales so Nevada homeowners can divide property with documented numbers and clear timelines. Start with our
+                Dr. Jan Duffy is a CDRE-trained divorce real estate agent who coordinates neutral valuations, MLS listings, buyouts, and court-ordered sales so Las Vegas and Henderson homeowners divide property with documented numbers and written updates both spouses can share with counsel. Start with our
+                {' '}
+                <Link href="/certified-divorce-real-estate-expert" className="text-blue-600 underline hover:text-blue-700">
+                  divorce real estate agent (CDRE)
+                </Link>
+                ,
                 {' '}
                 <Link href="/divorce-real-estate-guide" className="text-blue-600 underline hover:text-blue-700">
                   divorce real estate guide

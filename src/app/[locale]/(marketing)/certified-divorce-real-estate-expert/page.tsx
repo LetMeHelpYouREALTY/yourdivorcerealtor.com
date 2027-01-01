@@ -4,7 +4,11 @@ import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_LEAD, toSchemaDateTime } from '@/lib/content-dates';
+import {
+  CONTENT_LAST_UPDATED,
+  CONTENT_SEO_PASS_2027_01_CDRE_QUERY,
+  toSchemaDateTime,
+} from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -24,8 +28,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Real Estate Divorce Specialist Las Vegas | CDRE (2027)',
-    description: 'Las Vegas real estate divorce specialist (CDRE-trained): neutral listings, buyouts, court-ordered sales. Call (702) 500-1955 or book online.',
+    title: 'Divorce Real Estate Agent Las Vegas | CDRE Specialist (2027)',
+    description:
+      'Las Vegas divorce real estate agent (CDRE-trained): neutral listings, dual-party updates, buyouts, court-ordered sales. Call (702) 500-1955 or book online.',
     keywords: 'real estate divorce specialist, CDRE real estate agent Nevada, certified divorce real estate expert Las Vegas, divorce real estate certification',
     alternates: { canonical, languages },
   };
@@ -46,6 +51,11 @@ export default async function CDRE(props: ICDREProps) {
       question: 'Why hire a CDRE instead of a traditional agent?',
       answer: 'Divorce deals need court-order compliance, dual-signature workflows, and equity math traditional agents rarely train for. CDRE coursework covers Nevada community property, buyouts, and timeline escalation.',
     },
+    {
+      question: 'What should I confirm before hiring a divorce real estate agent in Las Vegas?',
+      answer:
+        'Get written consent from your divorce attorney before signing a listing agreement, have counsel review the net sheet against the proposed list price, and require written market updates that go to both spouses and their attorneys.',
+    },
   ];
 
   const articleSchema = generateArticleSchema(
@@ -53,7 +63,7 @@ export default async function CDRE(props: ICDREProps) {
     'Real estate divorce specialist in Las Vegas: CDRE-trained neutral listing, buyouts, and court-ordered sales.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_LEAD),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CDRE_QUERY),
   );
   const faqPageSchema = generateFAQPageSchema(cdreFaqs);
   const serviceSchema = generateServiceSchema(
@@ -71,20 +81,25 @@ export default async function CDRE(props: ICDREProps) {
         currentPath={currentPath}
         showHomeValue
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01_LEAD}
+        dateModified={CONTENT_SEO_PASS_2027_01_CDRE_QUERY}
         extractableLead={(
-          <ExtractableAnswerBlock heading="Real estate divorce specialist in Las Vegas">
+          <ExtractableAnswerBlock heading="Who is a divorce real estate agent in Las Vegas?">
             <p>
-              A divorce real estate specialist manages the marital home when emotions and attorneys are involved: pricing, showings, offers, and proceeds per your Nevada settlement. Dr. Jan Duffy brings CDRE-level training—call
+              A divorce real estate agent (often CDRE-certified) runs neutral MLS marketing, valuations, and escrow so the marital home sells or buys out per your Nevada settlement—not one spouse&apos;s side. Dr. Jan Duffy is CDRE-trained at Berkshire Hathaway HomeServices Nevada Properties; call
               {' '}
               <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
               {' '}
-              or read
+              or see
               {' '}
               <Link href="/how-to-sell-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">how to sell during divorce</Link>
-              {' '}
-              for the full process.
+              .
             </p>
+            <p className="mt-3 font-medium text-gray-900">Before you hire:</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-gray-800">
+              <li>Confirm your divorce attorney agrees to the listing agent in writing.</li>
+              <li>Review the net sheet with counsel before you sign a listing agreement.</li>
+              <li>Require written market updates for both parties and their attorneys.</li>
+            </ul>
           </ExtractableAnswerBlock>
         )}
       >
