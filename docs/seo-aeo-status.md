@@ -1,7 +1,7 @@
 # SEO / AEO status — yourdivorcerealtor.com
 
 **Updated:** 2027-01-02 (PT)  
-**Production checks:** `npm run check:seo-all` (FAQ + phone + NAP + GSC-priority meta + prod curl + canonical probe + legacy paths + indexing URLs)
+**Production checks:** `npm run check:seo-all` (FAQ + phone + NAP + GSC-priority meta + **marketing meta phone** + prod curl + canonical probe + legacy paths + indexing URLs)
 
 ## AEO rubric (9 criteria)
 
@@ -15,7 +15,7 @@
 | 6 | Entity `#website` / `#localbusiness` etc. | Pass | `SCHEME_IDS` |
 | 7 | AggregateRating in schema | **Policy skip** | No self-serving review stars (`Testimonials.tsx`). Path to 9/9: cite verified third-party/Google ratings in visible copy only (no fabricated JSON-LD), or keep waiver documented here. |
 | 8 | Sitemap `lastmod` varied | Pass | `PATH_LASTMOD` in `sitemap-lastmod.ts` |
-| 9 | Extractable answers + CTA/NAP | Pass | `check:marketing-phone` — `SITE_PHONE_DISPLAY` in body on all 79 marketing routes (`main` `0e7c974`) |
+| 9 | Extractable answers + CTA/NAP | Pass | `check:marketing-phone` (body NAP) + `check:marketing-meta-phone` (GBP in meta desc., pass 22) |
 
 **Effective score:** 8/9 + documented waiver on #7.
 
