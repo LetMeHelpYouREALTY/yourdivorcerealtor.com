@@ -35,6 +35,14 @@ const PATH_LASTMOD: Record<string, string> = {
   '/divorce-realtor-centennial-hills': '2027-01-01',
   '/divorce-realtor-paradise': '2027-01-01',
   '/divorce-realtor-enterprise': '2027-01-01',
+  '/quitclaim-deed-divorce': '2027-01-01',
+  '/divorce-listing-process': '2027-01-01',
+  '/divorce-real-estate-checklist': '2027-01-01',
+  '/divorce-home-sale-checklist': '2027-01-01',
+  '/divorce-real-estate-timeline': '2027-01-01',
+  '/divorce-home-sale-timeline': '2027-01-01',
+  '/preparing-home-sale-divorce': '2027-01-01',
+  '/home-did-not-sell-during-divorce': '2027-01-01',
 };
 
 /**
