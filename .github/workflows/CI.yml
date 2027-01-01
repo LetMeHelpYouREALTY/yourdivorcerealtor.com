@@ -185,8 +185,21 @@ jobs:
         run: |
           sudo chmod -R 777 test-results
 
+      - name: Skip Chromatic when token unset
+        id: chromatic-auth
+        if: success()
+        env:
+          CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+        run: |
+          if [ -z "$CHROMATIC_PROJECT_TOKEN" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "CHROMATIC_PROJECT_TOKEN not configured — skipping visual regression."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Run visual regression tests
-        if: success() && secrets.CHROMATIC_PROJECT_TOKEN != ''
+        if: success() && steps.chromatic-auth.outputs.skip != 'true'
         uses: chromaui/action@v13
         with:
           playwright: true
