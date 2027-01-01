@@ -1,12 +1,17 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { generateLocaleAlternates } from '@/lib/metadata';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
+  generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type INetProceedsProps = {
   params: Promise<{ locale: string }>;
@@ -19,7 +24,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Calculate Your Divorce Net Proceeds | Dr. Jan Duffy',
-    description: 'Calculate your net proceeds from selling your home during divorce. Understand what you\'ll actually receive after all costs.',
+    description: 'See net proceeds after mortgage, commissions, and closing costs—not just list price. Call Dr. Jan Duffy in Las Vegas to model your divorce sale before you sign.',
     keywords: 'divorce net proceeds, net proceeds calculator, selling home net proceeds',
     alternates: { canonical, languages },
   };
@@ -30,6 +35,24 @@ export default async function NetProceedsCalculator(props: INetProceedsProps) {
   setRequestLocale(locale);
 
   const currentPath = '/divorce-net-proceeds-calculator';
+  const netProceedsFaqs = [
+    {
+      question: 'What costs reduce net proceeds on a divorce home sale?',
+      answer: 'Expect mortgage payoff, title and escrow fees, transfer taxes where applicable, agreed repairs or credits, and listing commissions. Clark County HOA demands and delinquent assessments also come out of proceeds at closing.',
+    },
+    {
+      question: 'When do spouses receive their share of net proceeds?',
+      answer: 'Escrow disburses funds per your divorce decree, stipulation, or court order—often in equal shares after liens clear. Your attorney should approve the settlement statement before signing.',
+    },
+  ];
+  const articleSchema = generateArticleSchema(
+    'Calculate Your Divorce Net Proceeds',
+    'Calculate your net proceeds from selling your home during divorce. Understand what you\'ll actually receive after all costs.',
+    getCanonicalSiteUrl(currentPath, locale),
+    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+  );
+  const faqPageSchema = generateFAQPageSchema(netProceedsFaqs);
   const serviceSchema = generateServiceSchema(
     'Net Proceeds Calculator',
     'Calculate your net proceeds from selling your home during divorce. Understand what you\'ll actually receive after all costs.',
@@ -38,14 +61,29 @@ export default async function NetProceedsCalculator(props: INetProceedsProps) {
 
   return (
     <>
-      <StructuredData data={[serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Calculate Your Divorce Net Proceeds"
         heroSubhead="Know What You'll Actually Receive"
         showHomeValue
         currentPath={currentPath}
+        datePublished={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>What are net proceeds in a Las Vegas divorce sale?</h2>
+          <p>
+            Net proceeds are sale price minus payoffs, commissions, escrow charges, and negotiated credits—the cash your decree divides. Pair estimates with
+            {' '}
+            <Link href="/splitting-house-proceeds-divorce" className="text-blue-600 underline hover:text-blue-700">how proceeds are split</Link>
+            {' '}
+            and call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            so Dr. Jan Duffy stress-tests your settlement against real closing costs.
+          </p>
+
           <h2>Understanding Net Proceeds in Divorce</h2>
           <p>
             When selling your home during divorce, understanding net proceeds—what you'll actually receive after all costs—is essential for property division planning. Net proceeds equal sale price minus mortgage payoff, closing costs, commissions, and other expenses. Dr. Jan Duffy helps you calculate net proceeds accurately, ensuring you understand what you'll actually receive from the sale.
@@ -78,12 +116,12 @@ export default async function NetProceedsCalculator(props: INetProceedsProps) {
 
           <h3>Commissions and Fees</h3>
           <p>
-            Real estate commissions and other fees reduce net proceeds. Dr. Jan Duffy provides transparent information about all costs.
+            Real estate commissions and other professional fees reduce net proceeds. Dr. Jan Duffy helps you understand these costs and how they affect your final distribution.
           </p>
 
-          <h2>Get Net Proceeds Calculation Today</h2>
+          <h2>Get Accurate Net Proceeds Estimates</h2>
           <p>
-            Understanding net proceeds is essential for property division planning. Schedule a consultation with Dr. Jan Duffy today and get an accurate net proceeds calculation for your situation.
+            Accurate net proceeds estimates support fair property division. Schedule a consultation with Dr. Jan Duffy today and get expert guidance on calculating what you'll actually receive from your divorce home sale.
           </p>
         </div>
       </DivorcePageTemplate>

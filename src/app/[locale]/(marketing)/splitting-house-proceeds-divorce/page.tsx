@@ -5,13 +5,15 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/splitting-house-proceeds-divorce';
 
@@ -20,7 +22,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Splitting House Proceeds Divorce | How Proceeds Are Divided | Dr. Jan Duffy',
-    description: 'Complete guide to splitting house proceeds in divorce. Nevada community property laws, 50/50 division, calculating each spouse\'s share, and distribution process. Expert guidance.',
+    description: 'Nevada net proceeds usually split equally after payoffs and closing costs. Learn the math, then call Dr. Jan Duffy in Las Vegas before funds leave escrow.',
     keywords: 'splitting house proceeds divorce, dividing home sale proceeds divorce, divorce proceeds distribution, house sale proceeds divorce',
     alternates: { canonical, languages },
   };
@@ -31,13 +33,24 @@ export default async function SplittingHouseProceedsDivorce(props: PageProps) {
   setRequestLocale(locale);
 
   const currentPath = '/splitting-house-proceeds-divorce';
+  const proceedsFaqs = [
+    {
+      question: 'Are house sale proceeds always split 50/50 in Nevada?',
+      answer: 'Community property creates a presumption of equal division, but your decree or settlement can allocate credits for down-payment reimbursements, separate property contributions, or off-setting assets. Net proceeds—not list price—are what escrow divides.',
+    },
+    {
+      question: 'Who signs the settlement statement at closing?',
+      answer: 'Both spouses or their attorneys typically approve disbursements so each bank account receives the share the decree orders. Title will not release funds without matching court instructions.',
+    },
+  ];
   const articleSchema = generateArticleSchema(
     'Splitting House Proceeds in Divorce: Complete Guide',
     'Complete guide to splitting house proceeds in divorce. Nevada community property laws, 50/50 division, calculating each spouse\'s share, and distribution process.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(proceedsFaqs);
   const serviceSchema = generateServiceSchema(
     'Divorce Proceeds Distribution Services',
     'Complete guide to splitting house proceeds in divorce. Nevada community property laws, 50/50 division, calculating each spouse\'s share, and distribution process.',
@@ -46,16 +59,29 @@ export default async function SplittingHouseProceedsDivorce(props: PageProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Splitting House Proceeds in Divorce: Complete Guide"
         heroSubhead="Understanding How Proceeds Are Divided Fairly"
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>How are house sale proceeds divided in a Nevada divorce?</h2>
+          <p>
+            Escrow pays off liens and closing costs, then distributes remaining net proceeds per your decree—often equally for community property, unless credits apply. Read
+            {' '}
+            <Link href="/community-property-divorce-house" className="text-blue-600 underline hover:text-blue-700">community property and your home</Link>
+            {' '}
+            and call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            so Dr. Jan Duffy aligns the Las Vegas closing statement with your agreement.
+          </p>
+
           <h2>How House Proceeds Are Split in Divorce</h2>
           <p>
             When you sell your house during divorce, the proceeds must be divided between spouses. In Nevada, as a community property state, proceeds are typically divided equally (50/50), but the calculation can be complex. Understanding how proceeds are calculated and distributed helps ensure fair outcomes.

@@ -1,12 +1,17 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { generateLocaleAlternates } from '@/lib/metadata';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
+  generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type IAppraisalProps = {
   params: Promise<{ locale: string }>;
@@ -19,7 +24,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Divorce Appraisal Services Las Vegas | Dr. Jan Duffy',
-    description: 'Professional divorce appraisal services in Las Vegas. Accurate property valuations for property division and court proceedings.',
+    description: 'Neutral Las Vegas divorce appraisals for buyouts and court: comps, condition notes, and equity math. Call Dr. Jan Duffy before you sign a settlement number.',
     keywords: 'divorce appraisal, property appraisal divorce, las vegas divorce appraisal',
     alternates: { canonical, languages },
   };
@@ -30,6 +35,24 @@ export default async function AppraisalServices(props: IAppraisalProps) {
   setRequestLocale(locale);
 
   const currentPath = '/divorce-appraisal-services';
+  const appraisalFaqs = [
+    {
+      question: 'Why order a divorce appraisal instead of using an online estimate?',
+      answer: 'Online estimates miss condition, upgrades, and Clark County comp adjustments. A purpose-built valuation supports mediation, buyout math, and testimony if your Las Vegas case needs a documented market value.',
+    },
+    {
+      question: 'Who hires the appraiser in a Nevada divorce sale?',
+      answer: 'Spouses may agree on one neutral expert, or each side may retain separate opinions. Dr. Jan Duffy aligns brokerage pricing with the appraisal so listing strategy and equity split use the same facts.',
+    },
+  ];
+  const articleSchema = generateArticleSchema(
+    'Divorce Appraisal Services Las Vegas',
+    'Professional divorce appraisal services in Las Vegas. Accurate property valuations for property division and court proceedings.',
+    getCanonicalSiteUrl(currentPath, locale),
+    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+  );
+  const faqPageSchema = generateFAQPageSchema(appraisalFaqs);
   const serviceSchema = generateServiceSchema(
     'Divorce Appraisal Services',
     'Professional divorce appraisal services in Las Vegas. Accurate property valuations for property division and court proceedings.',
@@ -38,14 +61,29 @@ export default async function AppraisalServices(props: IAppraisalProps) {
 
   return (
     <>
-      <StructuredData data={[serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Divorce Appraisal Services Las Vegas"
         heroSubhead="Accurate Valuations for Property Division"
         showHomeValue
         currentPath={currentPath}
+        datePublished={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>When do Las Vegas divorces need a professional appraisal?</h2>
+          <p>
+            Appraisals matter when spouses disagree on value, a buyout needs defensible equity, or a decree references market price instead of an estimate. Start with a
+            {' '}
+            <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">prenegotiation home valuation</Link>
+            {' '}
+            and call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            so Dr. Jan Duffy coordinates comps and listing strategy across Clark County.
+          </p>
+
           <h2>Professional Divorce Appraisal Services</h2>
           <p>
             Accurate property appraisals are essential for property division during divorce. Dr. Jan Duffy provides comprehensive appraisal services specifically designed for divorce situations, ensuring you have accurate, defensible valuations that support property division negotiations and court proceedings.

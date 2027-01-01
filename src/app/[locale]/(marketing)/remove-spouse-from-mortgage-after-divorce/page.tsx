@@ -5,13 +5,15 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/remove-spouse-from-mortgage-after-divorce';
 
@@ -20,7 +22,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Remove Spouse from Mortgage After Divorce | Refinancing Guide | Dr. Jan Duffy',
-    description: 'Complete guide to removing spouse from mortgage after divorce. Refinancing process, lender requirements, quitclaim deeds, and credit protection. Expert guidance from Las Vegas.',
+    description: 'A quitclaim deed does not remove mortgage liability—you need a refinance or sale. Call Dr. Jan Duffy in Las Vegas to coordinate timing with your Nevada decree.',
     keywords: 'remove spouse from mortgage after divorce, refinance house after divorce, remove name from mortgage divorce, divorce mortgage refinancing',
     alternates: { canonical, languages },
   };
@@ -31,13 +33,24 @@ export default async function RemoveSpouseFromMortgageAfterDivorce(props: PagePr
   setRequestLocale(locale);
 
   const currentPath = '/remove-spouse-from-mortgage-after-divorce';
+  const mortgageFaqs = [
+    {
+      question: 'Does a quitclaim deed remove my name from the mortgage?',
+      answer: 'No. The deed transfers ownership interest, but lenders hold both borrowers responsible until the loan is paid off, assumed if allowed, or refinanced into one name.',
+    },
+    {
+      question: 'How long do I have to refinance after divorce in Las Vegas?',
+      answer: 'Deadlines come from your decree, not state statute—common orders allow 60–120 days to close a refinance or list. Missing the date can expose the non-occupying spouse to continued credit risk.',
+    },
+  ];
   const articleSchema = generateArticleSchema(
     'Remove Spouse from Mortgage After Divorce: Complete Guide',
     'Complete guide to removing spouse from mortgage after divorce. Refinancing process, lender requirements, quitclaim deeds, and credit protection.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(mortgageFaqs);
   const serviceSchema = generateServiceSchema(
     'Post-Divorce Mortgage Refinancing Services',
     'Complete guide to removing spouse from mortgage after divorce. Refinancing process, lender requirements, quitclaim deeds, and credit protection.',
@@ -46,15 +59,29 @@ export default async function RemoveSpouseFromMortgageAfterDivorce(props: PagePr
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Remove Spouse from Mortgage After Divorce: Complete Guide"
         heroSubhead="Protect Your Credit and Financial Future"
+        showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>How do you remove a spouse from the mortgage after divorce?</h2>
+          <p>
+            The keeping spouse must qualify for a new loan or sell, because signing a quitclaim alone leaves the ex on the note. Review
+            {' '}
+            <Link href="/refinancing-after-divorce" className="text-blue-600 underline hover:text-blue-700">refinancing after divorce</Link>
+            {' '}
+            and call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            so Dr. Jan Duffy times your Las Vegas sale or buyout with lender requirements.
+          </p>
+
           <h2>Why Remove Spouse from Mortgage?</h2>
           <p>
             After divorce, if one spouse keeps the house, it's essential to remove the other spouse from the mortgage. This protects the removed spouse's credit, eliminates financial liability, and allows them to qualify for new financing. Simply transferring the deed (quitclaim) doesn't remove mortgage liability—refinancing is required.

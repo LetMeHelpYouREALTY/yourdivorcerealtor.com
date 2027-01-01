@@ -14,6 +14,14 @@ const PATH_LASTMOD: Record<string, string> = {
   '/divorce-buyout-options': '2027-01-01',
   '/divorce-settlement-options': '2027-01-01',
   '/divorce-real-estate-guide': '2027-01-01',
+  '/divorce-real-estate-documents': '2027-01-01',
+  '/divorce-home-sale-taxes-nevada': '2027-01-01',
+  '/divorce-appraisal-services': '2027-01-01',
+  '/one-spouse-wont-sell-house-divorce': '2027-01-01',
+  '/divorce-home-equity-calculator': '2027-01-01',
+  '/divorce-net-proceeds-calculator': '2027-01-01',
+  '/splitting-house-proceeds-divorce': '2027-01-01',
+  '/remove-spouse-from-mortgage-after-divorce': '2027-01-01',
 };
 
 /**

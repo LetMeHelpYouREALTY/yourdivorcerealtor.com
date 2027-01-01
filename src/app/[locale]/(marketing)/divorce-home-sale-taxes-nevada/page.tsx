@@ -5,13 +5,15 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/divorce-home-sale-taxes-nevada';
 
@@ -20,7 +22,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Divorce Home Sale Taxes Nevada | Tax Guide | Dr. Jan Duffy',
-    description: 'Complete guide to divorce home sale taxes in Nevada. Capital gains tax, exemptions, Nevada tax considerations, and strategies to minimize taxes. Expert guidance.',
+    description: 'Nevada has no state income tax, but federal capital gains still apply. See sale timing and exclusions—then call Dr. Jan Duffy in Las Vegas to plan your divorce listing.',
     keywords: 'divorce home sale taxes Nevada, Nevada divorce home sale tax, capital gains tax Nevada divorce, home sale tax divorce',
     alternates: { canonical, languages },
   };
@@ -31,13 +33,24 @@ export default async function DivorceHomeSaleTaxesNevada(props: PageProps) {
   setRequestLocale(locale);
 
   const currentPath = '/divorce-home-sale-taxes-nevada';
+  const taxFaqs = [
+    {
+      question: 'Do I pay state income tax when I sell our house in a Nevada divorce?',
+      answer: 'Nevada does not tax wage or capital gains income at the state level, so most sellers focus on federal capital gains rules and the primary-residence exclusion. Your CPA still should confirm how filing status and timing affect your return.',
+    },
+    {
+      question: 'Can we use the $500,000 home sale exclusion if we sell before the divorce is final?',
+      answer: 'Married couples filing jointly may qualify for up to $500,000 of excluded gain if ownership and use tests are met. After divorce, each ex-spouse generally has their own $250,000 cap—sale timing should match your decree and tax advice.',
+    },
+  ];
   const articleSchema = generateArticleSchema(
     'Divorce Home Sale Taxes Nevada: Complete Tax Guide',
     'Complete guide to divorce home sale taxes in Nevada. Capital gains tax, exemptions, Nevada tax considerations, and strategies to minimize taxes.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(taxFaqs);
   const serviceSchema = generateServiceSchema(
     'Nevada Divorce Home Sale Tax Services',
     'Complete guide to divorce home sale taxes in Nevada. Capital gains tax, exemptions, Nevada tax considerations, and strategies to minimize taxes.',
@@ -46,15 +59,29 @@ export default async function DivorceHomeSaleTaxesNevada(props: PageProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Divorce Home Sale Taxes Nevada: Complete Tax Guide"
         heroSubhead="Understand Tax Implications and Minimize Your Tax Burden"
+        showHomeValue
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
         currentPath={currentPath}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>How are divorce home sale taxes handled in Nevada?</h2>
+          <p>
+            Nevada does not levy state income tax on home sale gains, but federal capital gains and the primary-residence exclusion still apply based on ownership, use, and whether you file jointly or separately. Pair tax planning with a
+            {' '}
+            <Link href="/capital-gains-tax-divorce-home-sale" className="text-blue-600 underline hover:text-blue-700">capital gains guide for divorce sales</Link>
+            {' '}
+            and call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            to time your Las Vegas listing with Dr. Jan Duffy.
+          </p>
+
           <h2>Nevada Divorce Home Sale Tax Overview</h2>
           <p>
             When you sell your home during divorce in Nevada, understanding tax implications is essential. Nevada has no state income tax, which is a significant advantage, but you still need to consider federal capital gains tax. This guide explains everything you need to know about taxes when selling your home during divorce in Nevada.

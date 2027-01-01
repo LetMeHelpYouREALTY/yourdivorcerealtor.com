@@ -5,13 +5,15 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/one-spouse-wont-sell-house-divorce';
 
@@ -20,7 +22,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'One Spouse Won\'t Sell House Divorce | Forced Sale Divorce Nevada | Dr. Jan Duffy',
-    description: 'What to do when one spouse won\'t sell house during divorce. Legal options, forced sale divorce Nevada, court-ordered sales, and mediation strategies. Expert guidance.',
+    description: 'Stuck when your ex won\'t list? Nevada court-ordered sales, mediation, and buyout paths explained. Call Dr. Jan Duffy in Las Vegas for a neutral sale plan.',
     keywords: 'one spouse won\'t sell house divorce, forced sale divorce Nevada, court ordered home sale divorce, spouse refusing to sell house',
     alternates: { canonical, languages },
   };
@@ -31,13 +33,24 @@ export default async function OneSpouseWontSellHouseDivorce(props: PageProps) {
   setRequestLocale(locale);
 
   const currentPath = '/one-spouse-wont-sell-house-divorce';
+  const wontSellFaqs = [
+    {
+      question: 'Can a Nevada court force the sale of our marital home?',
+      answer: 'When spouses cannot agree, a Clark County judge may order the property listed and sold, often with terms for commissions, deadlines, and distribution of net proceeds. Your family law attorney petitions the court; Dr. Jan Duffy executes the court-ordered listing.',
+    },
+    {
+      question: 'What if my spouse wants a buyout instead of selling?',
+      answer: 'A buyout requires agreeing on value, financing, and removal from the mortgage. If numbers stall the sale, mediation or a neutral broker price opinion can unblock negotiations before litigation.',
+    },
+  ];
   const articleSchema = generateArticleSchema(
     'One Spouse Won\'t Sell House Divorce: Your Legal Options',
     'What to do when one spouse won\'t sell house during divorce. Legal options, forced sale divorce Nevada, court-ordered sales, and mediation strategies.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(wontSellFaqs);
   const serviceSchema = generateServiceSchema(
     'Forced Sale Divorce Services',
     'What to do when one spouse won\'t sell house during divorce. Legal options, forced sale divorce Nevada, court-ordered sales, and mediation strategies.',
@@ -46,15 +59,29 @@ export default async function OneSpouseWontSellHouseDivorce(props: PageProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="One Spouse Won't Sell House Divorce: Your Legal Options"
         heroSubhead="Navigate Forced Sales and Court-Ordered Solutions"
+        showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>What can you do if your spouse won&apos;t sell the house?</h2>
+          <p>
+            Start with a written listing agreement authorized by your decree or stipulation, then explore mediation, buyout, or a court-ordered sale under Nevada family law. Review
+            {' '}
+            <Link href="/court-ordered-home-sale" className="text-blue-600 underline hover:text-blue-700">court-ordered home sale steps</Link>
+            {' '}
+            and call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            so Dr. Jan Duffy can list neutrally in Las Vegas while counsel handles the motion.
+          </p>
+
           <h2>When One Spouse Refuses to Sell</h2>
           <p>
             One of the most challenging situations in divorce real estate occurs when one spouse refuses to sell the house. This can delay your divorce resolution, create financial strain, and prevent you from moving forward. Understanding your legal options and working with a divorce real estate specialist helps you navigate this difficult situation effectively.
