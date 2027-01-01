@@ -3,15 +3,15 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { RealScoutCondoListings } from '@/components/widgets/RealScoutCondoListings';
-import { RealScoutFamilyHomes } from '@/components/widgets/RealScoutFamilyHomes';
-import { RealScoutHomeValue } from '@/components/widgets/RealScoutHomeValue';
-import { generateLocaleAlternates } from '@/lib/metadata';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
+  generateArticleSchema,
+  generateFAQPageSchema,
   generateLocalBusinessSchema,
   generateServiceSchema,
-
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type ISummerlinProps = {
   params: Promise<{ locale: string }>;
@@ -24,7 +24,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Summerlin Divorce Realtor | Divorce Realtor Summerlin | Dr. Jan Duffy',
-    description: 'Divorce realtor Summerlin helping divorcing homeowners. Summerlin divorce home sale expert. Property division, home sales, and buyouts in Summerlin, Las Vegas.',
+    description:
+      'Summerlin divorce realtor for valuations, buyouts, and MLS listings. Neutral process, court-order timelines—call Dr. Jan Duffy in Las Vegas to plan your sale.',
     keywords: 'divorce realtor Summerlin, Summerlin divorce realtor, Summerlin divorce home sale, divorce real estate Summerlin, divorce realtor Summerlin Las Vegas',
     alternates: { canonical, languages },
   };
@@ -34,21 +35,62 @@ export default async function Summerlin(props: ISummerlinProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
   const currentPath = '/divorce-realtor-summerlin';
+  const summerlinFaqs = [
+    {
+      question: 'Do both spouses have to agree to list a Summerlin home during divorce?',
+      answer:
+        'Nevada community-property rules usually require both titled owners to sign listing and sale documents unless your decree or a court order authorizes one spouse to act. Dr. Jan Duffy coordinates signatures and timelines so MLS marketing does not stall.',
+    },
+    {
+      question: 'How is a Summerlin home valued for property division?',
+      answer:
+        'Use recent closed sales in the same Summerlin village with similar living area, upgrades, and lot. A neutral CMA or appraisal supports buyout math; Dr. Jan Duffy documents comps for attorneys and mediators.',
+    },
+  ];
   const localBusinessSchema = generateLocalBusinessSchema('Summerlin');
   const serviceSchema = generateServiceSchema(
     'Summerlin Divorce Real Estate Services',
     'Divorce realtor Summerlin helping divorcing homeowners. Summerlin divorce home sale expert. Property division, home sales, and buyouts in Summerlin, Las Vegas.',
     'Summerlin',
   );
+  const articleSchema = generateArticleSchema(
+    'Divorce Realtor Summerlin',
+    'Divorce realtor services for Summerlin homeowners: valuation, MLS listing, and buyouts during Nevada property division.',
+    getCanonicalSiteUrl(currentPath, locale),
+    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+  );
+  const faqPageSchema = generateFAQPageSchema(summerlinFaqs);
   return (
     <>
-      <StructuredData data={[localBusinessSchema, serviceSchema]} />
+      <StructuredData data={[localBusinessSchema, serviceSchema, articleSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Divorce Realtor Summerlin"
         heroSubhead="Summerlin Divorce Home Sale Expert"
+        showHomeValue
+        showCondoListings
+        showFamilyHomes
         currentPath={currentPath}
+        datePublished={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>Who helps with divorce home sales in Summerlin?</h2>
+          <p>
+            A Summerlin divorce realtor lines up village-level comps, net proceeds, and MLS timing so both sides can choose sell, buyout, or co-own without guesswork. Dr. Jan Duffy works across The Trails, The Paseos, and other villages—pair this page with our
+            {' '}
+            <Link href="/divorce-summerlin-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">
+              Summerlin homes for sale during divorce
+            </Link>
+            {' '}
+            hub or call
+            {' '}
+            <a href={`tel:${SITE_PHONE_TEL}`} className="text-blue-600 underline hover:text-blue-700">
+              {SITE_PHONE_DISPLAY}
+            </a>
+            {' '}
+            for a confidential consult.
+          </p>
           <h2>Summerlin Divorce Real Estate Expertise</h2>
           <p>
             Summerlin is one of Las Vegas's premier master-planned communities, known for its quality of life, excellent amenities, and strong real estate values. When you're going through a divorce in Summerlin, you need a real estate professional who understands both the local market and the unique challenges of divorce transactions. Dr. Jan Duffy brings specialized expertise to Summerlin divorcing homeowners, ensuring your property transaction supports your overall divorce resolution.
@@ -106,9 +148,6 @@ export default async function Summerlin(props: ISummerlinProps) {
           </p>
         </div>
       </DivorcePageTemplate>
-      <RealScoutHomeValue />
-      <RealScoutCondoListings />
-      <RealScoutFamilyHomes />
     </>
   );
 }
