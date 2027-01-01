@@ -31,6 +31,8 @@ check_page() {
 
 check_page "/" "What does a Las Vegas divorce real estate specialist do?"
 check_page "/communities" "Does Dr. Jan Duffy serve all Las Vegas Valley communities"
+check_page "/homes" "Where do I search homes during a Las Vegas divorce?"
+check_page "/sell" "How do I list a home during divorce in Las Vegas?"
 
 for path in "${GSC_PRIORITY_PATHS[@]}"; do
   curl -sL "${BASE}${path}" -o "$tmp"

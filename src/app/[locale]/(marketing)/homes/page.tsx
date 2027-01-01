@@ -3,10 +3,16 @@ import type { PageProps } from '@/types';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
+import { ExtractableAnswerBlock } from '@/components/seo/ExtractableAnswerBlock';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { VisibleNapBlock } from '@/components/seo/VisibleNapBlock';
-import { generateLocaleAlternates } from '@/lib/metadata';
-import { generateFAQPageSchema, generateServiceSchema } from '@/lib/schema';
+import {
+  CONTENT_LAST_UPDATED,
+  CONTENT_SEO_PASS_2027_01_INVENTORY_LEAD,
+  toSchemaDateTime,
+} from '@/lib/content-dates';
+import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
+import { generateArticleSchema, generateFAQPageSchema, generateServiceSchema } from '@/lib/schema';
 import {
   BROKERAGE_NAME,
   REAL_ESTATE_LICENSE_NV,
@@ -43,6 +49,13 @@ export default async function HomesPage(props: PageProps) {
     },
   ];
   const faqPageSchema = generateFAQPageSchema(homesFaqs);
+  const articleSchema = generateArticleSchema(
+    'Homes for Sale — Las Vegas Area Divorce Real Estate',
+    'Browse divorce-focused home search resources and MLS tools for Las Vegas Valley clients.',
+    getCanonicalSiteUrl(path, locale),
+    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_INVENTORY_LEAD),
+  );
   const serviceSchema = generateServiceSchema(
     'Homes Search During Divorce',
     'Divorce-focused home search resources for Las Vegas Valley clients.',
@@ -51,22 +64,21 @@ export default async function HomesPage(props: PageProps) {
 
   return (
     <>
-      <StructuredData data={[serviceSchema, faqPageSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <div className="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl">
-          <h2 className="mb-3 text-lg font-semibold text-gray-900">
-            Where do I search homes during a Las Vegas divorce?
-          </h2>
-          <p className="mb-6 text-gray-700">
-            Use the homepage widgets for live MLS data, then these city guides for divorce timing and equity context—or call
-            {' '}
-            <a href={SITE_PHONE_TEL} className="font-semibold text-blue-600 hover:underline">
-              {SITE_PHONE_DISPLAY}
-            </a>
-            {' '}
-            for a curated search.
-          </p>
-          <h1 className="mb-4 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+          <ExtractableAnswerBlock heading="Where do I search homes during a Las Vegas divorce?">
+            <p>
+              Use the homepage widgets for live MLS data, then these city guides for divorce timing and equity context—or call
+              {' '}
+              <a href={SITE_PHONE_TEL} className="font-semibold text-blue-600 hover:underline">
+                {SITE_PHONE_DISPLAY}
+              </a>
+              {' '}
+              for a curated search aligned with your settlement timeline.
+            </p>
+          </ExtractableAnswerBlock>
+          <h1 className="mt-8 mb-4 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
             Homes for Sale — Las Vegas Area
           </h1>
           <p className="mb-8 text-lg leading-relaxed text-pretty text-gray-700">

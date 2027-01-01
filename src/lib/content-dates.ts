@@ -17,6 +17,8 @@ export const CONTENT_SEO_PASS_2027_01_LEAD = '2027-01-03';
 export const CONTENT_SEO_PASS_2027_01_MARKETING_LEAD = '2027-01-04';
 /** Pass 30 — homepage + /communities extractable lead blocks. */
 export const CONTENT_SEO_PASS_2027_01_HUB_LEAD = '2027-01-05';
+/** Pass 34 — /homes + /sell inventory hub extractable leads. */
+export const CONTENT_SEO_PASS_2027_01_INVENTORY_LEAD = '2027-01-06';
 
 /**
  * Format an ISO date string for user-visible byline (e.g. "Feb 16, 2025").
