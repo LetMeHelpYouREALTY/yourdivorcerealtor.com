@@ -6,8 +6,8 @@
 const PATH_LASTMOD: Record<string, string> = {
   '/': '2027-01-01',
   '/divorce-home-valuation': '2027-01-01',
-  '/can-i-sell-my-house-during-divorce': '2027-01-01',
-  '/how-to-sell-house-during-divorce': '2027-01-01',
+  '/can-i-sell-my-house-during-divorce': '2027-01-02',
+  '/how-to-sell-house-during-divorce': '2027-01-02',
   '/certified-divorce-real-estate-expert': '2027-01-01',
   '/community-property-divorce-house': '2027-01-01',
   '/selling-home-during-divorce': '2027-01-01',

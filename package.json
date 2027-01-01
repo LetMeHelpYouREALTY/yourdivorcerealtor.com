@@ -32,7 +32,7 @@
     "check:marketing-faq": "bash scripts/check-marketing-faq.sh",
     "check:aeo-local": "bash scripts/check-aeo-local.sh",
     "check:marketing-phone": "bash scripts/check-marketing-phone-body.sh",
-    "check:seo-all": "npm run check:marketing-faq && npm run check:marketing-phone && npm run check:seo-aeo && bash scripts/probe-legacy-gsc-paths.sh",
+    "check:seo-all": "npm run check:marketing-faq && npm run check:marketing-phone && npm run check:seo-aeo && bash scripts/probe-sitemap-canonicals.sh && bash scripts/probe-legacy-gsc-paths.sh",
     "commit": "commit",
     "test": "vitest run",
     "test:e2e": "playwright test",

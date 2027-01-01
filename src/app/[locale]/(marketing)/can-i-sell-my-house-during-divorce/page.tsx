@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -21,8 +21,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Can I Sell My House During Divorce? Nevada Rules (2027)',
-    description: 'Yes—most Nevada divorces allow selling the marital home with agreement or court approval. Las Vegas steps for title, timing, proceeds, and when to call (702) 500-1955.',
+    title: 'Selling House During Divorce? Can I Sell in Nevada (2027)',
+    description: 'Yes—most Nevada divorces let you sell the marital home with both signatures or a court order. Las Vegas checklist for title, timing, proceeds, and (702) 500-1955.',
     keywords: 'can I sell my house during divorce, selling house during divorce, selling house during divorce legal, divorce home sale requirements, sell house before divorce final',
     alternates: { canonical, languages },
   };
@@ -54,7 +54,7 @@ export default async function CanISellMyHouseDuringDivorce(props: PageProps) {
     'Yes—in most Nevada divorces you can sell the marital home with agreement or court approval. Learn requirements and next steps for Las Vegas homeowners.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(canSellFaqs);
   const serviceSchema = generateServiceSchema(
@@ -72,7 +72,7 @@ export default async function CanISellMyHouseDuringDivorce(props: PageProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>Can I sell my house during divorce?</h2>

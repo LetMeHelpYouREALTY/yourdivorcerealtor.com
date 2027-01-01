@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -21,8 +21,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'How to Sell a House During Divorce — Las Vegas Steps',
-    description: 'Sell during divorce in Las Vegas: valuation, court orders, listing, and splitting proceeds. Neutral realtor checklist—schedule or call (702) 500-1955.',
+    title: 'How to Sell a House During a Divorce | Las Vegas Steps (2027)',
+    description: 'Step-by-step: sell during divorce in Las Vegas—valuation, court orders, neutral listing, and splitting proceeds. Call (702) 500-1955 or book online.',
     keywords: 'how to sell house during divorce, how to sell a house during a divorce, selling house during divorce, divorce home sale process, selling marital home divorce',
     alternates: { canonical, languages },
   };
@@ -53,7 +53,7 @@ export default async function HowToSellHouseDuringDivorce(props: PageProps) {
     'How to sell a house during divorce in Las Vegas: valuation, court orders, listing, and proceeds.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(howToSellFaqs);
   const serviceSchema = generateServiceSchema(
@@ -69,7 +69,7 @@ export default async function HowToSellHouseDuringDivorce(props: PageProps) {
         h1="How to Sell a House During Divorce — Las Vegas"
         heroSubhead="Step-by-step from valuation to closing"
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
         showHomeValue
         currentPath={currentPath}
       >
