@@ -43,6 +43,14 @@ const PATH_LASTMOD: Record<string, string> = {
   '/divorce-home-sale-timeline': '2027-01-01',
   '/preparing-home-sale-divorce': '2027-01-01',
   '/home-did-not-sell-during-divorce': '2027-01-01',
+  '/divorce-realtor-spring-valley': '2027-01-01',
+  '/divorce-realtor-aliante': '2027-01-01',
+  '/divorce-realtor-mountains-edge': '2027-01-01',
+  '/divorce-realtor-inspirada': '2027-01-01',
+  '/divorce-realtor-southern-highlands': '2027-01-01',
+  '/divorce-realtor-green-valley': '2027-01-01',
+  '/divorce-realtor-north-las-vegas': '2027-01-01',
+  '/selling-house-during-divorce-nevada-guide': '2027-01-01',
 };
 
 /**

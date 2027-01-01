@@ -1,13 +1,17 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { generateLocaleAlternates } from '@/lib/metadata';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
+  generateArticleSchema,
+  generateFAQPageSchema,
   generateLocalBusinessSchema,
   generateServiceSchema,
-
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type IMountainsEdgeProps = {
   params: Promise<{ locale: string }>;
@@ -20,7 +24,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
     title: 'Mountains Edge Las Vegas Divorce Realtor | Divorce Real Estate Agent Mountains Edge NV | Dr. Jan Duffy',
-    description: 'Mountains Edge Las Vegas divorce realtor supporting homeowners with valuations, listings, and property division during divorce. Call (702) 500-1955.',
+    description:
+      'Mountains Edge divorce realtor for southwest Las Vegas listings and buyouts. Call Dr. Jan Duffy for neutral comps tied to your property split.',
     keywords: 'Mountains Edge Las Vegas divorce realtor, divorce real estate agent Mountains Edge NV, selling house divorce Mountains Edge, southwest Las Vegas divorce agent',
     alternates: { canonical, languages },
   };
@@ -30,22 +35,59 @@ export default async function MountainsEdge(props: IMountainsEdgeProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
   const currentPath = '/divorce-realtor-mountains-edge';
+  const mountainsEdgeFaqs = [
+    {
+      question: 'Do newer Mountains Edge builds need different comps than resale homes?',
+      answer:
+        'Yes—match build year, elevation upgrades, and HOA bundles. New construction nearby can pressure resale pricing; Dr. Jan Duffy tracks both when you set list price or buyout value.',
+    },
+    {
+      question: 'How soon can we close a Mountains Edge sale during divorce?',
+      answer:
+        'Timeline depends on buyer financing, HOA docs, and whether both spouses sign. Build buffer past mediation dates so a delayed closing does not breach your decree.',
+    },
+  ];
   const localBusinessSchema = generateLocalBusinessSchema('Mountains Edge');
   const serviceSchema = generateServiceSchema(
     'Mountains Edge Divorce Real Estate Services',
     'Mountains Edge Las Vegas divorce realtor supporting homeowners with valuations, listings, and property division during divorce.',
     'Mountains Edge',
   );
+  const articleSchema = generateArticleSchema(
+    'Mountains Edge Las Vegas Divorce Realtor',
+    'Divorce real estate services for Mountains Edge homeowners.',
+    getCanonicalSiteUrl(currentPath, locale),
+    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+  );
+  const faqPageSchema = generateFAQPageSchema(mountainsEdgeFaqs);
   return (
     <>
-      <StructuredData data={[localBusinessSchema, serviceSchema]} />
+      <StructuredData data={[localBusinessSchema, serviceSchema, articleSchema, faqPageSchema]} />
       <DivorcePageTemplate
         h1="Mountains Edge Las Vegas Divorce Realtor"
         heroSubhead="Divorce Real Estate Agent Mountains Edge NV"
         showHomeValue
         currentPath={currentPath}
+        datePublished={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>Who helps with divorce sales in Mountains Edge?</h2>
+          <p>
+            Mountains Edge sellers need southwest Las Vegas comps with HOA and elevation adjustments. Dr. Jan Duffy prepares net sheets for buyout talks—see
+            {' '}
+            <Link href="/divorce-las-vegas-homes-for-sale" className="text-blue-600 underline hover:text-blue-700">
+              Las Vegas homes for sale during divorce
+            </Link>
+            {' '}
+            or call
+            {' '}
+            <a href={`tel:${SITE_PHONE_TEL}`} className="text-blue-600 underline hover:text-blue-700">
+              {SITE_PHONE_DISPLAY}
+            </a>
+            .
+          </p>
           <h2>Mountains Edge Divorce Real Estate Expertise</h2>
           <p>
             Mountains Edge is a master-planned community in southwest Las Vegas offering newer homes and family amenities. When going through divorce in Mountains Edge, you need specialized real estate expertise. Dr. Jan Duffy provides comprehensive divorce real estate services for Mountains Edge homeowners.
