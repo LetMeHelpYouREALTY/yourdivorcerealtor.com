@@ -31,6 +31,7 @@ check_page() {
 
 check_page "/" "What does a Las Vegas divorce real estate specialist do?"
 check_page "/certified-divorce-real-estate-expert" "Who is a divorce real estate agent in Las Vegas?"
+check_page "/divorce-real-estate-agent-las-vegas" "Who is the best divorce real estate agent in Las Vegas"
 check_page "/communities" "Does Dr. Jan Duffy serve all Las Vegas Valley communities"
 check_page "/homes" "Where do I search homes during a Las Vegas divorce?"
 check_page "/sell" "How do I list a home during divorce in Las Vegas?"

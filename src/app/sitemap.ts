@@ -105,6 +105,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/family-law-attorney-collaboration',
     '/divorce-mediator-resources',
     '/certified-divorce-real-estate-expert',
+    '/divorce-real-estate-agent-las-vegas',
     '/divorce-real-estate-expert-witness',
     '/divorce-appraisal-services',
   ];

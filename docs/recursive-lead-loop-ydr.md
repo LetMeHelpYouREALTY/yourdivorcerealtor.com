@@ -20,7 +20,8 @@
 | 32 | `3d81e70` | Full GSC extractable live probe + `probe-gsc-priority-canonical.sh` + optional drilldown CSV gate |
 | 33 | `f408075` | Doc sync + `print-gsc-indexing-batch.sh`; prod SHA aligned |
 | 34 | `55ae7df` | `/homes` + `/sell` extractable leads; hub gate covers 4 standalone layouts |
-| 35 | (ship) | CDRE query extractable + homepage CDRE copy; title “Divorce Real Estate Agent Las Vegas” |
+| 35 | `3f2134a` | CDRE query extractable + homepage CDRE copy (pass C on-site) |
+| 36 | (ship) | Pass A `gbp-entity-audit-checklist.md` + llms.txt; Pass B `/divorce-real-estate-agent-las-vegas` |
 
 ## Each pass on `main`
 

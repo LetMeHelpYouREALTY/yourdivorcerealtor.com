@@ -4,11 +4,12 @@
  */
 /** Only URLs with a verified editorial change get lastmod (Google / Vercel guidance). */
 const PATH_LASTMOD: Record<string, string> = {
-  '/': '2027-01-02',
   '/divorce-home-valuation': '2027-01-02',
   '/can-i-sell-my-house-during-divorce': '2027-01-02',
   '/how-to-sell-house-during-divorce': '2027-01-02',
-  '/certified-divorce-real-estate-expert': '2027-01-02',
+  '/certified-divorce-real-estate-expert': '2027-01-07',
+  '/divorce-real-estate-agent-las-vegas': '2027-01-08',
+  '/': '2027-01-07',
   '/community-property-divorce-house': '2027-01-02',
   '/selling-home-during-divorce': '2027-01-02',
   '/divorce-buyout-options': '2027-01-02',

@@ -20,6 +20,7 @@
 | 11 | https://www.yourdivorcerealtor.com/divorce-real-estate-guide | Hub + internal links |
 | 12 | https://www.yourdivorcerealtor.com/divorce-appraisal-services | Appraisal service query |
 | 13 | https://www.yourdivorcerealtor.com/divorce-property-division | Who gets the house / division intent (`llms.txt`) |
+| 14 | https://www.yourdivorcerealtor.com/divorce-real-estate-agent-las-vegas | Pass B query landing — “divorce real estate agent Las Vegas” |
 
 **Do not request:** apex host, `/en/*`, `/fr/*`, auth paths, or junk probe URLs (`/$`, `/%24`, etc.).
 

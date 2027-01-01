@@ -138,7 +138,14 @@ export default async function CDRE(props: ICDREProps) {
 
           <h2>Get CDRE-Level Service Today</h2>
           <p>
-            When you work with Dr. Jan Duffy, you receive CDRE-level expertise and specialized service. Schedule a consultation today and experience the difference specialized divorce real estate expertise makes.
+            When you work with Dr. Jan Duffy, you receive CDRE-level expertise and specialized service. For the exact query
+            {' '}
+            <strong>divorce real estate agent Las Vegas</strong>
+            , see the dedicated
+            {' '}
+            <Link href="/divorce-real-estate-agent-las-vegas" className="text-blue-600 underline hover:text-blue-700">Las Vegas divorce real estate agent</Link>
+            {' '}
+            page. Schedule a consultation today and experience the difference specialized divorce real estate expertise makes.
           </p>
         </div>
       </DivorcePageTemplate>
