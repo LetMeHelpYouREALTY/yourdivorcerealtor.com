@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -20,9 +20,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Selling House During Divorce Nevada | 2027 Guide',
+    title: 'Selling Your Home During a Divorce | Nevada Guide (2027)',
     description:
-      'Nevada divorce home sales: community property, court orders, MLS timing in Las Vegas. Plan before mediation—call (702) 500-1955.',
+      'Selling your home during a divorce in Nevada: community property, court orders, and MLS timing in Las Vegas. Plan before mediation—call (702) 500-1955.',
     keywords: 'selling house during divorce Nevada, Nevada divorce home sale, divorce property division Nevada, Nevada community property divorce',
     alternates: { canonical, languages },
   };
@@ -50,7 +50,7 @@ export default async function SellingHouseDuringDivorceNevadaGuide(props: PagePr
     'Complete ultimate guide to selling house during divorce in Nevada. Nevada laws, community property, court orders, timelines, and expert strategies. Everything you need to know.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(nevadaGuideFaqs);
   const serviceSchema = generateServiceSchema(
@@ -66,7 +66,7 @@ export default async function SellingHouseDuringDivorceNevadaGuide(props: PagePr
         h1="Ultimate Guide: Selling House During Divorce in Nevada"
         heroSubhead="Complete Guide to Nevada Divorce Real Estate"
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
         showHomeValue
         currentPath={currentPath}
       >

@@ -13,7 +13,7 @@
 | 4 | robots AI allowlist (≥18 UAs) | Pass | 20 UAs + `Disallow: /_next/` |
 | 5 | `llms.txt` live | Pass | `/llms.txt` → 200 |
 | 6 | Entity `#website` / `#localbusiness` etc. | Pass | `SCHEME_IDS` |
-| 7 | AggregateRating in schema | **Policy skip** | No self-serving review stars (`Testimonials.tsx`) |
+| 7 | AggregateRating in schema | **Policy skip** | No self-serving review stars (`Testimonials.tsx`). Path to 9/9: cite verified third-party/Google ratings in visible copy only (no fabricated JSON-LD), or keep waiver documented here. |
 | 8 | Sitemap `lastmod` varied | Pass | `PATH_LASTMOD` in `sitemap-lastmod.ts` |
 | 9 | Extractable answers + CTA/NAP | Pass | `check:marketing-phone` — `SITE_PHONE_DISPLAY` in body on all 79 marketing routes (`main` `0e7c974`) |
 

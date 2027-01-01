@@ -12,9 +12,14 @@ test "$UA_COUNT" -ge "${MIN_UAS:-18}"
 test "$GPT" -ge 1
 
 echo "== llms.txt =="
+llms_body=$(curl -sL "$BASE/llms.txt")
 code=$(curl -s -o /dev/null -w "%{http_code}" "$BASE/llms.txt")
 echo "HTTP $code"
 test "$code" = "200"
+for needle in can-i-sell-my-house-during-divorce divorce-home-valuation community-property-divorce-house; do
+  echo "$llms_body" | grep -q "$needle" || { echo "FAIL llms.txt missing $needle"; exit 1; }
+done
+echo "llms.txt includes top GSC citation URLs"
 
 echo "== GSC junk paths (410) =="
 JUNK_PATHS=("/\$" "/%24" "/&" "/%26")

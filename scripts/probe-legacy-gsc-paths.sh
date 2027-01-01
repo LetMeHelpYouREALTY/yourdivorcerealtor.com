@@ -3,10 +3,12 @@
 set -euo pipefail
 BASE="${1:-https://www.yourdivorcerealtor.com}"
 paths=(
-  /sign-in /sign-up /dashboard /dashboard/user-profile
+  /sign-in /sign-up /sign-in/factor-one /sign-up/continue
+  /dashboard /dashboard/user-profile /dashboard/organization
   /en/sign-in /en/dashboard /fr/contact /fr/
-  /clerk /api/ /api/ai/run /api/health
-  /counter /wp-admin /xmlrpc.php
+  /clerk /api/ /api/ai/run /api/health /api/leads/submit
+  /counter /portfolio /homes /sell /wp-admin /xmlrpc.php
+  '/$' '/%24' '/&' '/%26'
   /_next/static/chunks/fake.js
 )
 echo "Probing $BASE (expect 301/308/404/410, not 5xx)"
