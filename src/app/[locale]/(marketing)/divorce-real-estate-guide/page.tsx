@@ -62,6 +62,7 @@ export default async function CompleteGuide(props: IGuideProps) {
     { name: 'What to do with the house in divorce', url: `${siteUrl}/what-to-do-with-house-in-divorce` },
     { name: 'Selling during divorce — Nevada guide', url: `${siteUrl}/selling-house-during-divorce-nevada-guide` },
     { name: 'Divorce appraisal services', url: `${siteUrl}/divorce-appraisal-services` },
+    { name: 'Who gets the house in a Nevada divorce', url: `${siteUrl}/divorce-property-division` },
   ]);
   const serviceSchema = generateServiceSchema(
     'Divorce Real Estate Guide Services',

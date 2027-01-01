@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Smoke-test the 12 URLs in docs/gsc-indexing-request-list.md (expect 200 on www).
+# Smoke-test GSC priority URLs in docs/gsc-indexing-request-list.md (expect 200 on www).
 set -euo pipefail
 
 BASE="${1:-https://www.yourdivorcerealtor.com}"
@@ -17,6 +17,7 @@ PATHS=(
   /selling-house-during-divorce-nevada-guide
   /divorce-real-estate-guide
   /divorce-appraisal-services
+  /divorce-property-division
 )
 
 fail=0

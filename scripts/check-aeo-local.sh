@@ -6,6 +6,7 @@ cd "$ROOT"
 npm run check:marketing-faq
 npm run check:marketing-phone
 npm run check:marketing-nap
+npm run check:gsc-priority-meta
 npm run check:types
 if [[ -n "${BASE:-}" ]]; then
   npm run check:seo-aeo -- "$BASE"

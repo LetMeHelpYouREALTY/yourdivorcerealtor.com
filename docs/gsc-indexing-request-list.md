@@ -17,6 +17,7 @@
 | 10 | https://www.yourdivorcerealtor.com/selling-house-during-divorce-nevada-guide | Long-guide citation |
 | 11 | https://www.yourdivorcerealtor.com/divorce-real-estate-guide | Hub + internal links |
 | 12 | https://www.yourdivorcerealtor.com/divorce-appraisal-services | Appraisal service query |
+| 13 | https://www.yourdivorcerealtor.com/divorce-property-division | Who gets the house / division intent (`llms.txt`) |
 
 **Do not request:** apex host, `/en/*`, `/fr/*`, auth paths, or junk probe URLs (`/$`, `/%24`, etc.).
 

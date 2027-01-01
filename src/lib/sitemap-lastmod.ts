@@ -28,6 +28,7 @@ const PATH_LASTMOD: Record<string, string> = {
   '/selling-house-before-or-after-divorce': '2027-01-02',
   '/court-ordered-home-sale': '2027-01-02',
   '/divorce-property-division': '2027-01-02',
+  '/divorce-home-equity-split': '2027-01-02',
   '/capital-gains-tax-divorce-home-sale': '2027-01-01',
   '/divorce-and-mortgage': '2027-01-01',
   '/refinancing-after-divorce': '2027-01-01',

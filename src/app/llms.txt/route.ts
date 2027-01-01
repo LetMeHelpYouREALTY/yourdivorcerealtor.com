@@ -67,7 +67,7 @@ Henderson, Summerlin, North Las Vegas, Green Valley, Spring Valley, Enterprise, 
 - [Contact / schedule](${baseUrl}/contact)
 - [Communities](${baseUrl}/communities)
 - [Selling during divorce](${baseUrl}/selling-home-during-divorce)
-- [Property division](${baseUrl}/divorce-property-division)
+- [Who gets the house in a Nevada divorce (property division)](${baseUrl}/divorce-property-division)
 - [Henderson divorce realtor](${baseUrl}/divorce-realtor-henderson)
 - [Summerlin divorce realtor](${baseUrl}/divorce-realtor-summerlin)
 - [Attorney resources](${baseUrl}/attorney-resources)

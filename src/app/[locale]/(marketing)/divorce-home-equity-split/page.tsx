@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import { GBP_OFFICE_INLINE } from '@/lib/nap-prose';
 import {
@@ -22,8 +22,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Home Equity Split | Home Equity in Divorce Nevada | Dr. Jan Duffy',
-    description: 'Learn how home equity is split in divorce. Nevada community property laws, equity calculations, and fair division strategies. Expert guidance from Las Vegas divorce real estate specialist.',
+    title: 'Divorce Home Equity Split | Nevada Math (2027)',
+    description: 'How marital home equity is split in Nevada: value minus mortgage and liens, then 50/50. Call (702) 500-1955 for a buyout or sale plan.',
     keywords: 'divorce home equity split, home equity in divorce Nevada, splitting home equity divorce, divorce equity calculation',
     alternates: { canonical, languages },
   };
@@ -55,7 +55,7 @@ export default async function DivorceHomeEquitySplit(props: PageProps) {
     'Learn how home equity is split in divorce. Nevada community property laws, equity calculations, and fair division strategies.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const serviceSchema = generateServiceSchema(
     'Divorce Home Equity Split Services',
@@ -73,9 +73,26 @@ export default async function DivorceHomeEquitySplit(props: PageProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>How is home equity split in a Nevada divorce?</h2>
+          <p>
+            Equity is usually market value minus the mortgage and liens at a agreed date. Nevada community property typically divides that net equity equally between spouses—whether you sell or one spouse buys out the other. See
+            {' '}
+            <Link href="/divorce-property-division" className="text-blue-600 underline hover:text-blue-700">property division options</Link>
+            {' '}
+            and
+            {' '}
+            <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">home valuation</Link>
+            ;
+            {' '}
+            call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            .
+          </p>
+
           <h2>Understanding Home Equity in Divorce</h2>
           <p>
             Home equity is often the most valuable asset in a divorce, and understanding how it's calculated and divided is essential for fair property division. Your equity equals your home's value minus any outstanding mortgage balance and liens. In Nevada, as a community property state, marital equity is typically divided equally (50/50), but the calculation can be complex. For a neutral equity worksheet, contact Dr. Jan Duffy at

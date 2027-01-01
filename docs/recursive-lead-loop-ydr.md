@@ -1,0 +1,32 @@
+# Recursive SEO / GEO / AEO lead loop — yourdivorcerealtor.com
+
+**NAP:** `(702) 500-1955` — must match GBP (`src/lib/site-contact.ts`).
+
+## Each pass on `main`
+
+1. **Ship** — CTR title/description, extractable H2 answers, internal links, `lastmod` when content changes.
+2. **Verify locally** — `npm run check:aeo-local`
+3. **Verify production** — `npm run check:seo-all` (after Vercel deploy)
+4. **Evidence** — attach `docs/seo-evidence/sitemap-health-*.csv` for GSC Validate fix when relevant
+5. **GSC ops** — `docs/gsc-indexing-request-list.md` (13 URLs) + `docs/gsc-operations-checklist.md`
+
+## Gates (automated)
+
+| Script | What |
+|--------|------|
+| `check:marketing-faq` | FAQPage on 79 marketing routes |
+| `check:marketing-phone` | GBP phone in page body |
+| `check:marketing-nap` | No hardcoded street in pages |
+| `check:gsc-priority-meta` | Phone in meta description on 13 priority URLs |
+| `check:seo-aeo` | robots, llms, junk 410, sitemap 200 |
+| `probe-*` | Canonicals, legacy paths, indexing URLs |
+
+## Rubric
+
+`docs/seo-aeo-status.md` — **8/9** until #7 AggregateRating has GBP-verified third-party backing (no fabricated JSON-LD).
+
+## Goal completion (requires external evidence)
+
+- GSC **Performance** CTR/clicks above **0.07%** baseline
+- Coverage drilldowns for **5xx** and **duplicate canonical** URL lists
+- Indexing movement on priority URLs

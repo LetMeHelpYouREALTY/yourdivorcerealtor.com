@@ -18,6 +18,7 @@ PATHS=(
   selling-house-during-divorce-nevada-guide
   divorce-real-estate-guide
   divorce-appraisal-services
+  divorce-property-division
 )
 
 fail=0
