@@ -23,7 +23,7 @@ const PATH_LASTMOD: Record<string, string> = {
   '/splitting-house-proceeds-divorce': '2027-01-01',
   '/remove-spouse-from-mortgage-after-divorce': '2027-01-01',
   '/divorce-real-estate-expert-witness': '2027-01-01',
-  '/what-to-do-with-house-in-divorce': '2027-01-01',
+  '/what-to-do-with-house-in-divorce': '2027-01-02',
   '/buying-home-after-divorce': '2027-01-01',
   '/selling-house-before-or-after-divorce': '2027-01-01',
   '/court-ordered-home-sale': '2027-01-01',

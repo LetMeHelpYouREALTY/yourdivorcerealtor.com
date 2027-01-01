@@ -23,8 +23,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(pagePath, locale);
   return {
-    title: 'What to Do with House in Divorce | Your Options Explained | Dr. Jan Duffy',
-    description: 'Sell, buy out, co-own, or refinance the marital home in Nevada—each path changes taxes and credit. Call Dr. Jan Duffy in Las Vegas to compare options before you decide.',
+    title: 'What to Do with House in Divorce | Nevada Options (2027)',
+    description: 'Sell, buy out, co-own, or refinance the marital home in Nevada—each path changes taxes and credit. Call (702) 500-1955 in Las Vegas to compare before you decide.',
     keywords: 'what to do with house in divorce, divorce house options, property division options divorce, house options during divorce',
     alternates: { canonical, languages },
   };

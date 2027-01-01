@@ -28,5 +28,16 @@ for p in "${PATHS[@]}"; do
   done
 done
 
+echo "== apex host redirect =="
+apex_final=$(curl -s -o /dev/null -w "%{url_effective}" -L --max-redirs 5 "https://yourdivorcerealtor.com/can-i-sell-my-house-during-divorce")
+apex_final="${apex_final%/}"
+want_apex="${BASE}/can-i-sell-my-house-during-divorce"
+want_apex="${want_apex%/}"
+echo "apex -> ${apex_final}"
+if [ "$apex_final" != "$want_apex" ]; then
+  echo "FAIL apex should land on www canonical" >&2
+  fail=1
+fi
+
 test "$fail" -eq 0
 echo "OK: canonical variants for sample GSC URLs"

@@ -2,7 +2,7 @@
 
 **Last updated:** 2027-01-02 (PT)  
 **Live verify:** `npm run check:seo-all` (www)  
-**5xx evidence (optional attachment for Validate fix):** `npm run report:sitemap-health > /tmp/sitemap-health.csv` (expect **0** rows with 5xx).
+**5xx evidence (optional attachment for Validate fix):** committed snapshot `docs/seo-evidence/sitemap-health-2027-01-02.csv` (**80** URLs, **0×5xx**), or regenerate via `npm run report:sitemap-health`.
 
 ## After each `main` SEO pass
 
