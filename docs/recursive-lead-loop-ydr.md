@@ -22,7 +22,8 @@
 | 34 | `55ae7df` | `/homes` + `/sell` extractable leads; hub gate covers 4 standalone layouts |
 | 35 | `3f2134a` | CDRE query extractable + homepage CDRE copy (pass C on-site) |
 | 36 | `c46d402` | Pass A GBP audit doc + llms entity; Pass B agent landing; llms probe |
-| 37 | (ship) | GSC priority **14** URLs; shared meta gate; post-pass36 prod sitemap CSV |
+| 37 | `5729d11` | GSC priority **14** URLs; shared meta gate; post-pass36 prod sitemap CSV |
+| — | `5729d11+` | **Repo exhausted** — `docs/seo-loop-terminal-state.md` · `npm run seo:manual-checklist` |
 
 ## Each pass on `main`
 
@@ -30,7 +31,8 @@
 2. **Verify locally** — `npm run check:aeo-local`
 3. **Verify production** — `npm run check:seo-all` (after Vercel deploy)
 4. **Evidence** — attach `docs/seo-evidence/sitemap-health-*.csv` for GSC Validate fix when relevant
-5. **GSC ops** — `docs/gsc-indexing-request-list.md` (13 URLs) + `docs/gsc-operations-checklist.md`
+5. **GSC ops** — `docs/gsc-indexing-request-list.md` (**14** URLs) + `docs/gsc-operations-checklist.md`
+6. **Stop condition** — When `docs/seo-loop-terminal-state.md` applies, run manual checklist only; do not add passes without new GSC/GBP evidence.
 
 ## Gates (automated)
 

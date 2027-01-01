@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# All 13 GSC priority URLs: no 5xx; HTML canonical matches www clean path.
+# All GSC priority URLs (gsc-priority-paths.sh): no 5xx; HTML canonical matches www clean path.
 set -euo pipefail
 
 BASE="${1:-https://www.yourdivorcerealtor.com}"
