@@ -5,13 +5,15 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/how-to-sell-house-during-divorce';
 
@@ -19,9 +21,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'How to Sell House During Divorce | Step-by-Step Guide | Dr. Jan Duffy',
-    description: 'Complete guide on how to sell house during divorce. Step-by-step process, timeline, checklist, and common mistakes to avoid. Expert guidance from Las Vegas divorce real estate specialist.',
-    keywords: 'how to sell house during divorce, selling house during divorce, divorce home sale process, selling marital home divorce',
+    title: 'How to Sell a House During Divorce | Las Vegas Guide | Dr. Jan Duffy',
+    description: 'How to sell a house during divorce in Las Vegas: choose sell vs. buyout, get a neutral valuation, meet court orders, list, and split proceeds. Checklist + specialist help.',
+    keywords: 'how to sell house during divorce, how to sell a house during a divorce, selling house during divorce, divorce home sale process, selling marital home divorce',
     alternates: { canonical, languages },
   };
 }
@@ -31,13 +33,29 @@ export default async function HowToSellHouseDuringDivorce(props: PageProps) {
   setRequestLocale(locale);
 
   const currentPath = '/how-to-sell-house-during-divorce';
+  const howToSellFaqs = [
+    {
+      question: 'How do you sell a house during divorce in Las Vegas?',
+      answer: 'Confirm you may sell (agreement or court order), get a neutral valuation, prepare the home, list with a divorce-experienced agent, review offers together, close, and distribute proceeds per your decree. Dr. Jan Duffy manages neutral communication between spouses and counsel.',
+    },
+    {
+      question: 'What is the first step to sell a marital home in divorce?',
+      answer: 'Start with a confidential consult and divorce home valuation so you know equity, mortgage payoff, and whether selling beats a buyout. Then align with your attorney on timing and required signatures before going live on the MLS.',
+    },
+    {
+      question: 'How long does it take to sell a house during divorce?',
+      answer: 'In Las Vegas, well-priced homes often sell in 30–90 days, but divorce adds time for approvals and document sign-offs. Build extra weeks if one spouse travels, if a court must sign off, or if the home needs repairs.',
+    },
+  ];
+
   const articleSchema = generateArticleSchema(
-    'How to Sell House During Divorce: Complete Step-by-Step Guide',
-    'Complete guide on how to sell house during divorce. Step-by-step process, timeline, checklist, and common mistakes to avoid.',
+    'How to Sell a House During Divorce | Las Vegas Guide',
+    'How to sell a house during divorce in Las Vegas: valuation, court orders, listing, and proceeds.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(howToSellFaqs);
   const serviceSchema = generateServiceSchema(
     'Divorce Home Sale Guide Services',
     'Complete guide on how to sell house during divorce. Step-by-step process, timeline, checklist, and expert guidance.',
@@ -46,16 +64,28 @@ export default async function HowToSellHouseDuringDivorce(props: PageProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
-        h1="How to Sell House During Divorce: Complete Step-by-Step Guide"
-        heroSubhead="Navigate the Process with Confidence and Clarity"
+        h1="How to Sell a House During Divorce — Las Vegas"
+        heroSubhead="Step-by-step from valuation to closing"
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
         showHomeValue
         currentPath={currentPath}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>How to sell a house during divorce (overview)</h2>
+          <p>
+            Selling a house during divorce in Las Vegas means agreeing you will list (or following a court order), getting a neutral
+            {' '}
+            <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">divorce home valuation</Link>
+            , preparing the property, marketing on the MLS, accepting an offer both sides approve, closing, and dividing net proceeds per your settlement. Dr. Jan Duffy keeps spouses, attorneys, and escrow aligned—call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            to start.
+          </p>
+
           <h2>Introduction: Why Selling During Divorce is Different</h2>
           <p>
             Selling a house during divorce is fundamentally different from a traditional real estate transaction. It involves emotional dynamics, legal considerations, coordination with attorneys, and often court involvement. This comprehensive guide walks you through the entire process, from initial decision-making to closing, helping you understand what to expect and how to navigate each step successfully.

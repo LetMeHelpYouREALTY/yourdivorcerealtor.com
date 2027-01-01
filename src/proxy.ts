@@ -15,6 +15,11 @@ export function proxy(request: NextRequest) {
   const hostname = request.headers.get('host') || '';
   const pathname = request.nextUrl.pathname;
 
+  // GSC junk URLs (/$ , /& ) — 410 so crawlers drop them
+  if (pathname === '/$' || pathname === '/&' || /^\/[$&]+$/.test(pathname)) {
+    return new Response('Gone', { status: 410, headers: { 'Content-Type': 'text/plain' } });
+  }
+
   // Redirect non-www to www (primary domain)
   if (hostname === 'yourdivorcerealtor.com' || hostname === 'yourdivorcerealtor.com:3000') {
     url.hostname = 'www.yourdivorcerealtor.com';

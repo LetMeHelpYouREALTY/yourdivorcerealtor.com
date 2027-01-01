@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { lastModifiedForPath } from '@/lib/sitemap-lastmod';
 
 const baseUrl = 'https://www.yourdivorcerealtor.com';
 
@@ -7,74 +8,30 @@ const baseUrl = 'https://www.yourdivorcerealtor.com';
  * Includes all marketing pages with appropriate priorities and change frequencies
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Core pages (highest priority)
-  const corePages = [
-    {
-      url: `${baseUrl}/`,
-      changeFrequency: 'daily' as const,
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/about`,
-      changeFrequency: 'weekly' as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/communities`,
-      changeFrequency: 'weekly' as const,
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/divorce-real-estate-services`,
-      changeFrequency: 'weekly' as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/testimonials`,
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/faq`,
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/sell`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/homes`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/portfolio`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.4,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      changeFrequency: 'yearly' as const,
-      priority: 0.35,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      changeFrequency: 'yearly' as const,
-      priority: 0.35,
-    },
-    {
-      url: `${baseUrl}/sitemap`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.3,
-    },
+  type Freq = 'daily' | 'weekly' | 'monthly' | 'yearly';
+
+  const corePageDefs: Array<{ path: string; changeFrequency: Freq; priority: number }> = [
+    { path: '/', changeFrequency: 'daily', priority: 1.0 },
+    { path: '/about', changeFrequency: 'weekly', priority: 0.9 },
+    { path: '/contact', changeFrequency: 'monthly', priority: 0.9 },
+    { path: '/communities', changeFrequency: 'weekly', priority: 0.85 },
+    { path: '/divorce-real-estate-services', changeFrequency: 'weekly', priority: 0.9 },
+    { path: '/testimonials', changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/faq', changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/sell', changeFrequency: 'monthly', priority: 0.6 },
+    { path: '/homes', changeFrequency: 'monthly', priority: 0.6 },
+    { path: '/portfolio', changeFrequency: 'monthly', priority: 0.4 },
+    { path: '/privacy', changeFrequency: 'yearly', priority: 0.35 },
+    { path: '/terms', changeFrequency: 'yearly', priority: 0.35 },
+    { path: '/sitemap', changeFrequency: 'monthly', priority: 0.3 },
   ];
+
+  const corePages = corePageDefs.map(({ path, changeFrequency, priority }) => ({
+    url: `${baseUrl}${path}`,
+    lastModified: lastModifiedForPath(path),
+    changeFrequency,
+    priority,
+  }));
 
   // Process pages (high priority)
   const processPages = [
@@ -169,10 +126,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const createEntries = (
     paths: string[],
     priority: number,
-    changeFrequency: 'daily' | 'weekly' | 'monthly' | 'yearly' = 'weekly',
+    changeFrequency: Freq = 'weekly',
   ) =>
     paths.map(path => ({
       url: `${baseUrl}${path}`,
+      lastModified: lastModifiedForPath(path),
       changeFrequency,
       priority,
     }));
