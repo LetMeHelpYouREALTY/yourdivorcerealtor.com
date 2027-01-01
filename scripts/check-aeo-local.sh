@@ -12,6 +12,7 @@ npm run check:gsc-priority-extractable-lead
 npm run check:marketing-extractable-lead
 npm run check:hub-extractable-lead
 npm run check:marketing-meta-phone
+npm run check:aeo-review-policy
 npm run check:types
 if [[ -n "${BASE:-}" ]]; then
   npm run check:seo-aeo -- "$BASE"

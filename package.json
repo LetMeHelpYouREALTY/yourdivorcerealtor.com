@@ -31,6 +31,7 @@
     "check:seo-aeo": "bash scripts/verify-seo-aeo.sh",
     "check:marketing-faq": "bash scripts/check-marketing-faq.sh",
     "check:aeo-local": "bash scripts/check-aeo-local.sh",
+    "check:aeo-review-policy": "bash scripts/check-aeo-review-policy.sh",
     "check:marketing-phone": "bash scripts/check-marketing-phone-body.sh",
     "check:marketing-nap": "bash scripts/check-marketing-hardcoded-nap.sh",
     "check:gsc-priority-meta": "bash scripts/check-gsc-priority-meta.sh",

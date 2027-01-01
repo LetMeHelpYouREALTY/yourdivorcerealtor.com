@@ -25,3 +25,10 @@ export const SITE_EMAIL = 'DrDuffy@YourDivorceRealtor.com';
  */
 export const NAP_GEO_LATITUDE = 36.1729;
 export const NAP_GEO_LONGITUDE = -115.1041;
+/**
+ * Google Maps entry for this GBP NAP — public reviews surface on the linked Business Profile.
+ * Replace with GBP “Share” link if Maps search drifts; keep aligned with visible NAP.
+ */
+export const SITE_GBP_MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `Dr. Jan Duffy, ${NAP_STREET_ADDRESS}, ${NAP_ADDRESS_LOCALITY}, ${NAP_ADDRESS_REGION} ${NAP_POSTAL_CODE}`,
+)}`;

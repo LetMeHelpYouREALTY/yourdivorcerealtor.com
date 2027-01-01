@@ -13,3 +13,5 @@ Snapshots for **Google Search Console → Validate fix** when live crawls show c
 | `gsc-indexing-batch-2027-01-01.txt` | 2027-01-01 | **14** priority URLs, all HTTP **200** — manual indexing checklist |
 
 Regenerate: `npm run report:sitemap-health -- https://www.yourdivorcerealtor.com docs/seo-evidence/sitemap-health-$(date +%Y-%m-%d).csv`
+
+**Drilldown placeholders (required for historical GSC 5xx / duplicate canonical close):** no `gsc-drilldown-*.csv` committed until exported from Search Console — see `UPLOAD-GSC-DRILLDOWN.md`. `npm run probe:gsc-drilldown` **SKIP**s until files exist (not a failure).
