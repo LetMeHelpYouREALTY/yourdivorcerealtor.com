@@ -9,7 +9,8 @@
 | `npm run smoke:seo` | PR smoke, post-deploy sanity, CI | ~2–5 min |
 | `npm run check:seo-all` | After content/SEO ship on `main`, before GSC Validate | ~10–20 min |
 | `npm run seo:improve-loop` | Local/agent session: verify → fix → re-verify | Bounded by `MAX_PASSES` |
-| `npm run seo:manual-checklist` | Operations-only (GBP, indexing, drilldowns) | N/A |
+| `npm run seo:manual-checklist` | Operations-only (deploy vs `main`, GBP reminder) | N/A |
+| `npm run gsc:handoff` | Janet: **14** indexing URLs + drilldown upload steps | N/A |
 
 ### Environment
 
