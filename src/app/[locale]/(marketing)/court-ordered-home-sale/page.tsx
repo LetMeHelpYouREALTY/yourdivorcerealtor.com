@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -23,8 +23,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Court-Ordered Home Sale in Divorce | Dr. Jan Duffy',
-    description: 'Clark County court-ordered listings need neutral agents and strict deadlines. Call Dr. Jan Duffy in Las Vegas to execute your divorce sale order without delays.',
+    title: 'Court-Ordered Home Sale Divorce | Nevada (2027)',
+    description: 'Clark County court-ordered listings need neutral agents and hard deadlines. Call (702) 500-1955 to execute your divorce sale order without delays.',
     keywords: 'court ordered home sale, divorce court order sale, las vegas court ordered sale',
     alternates: { canonical, languages },
   };
@@ -50,7 +50,7 @@ export default async function CourtOrderedSale(props: ICourtOrderedProps) {
     'Expert handling of court-ordered home sales in divorce. We handle court orders with strict compliance and professional service.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(courtSaleFaqs);
   const serviceSchema = generateServiceSchema(
@@ -68,7 +68,7 @@ export default async function CourtOrderedSale(props: ICourtOrderedProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>How does a court-ordered home sale work in Las Vegas?</h2>

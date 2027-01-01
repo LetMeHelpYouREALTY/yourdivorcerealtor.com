@@ -104,6 +104,9 @@ export default async function CompleteGuide(props: IGuideProps) {
             , and
             {' '}
             <Link href="/community-property-divorce-house" className="text-blue-600 underline hover:text-blue-700">Nevada community property and your home</Link>
+            , or see
+            {' '}
+            <Link href="/divorce-property-division" className="text-blue-600 underline hover:text-blue-700">who gets the house in a Nevada divorce</Link>
             . Questions? Call
             {' '}
             <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>

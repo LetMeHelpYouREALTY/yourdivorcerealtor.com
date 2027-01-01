@@ -23,8 +23,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Real Estate Questions Answered | FAQ',
-    description: 'Frequently asked questions about divorce real estate in Las Vegas. Get answers about property division, home sales, buyouts, and more.',
+    title: 'Divorce Real Estate FAQ | Las Vegas (2027)',
+    description: 'Answers on Nevada property division, sell vs. buyout, court-ordered sales, and valuations. Call (702) 500-1955 or book a confidential consult.',
     keywords: 'divorce property faq, divorce real estate questions, las vegas divorce realtor faq',
     alternates: { canonical, languages },
   };

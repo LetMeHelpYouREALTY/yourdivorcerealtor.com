@@ -44,7 +44,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Specialized Services for Divorcing Homeowners | Dr. Jan Duffy — Las Vegas',
+    title: 'Divorce Real Estate Services Las Vegas | 2027',
     description:
       'Las Vegas divorce real estate services: valuation, neutral listings, buyouts, court-order sales. Call (702) 500-1955 for a confidential consult.',
     keywords:

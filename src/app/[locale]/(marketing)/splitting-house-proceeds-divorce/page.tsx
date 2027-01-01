@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01_CTR, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -21,8 +21,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Splitting House Proceeds Divorce | How Proceeds Are Divided | Dr. Jan Duffy',
-    description: 'Nevada net proceeds usually split equally after payoffs and closing costs. Learn the math, then call Dr. Jan Duffy in Las Vegas before funds leave escrow.',
+    title: 'Splitting House Sale Proceeds | Nevada Divorce (2027)',
+    description: 'Nevada net proceeds usually split 50/50 after payoffs and closing costs. See the math, then call (702) 500-1955 before funds leave escrow.',
     keywords: 'splitting house proceeds divorce, dividing home sale proceeds divorce, divorce proceeds distribution, house sale proceeds divorce',
     alternates: { canonical, languages },
   };
@@ -48,7 +48,7 @@ export default async function SplittingHouseProceedsDivorce(props: PageProps) {
     'Complete guide to splitting house proceeds in divorce. Nevada community property laws, 50/50 division, calculating each spouse\'s share, and distribution process.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01_CTR),
   );
   const faqPageSchema = generateFAQPageSchema(proceedsFaqs);
   const serviceSchema = generateServiceSchema(
@@ -66,7 +66,7 @@ export default async function SplittingHouseProceedsDivorce(props: PageProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_SEO_PASS_2027_01}
+        dateModified={CONTENT_SEO_PASS_2027_01_CTR}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
           <h2>How are house sale proceeds divided in a Nevada divorce?</h2>
