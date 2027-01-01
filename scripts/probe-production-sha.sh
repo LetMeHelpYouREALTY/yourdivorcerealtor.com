@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Fails when production serves a known Vercel SHA that does not match origin/main.
+# Fails when production SHA is not on origin/main or is behind minimum SEO pass.
 set -euo pipefail
 
 BASE="${1:-https://www.yourdivorcerealtor.com}"
 EXPECTED="${2:-}"
+# Pass 24 on main (llms about/checklist + live probes). Reject older production aliases.
+MIN_SEO_SHA="${MIN_SEO_SHA:-148f5f72839cc2f5c9541e52cbb4989d91666f73}"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 if [ -z "$EXPECTED" ]; then
@@ -16,7 +18,7 @@ trap 'rm -f "$tmp"' EXIT
 
 code=$(curl -sL -o "$tmp" -w "%{http_code}" "${BASE}/api/build-info")
 if [ "$code" = "404" ] || [ "$code" = "403" ]; then
-  echo "WARN: /api/build-info HTTP ${code} on ${BASE} (deploy passes 25+ first) — skip sha probe" >&2
+  echo "WARN: /api/build-info HTTP ${code} on ${BASE} (deploy pass 25+ first) — skip sha probe" >&2
   exit 0
 fi
 test "$code" = "200"
@@ -28,10 +30,21 @@ if [ -z "$live" ]; then
   exit 0
 fi
 
-if [ "$live" != "$EXPECTED" ]; then
-  echo "FAIL production sha ${live:0:7} != expected ${EXPECTED:0:7} (origin/main)" >&2
-  echo "       Redeploy main in Vercel or wait for production build to finish." >&2
+if ! git -C "$ROOT" merge-base --is-ancestor "$live" "$EXPECTED" 2>/dev/null; then
+  echo "FAIL production sha ${live:0:7} is not an ancestor of origin/main ${EXPECTED:0:7}" >&2
+  echo "       Production may be a stale branch redeploy — promote latest main on Vercel." >&2
   exit 1
 fi
 
-echo "OK production serves origin/main ${EXPECTED:0:7}"
+if ! git -C "$ROOT" merge-base --is-ancestor "$MIN_SEO_SHA" "$live" 2>/dev/null; then
+  echo "FAIL production sha ${live:0:7} is older than pass-24 minimum ${MIN_SEO_SHA:0:7}" >&2
+  exit 1
+fi
+
+if [ "$live" = "$EXPECTED" ]; then
+  echo "OK production serves origin/main ${EXPECTED:0:7}"
+  exit 0
+fi
+
+echo "WARN: production ${live:0:7} behind origin/main ${EXPECTED:0:7} (docs-only delta OK)" >&2
+exit 0

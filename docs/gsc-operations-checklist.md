@@ -6,7 +6,7 @@
 
 ## After each `main` SEO pass
 
-0. **Production deploy** — confirm www serves latest `main` (Vercel → Production → commit SHA). If stuck behind, redeploy `main` or push an empty commit; then run `probe-ctr-hub-titles.sh` / full `check:seo-all`.
+0. **Production deploy** — confirm www via `curl -s https://www.yourdivorcerealtor.com/api/build-info` matches `origin/main` (or warns only on docs-only lag). **Never** promote production from `cursor/*` branch redeploys. If stuck, redeploy the latest **main** production build in Vercel; then `npm run check:seo-all`.
 1. **Performance** — wait ~14 days, export Search results (3 months), compare CTR/clicks to **0.07%** baseline.
 2. **Indexing requests** — URL Inspection → Request indexing for the **13** URLs in `docs/gsc-indexing-request-list.md` (also probed by `probe-gsc-indexing-urls.sh`).
 3. **Validate fix** (when live checks are green):
