@@ -5,13 +5,15 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/can-i-sell-my-house-during-divorce';
 
@@ -19,9 +21,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Can I Sell My House During Divorce? | Yes, Here\'s How | Dr. Jan Duffy',
-    description: 'Yes, you can sell your house during divorce. Learn when you can sell, legal requirements, spouse approval, court orders, and how to proceed. Expert guidance from Las Vegas.',
-    keywords: 'can I sell my house during divorce, selling house during divorce legal, divorce home sale requirements, sell house before divorce final',
+    title: 'Can I Sell My House During Divorce? | Nevada Guide | Dr. Jan Duffy',
+    description: 'Yes—in most Nevada divorces you can sell the marital home with both spouses’ agreement or court approval. Timing, title, and proceeds explained for Las Vegas homeowners.',
+    keywords: 'can I sell my house during divorce, selling house during divorce, selling house during divorce legal, divorce home sale requirements, sell house before divorce final',
     alternates: { canonical, languages },
   };
 }
@@ -32,13 +34,29 @@ export default async function CanISellMyHouseDuringDivorce(props: PageProps) {
 
   const currentPath = '/can-i-sell-my-house-during-divorce';
 
+  const canSellFaqs = [
+    {
+      question: 'Can I sell my house during divorce in Nevada?',
+      answer: 'Usually yes, if both spouses agree or a court orders the sale. Nevada is a community-property state, so marital equity is normally divided after liens are paid. Dr. Jan Duffy coordinates signatures, attorneys, and listing steps so the sale complies with your decree or pending case.',
+    },
+    {
+      question: 'Do both spouses have to agree to sell the house in a divorce?',
+      answer: 'If both names are on title, both typically must consent unless a judge signs a court-ordered sale. When one spouse refuses, your attorney can request court intervention while a neutral realtor keeps the property show-ready.',
+    },
+    {
+      question: 'Can I sell my house before the divorce is final?',
+      answer: 'Many Las Vegas homeowners sell before the divorce is final to divide cash instead of debating occupancy. You still need agreement or court approval, and capital-gains rules can differ—confirm timing with your tax advisor and attorney.',
+    },
+  ];
+
   const articleSchema = generateArticleSchema(
-    'Can I Sell My House During Divorce? Yes, Here\'s How',
-    'Yes, you can sell your house during divorce. Learn when you can sell, legal requirements, spouse approval, court orders, and how to proceed.',
+    'Can I Sell My House During Divorce? Nevada Guide',
+    'Yes—in most Nevada divorces you can sell the marital home with agreement or court approval. Learn requirements and next steps for Las Vegas homeowners.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(canSellFaqs);
   const serviceSchema = generateServiceSchema(
     'Divorce Home Sale Legal Services',
     'Yes, you can sell your house during divorce. Learn when you can sell, legal requirements, spouse approval, and how to proceed.',
@@ -47,16 +65,28 @@ export default async function CanISellMyHouseDuringDivorce(props: PageProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
-        h1="Can I Sell My House During Divorce? Yes, Here's How"
-        heroSubhead="Understanding Your Rights and Options"
+        h1="Can I Sell My House During Divorce in Nevada?"
+        heroSubhead="Your rights, timing, and next steps in Las Vegas"
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>Can I sell my house during divorce?</h2>
+          <p>
+            Yes—you can sell your house during divorce when both spouses agree or a Nevada court orders the sale. You will need clear title, a signed listing agreement, and a plan for paying off the mortgage and splitting net proceeds per your settlement or community-property rules. Dr. Jan Duffy helps Las Vegas homeowners coordinate attorneys, signatures, and showings—call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            or use the
+            {' '}
+            <Link href="/how-to-sell-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">step-by-step sell-during-divorce guide</Link>
+            .
+          </p>
+
           <h2>Yes, You Can Sell Your House During Divorce</h2>
           <p>
             The short answer is yes—you can sell your house during divorce. However, the process and requirements depend on your specific situation, state laws, and whether both spouses agree. This guide explains when you can sell, what's required, and how to proceed.

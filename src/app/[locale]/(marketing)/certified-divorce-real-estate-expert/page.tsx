@@ -1,12 +1,17 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { generateLocaleAlternates } from '@/lib/metadata';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
+import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
+  generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type ICDREProps = {
   params: Promise<{ locale: string }>;
@@ -18,9 +23,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'CDRE Real Estate Agent Nevada | Certified Divorce Real Estate Expert Las Vegas | Dr. Jan Duffy',
-    description: 'CDRE real estate agent Nevada. Certified Divorce Real Estate Expert (CDRE) services in Las Vegas. Specialized training and expertise for divorce transactions.',
-    keywords: 'CDRE real estate agent Nevada, certified divorce real estate expert Las Vegas, CDRE, divorce real estate certification, certified divorce real estate expert',
+    title: 'Divorce Real Estate Specialist Las Vegas | CDRE Expert | Dr. Jan Duffy',
+    description: 'Real estate divorce specialist in Las Vegas: CDRE-trained neutral listing, buyouts, and court-ordered sales in Nevada. Call for a confidential consult.',
+    keywords: 'real estate divorce specialist, CDRE real estate agent Nevada, certified divorce real estate expert Las Vegas, divorce real estate certification',
     alternates: { canonical, languages },
   };
 }
@@ -30,6 +35,26 @@ export default async function CDRE(props: ICDREProps) {
   setRequestLocale(locale);
 
   const currentPath = '/certified-divorce-real-estate-expert';
+
+  const cdreFaqs = [
+    {
+      question: 'What is a real estate divorce specialist?',
+      answer: 'A real estate divorce specialist (often CDRE-certified) coordinates neutral home sales, buyouts, and valuations when spouses disagree. In Las Vegas, Dr. Jan Duffy aligns Realtors, attorneys, and escrow so the marital home settles without taking sides.',
+    },
+    {
+      question: 'Why hire a CDRE instead of a traditional agent?',
+      answer: 'Divorce deals need court-order compliance, dual-signature workflows, and equity math traditional agents rarely train for. CDRE coursework covers Nevada community property, buyouts, and timeline escalation.',
+    },
+  ];
+
+  const articleSchema = generateArticleSchema(
+    'Divorce Real Estate Specialist Las Vegas | CDRE Expert',
+    'Real estate divorce specialist in Las Vegas: CDRE-trained neutral listing, buyouts, and court-ordered sales.',
+    getCanonicalSiteUrl(currentPath, locale),
+    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
+  );
+  const faqPageSchema = generateFAQPageSchema(cdreFaqs);
   const serviceSchema = generateServiceSchema(
     'Certified Divorce Real Estate Expert Services',
     'CDRE real estate agent Nevada. Certified Divorce Real Estate Expert (CDRE) services in Las Vegas. Specialized training and expertise for divorce transactions.',
@@ -38,13 +63,29 @@ export default async function CDRE(props: ICDREProps) {
 
   return (
     <>
-      <StructuredData data={[serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
-        h1="Certified Divorce Real Estate Expert Las Vegas"
-        heroSubhead="Specialized Training and Expertise"
+        h1="Divorce Real Estate Specialist — Las Vegas CDRE"
+        heroSubhead="Neutral expertise for property division"
         currentPath={currentPath}
+        showHomeValue
+        datePublished={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>Real estate divorce specialist in Las Vegas</h2>
+          <p>
+            A divorce real estate specialist manages the marital home when emotions and attorneys are involved: pricing, showings, offers, and proceeds per your Nevada settlement. Dr. Jan Duffy brings CDRE-level training—call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            or read
+            {' '}
+            <Link href="/how-to-sell-house-during-divorce" className="text-blue-600 underline hover:text-blue-700">how to sell during divorce</Link>
+            {' '}
+            for the full process.
+          </p>
+
           <h2>What is a CDRE Real Estate Agent?</h2>
           <p>
             A CDRE (Certified Divorce Real Estate Expert) real estate agent is a professional who has received specialized training in handling real estate transactions during divorce. This certification, offered through the Ilumni® Institute, provides comprehensive education on the legal, financial, and emotional aspects of divorce real estate, ensuring professionals have the expertise needed to handle these complex transactions effectively.

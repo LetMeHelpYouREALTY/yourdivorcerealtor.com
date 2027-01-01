@@ -4,13 +4,15 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
+  generateFAQPageSchema,
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 type IValuationProps = {
   params: Promise<{ locale: string }>;
@@ -22,9 +24,9 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Divorce Home Valuation Las Vegas | Free Home Value Calculator | Dr. Jan Duffy',
-    description: 'Get accurate divorce home valuation in Las Vegas. Free home value calculator and expert valuation services for property division. Know your equity position today.',
-    keywords: 'divorce home valuation Las Vegas, divorce home valuation, home valuation divorce, las vegas divorce home value, divorce home equity calculator',
+    title: 'Divorce Appraisal Las Vegas | Divorce Home Valuation | Dr. Jan Duffy',
+    description: 'Divorce appraisal in Las Vegas: neutral home valuation, equity calculation, and court-ready reports for property division. Free online estimate or call Dr. Jan Duffy.',
+    keywords: 'divorce appraisal las vegas, divorce home valuation Las Vegas, divorce home valuation, home valuation divorce, las vegas divorce home value, divorce home equity calculator',
     alternates: { canonical, languages },
   };
 }
@@ -34,13 +36,29 @@ export default async function HomeValuation(props: IValuationProps) {
   setRequestLocale(locale);
 
   const currentPath = '/divorce-home-valuation';
+  const valuationFaqs = [
+    {
+      question: 'What is a divorce appraisal in Las Vegas?',
+      answer: 'A divorce appraisal estimates the current market value of your marital home for property division. In Las Vegas, Dr. Jan Duffy uses comparable sales, on-site condition notes, and mortgage/lien review so spouses and attorneys work from one neutral number.',
+    },
+    {
+      question: 'How much does a divorce home valuation cost?',
+      answer: 'You can start with the free home value widget on this page for a quick range. For a written, court-ready divorce home valuation with equity math, contact Dr. Jan Duffy to schedule a confidential consultation.',
+    },
+    {
+      question: 'When do I need a new home value during divorce?',
+      answer: 'Get a valuation before negotiating buyout or listing, and refresh it if the case runs past several months or the Las Vegas market shifts. Updated values keep settlement talks and court filings aligned with current equity.',
+    },
+  ];
+
   const articleSchema = generateArticleSchema(
-    'Divorce Home Valuation Las Vegas | Free Home Value Calculator',
-    'Get accurate divorce home valuation in Las Vegas. Free home value calculator and expert valuation services for property division.',
+    'Divorce Appraisal Las Vegas | Divorce Home Valuation',
+    'Divorce appraisal in Las Vegas: neutral home valuation, equity calculation, and court-ready reports for property division.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
+  const faqPageSchema = generateFAQPageSchema(valuationFaqs);
   const serviceSchema = generateServiceSchema(
     'Divorce Home Valuation Services',
     'Get accurate divorce home valuation in Las Vegas. Free home value calculator and expert valuation services for property division.',
@@ -49,16 +67,25 @@ export default async function HomeValuation(props: IValuationProps) {
 
   return (
     <>
-      <StructuredData data={[articleSchema, serviceSchema]} />
+      <StructuredData data={[articleSchema, serviceSchema, faqPageSchema]} />
       <DivorcePageTemplate
-        h1="Divorce Home Valuation Services Las Vegas"
-        heroSubhead="Know Your Equity Position"
+        h1="Divorce Appraisal & Home Valuation — Las Vegas"
+        heroSubhead="Neutral equity numbers for property division"
         currentPath={currentPath}
         showHomeValue
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>Divorce appraisal in Las Vegas: what you need first</h2>
+          <p>
+            A divorce appraisal sets the market value of your marital home so you can split equity fairly, negotiate a buyout, or list with confidence. Dr. Jan Duffy provides neutral Las Vegas divorce home valuations—combining comps, condition, and lien review—with reports spouses and family-law attorneys can cite in mediation or court. Start below with a free estimate, or call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            {' '}
+            for a written valuation.
+          </p>
+
           <h2>Why Accurate Home Valuation Matters in Divorce</h2>
           <p>
             Accurate home valuation is the foundation of fair property division during divorce. Without knowing your home's true value, you can't make informed decisions about selling, buying out, or dividing assets. Dr. Jan Duffy provides comprehensive home valuation services specifically designed for divorce situations, ensuring you have accurate information to support your property division negotiations.

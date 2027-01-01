@@ -7,6 +7,9 @@
 /** Date-only (YYYY-MM-DD) for "last updated" used across article pages. */
 export const CONTENT_LAST_UPDATED = '2025-02-16';
 
+/** Date for pages touched in a focused SEO/AEO pass (byline + Article schema). */
+export const CONTENT_SEO_PASS_2027_01 = '2027-01-01';
+
 /**
  * Format an ISO date string for user-visible byline (e.g. "Feb 16, 2025").
  * Accepts YYYY-MM-DD or full ISO; time/timezone are optional for display.

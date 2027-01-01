@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/calendly/CalendlyLink';
 import { DivorcePageTemplate } from '@/components/divorce/DivorcePageTemplate';
 import { StructuredData } from '@/components/seo/StructuredData';
-import { CONTENT_LAST_UPDATED, toSchemaDateTime } from '@/lib/content-dates';
+import { CONTENT_LAST_UPDATED, CONTENT_SEO_PASS_2027_01, toSchemaDateTime } from '@/lib/content-dates';
 import { generateLocaleAlternates, getCanonicalSiteUrl } from '@/lib/metadata';
 import {
   generateArticleSchema,
@@ -13,6 +13,7 @@ import {
   generateServiceSchema,
 
 } from '@/lib/schema';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site-contact';
 
 const path = '/community-property-divorce-house';
 
@@ -20,8 +21,8 @@ export async function generateMetadata(props: { params: Promise<{ locale: string
   const { locale } = await props.params;
   const { canonical, languages } = generateLocaleAlternates(path, locale);
   return {
-    title: 'Community Property Divorce House | Nevada Community Property Laws | Dr. Jan Duffy',
-    description: 'Complete guide to community property and divorce house in Nevada. How community property laws affect property division, home sales, and equity split. Expert guidance.',
+    title: 'Nevada Community Property & Divorce House | Equity Split | Dr. Jan Duffy',
+    description: 'Nevada is a community property state: marital homes bought during marriage are usually split 50/50. How equity, buyouts, and sales work in Las Vegas divorces.',
     keywords: 'community property divorce house, Nevada community property divorce, community property laws Nevada, divorce community property division',
     alternates: { canonical, languages },
   };
@@ -53,7 +54,7 @@ export default async function CommunityPropertyDivorceHouse(props: PageProps) {
     'Complete guide to community property and divorce house in Nevada. How community property laws affect property division, home sales, and equity split.',
     getCanonicalSiteUrl(currentPath, locale),
     toSchemaDateTime(CONTENT_LAST_UPDATED),
-    toSchemaDateTime(CONTENT_LAST_UPDATED),
+    toSchemaDateTime(CONTENT_SEO_PASS_2027_01),
   );
   const serviceSchema = generateServiceSchema(
     'Community Property Divorce Services',
@@ -71,9 +72,21 @@ export default async function CommunityPropertyDivorceHouse(props: PageProps) {
         showHomeValue
         currentPath={currentPath}
         datePublished={CONTENT_LAST_UPDATED}
-        dateModified={CONTENT_LAST_UPDATED}
+        dateModified={CONTENT_SEO_PASS_2027_01}
       >
         <div className="prose prose-lg mx-auto max-w-4xl">
+          <h2>Is Nevada a community property state for your home?</h2>
+          <p>
+            Yes—Nevada is a community property state. A marital home purchased during marriage is generally owned 50/50, even if only one spouse is on the title. Equity is split after mortgages and agreed reimbursements. Dr. Jan Duffy helps Las Vegas couples translate community property rules into a
+            {' '}
+            <Link href="/divorce-home-valuation" className="text-blue-600 underline hover:text-blue-700">divorce home valuation</Link>
+            {' '}
+            and sale or buyout plan—call
+            {' '}
+            <a href={SITE_PHONE_TEL} className="text-blue-600 underline hover:text-blue-700">{SITE_PHONE_DISPLAY}</a>
+            .
+          </p>
+
           <h2>Nevada Community Property Laws</h2>
           <p>
             Nevada is a community property state, which significantly affects how your house is divided during divorce. Understanding these laws helps you make informed decisions about your property and ensures fair outcomes.
