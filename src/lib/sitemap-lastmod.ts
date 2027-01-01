@@ -53,7 +53,7 @@ const PATH_LASTMOD: Record<string, string> = {
   '/divorce-realtor-southern-highlands': '2027-01-01',
   '/divorce-realtor-spring-valley': '2027-01-01',
   '/references-and-links': '2027-01-01',
-  '/selling-house-during-divorce-nevada-guide': '2027-01-01',
+  '/selling-house-during-divorce-nevada-guide': '2027-01-02',
   '/testimonials': '2027-01-01',
   '/divorce-real-estate-guide-divorcing-couples': '2027-01-01',
   '/financial-planning-divorce-real-estate': '2027-01-01',
